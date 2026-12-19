@@ -30,6 +30,8 @@ The board tools refuse to flash unless `/dev/ttyACM0` is the dev board's CH343 (
 
 **Phase 5 hardware:** none beyond the Pi. The dev board must be the only thing on the Pi 4's USB ports (all four lose power together) and powered only through that one cable (its other USB port empty). Your user needs write access to `/dev/bus/usb` (`tools/setup-usb-power.sh`, already done on this Pi).
 
+**CrossPoint fork (for plan §5):** https://github.com/dbenjaminb/crosspoint-reader-picco-ota, cloned next to this repo at `../crosspoint-reader-picco-ota` (branch `develop`, at 7afd5445 when cloned 2026-12-19). It has submodules (`freeink-sdk`, with `epdiy` and `lucide` inside): clone with `--recursive` or run `git submodule update --init --recursive`. Same repo-local git identity as this repo. Read its `CLAUDE.md` / `AGENTS.md` before changing it.
+
 **Git:** https://github.com/dbenjaminb/PiccoLoader (public), branch `main`. Push with plain `git push`: the remote is HTTPS and git uses `gh`'s login (`gh auth setup-git`). This Pi's SSH key is **not** accepted by GitHub. The repo's own git identity is `dbenjaminb` with the GitHub noreply address; the account rejects pushes that expose a private email.
 
 **Session gotchas:**
@@ -65,7 +67,7 @@ The board tools refuse to flash unless `/dev/ttyACM0` is the dev board's CH343 (
 | §9 phase 5 (power cuts) | **Pass**: 190/190 cuts at 13 points (`tools/phase5.py`, logs docs/logs/phase5/, `summary.txt`). Power cut by the Pi itself (`tools/usbpower.py`) |
 | §9 phase 6 (real CrossPoint image) | Not started (on hold, user 2026-12-19) |
 | §9 phase 7 (Picco) | Not started |
-| Plan §5: CrossPoint changes | Not started |
+| Plan §5: CrossPoint changes | **Design written** in the fork's README (section "This fork: A/B updates on the Boox Picco"), branch `docs/picco-ab-readme` (pushed, commits fcb1aded + b1c5c414), with a reference page `docs/picco-ab-updates.md`; waiting for the user's review. Build setup in progress |
 
 ## Next steps
 
@@ -75,7 +77,7 @@ On hold (user, 2026-12-19): phase 6. Phase 5 done (pass) the same day.
 2. Phase 5: done 2026-12-19, 190/190 (see "Phase 5: power cuts" below). Optional: re-run `sudo tools/setup-usb-power.sh` in a real terminal so `uhubctl` works without `-S` (its udev rule was fixed after the first run; `tools/usbpower.py` doesn't need it).
 3. Phase 6 (when resumed): CrossPoint 2.1.0 Picco image in copy A on the dev board; check its start-up log. The image can be cut from the Picco dump: `backup/picco-stock-1.bin[0xE0000 : 0xE0000+5358560]` (appended SHA-256 checks out). Its console is native USB, so watch the board's USB-OTG port, not the CH343.
 4. Phase 7: install on the Picco (plan 0.2 §8.2), only after phase 6 passes too. Confirm the faster-wake finding there.
-5. CrossPoint changes (plan §5), using the test app's updater (`cmd_upload`, `guarded_erase/write`) as the reference.
+5. CrossPoint changes (plan §5): design is in the fork's README on branch `docs/picco-ab-readme` (pushed to the fork; README section + `docs/picco-ab-updates.md` reference page). Next: the user reviews it and answers its open questions; then implement in the fork, following its `CLAUDE.md` (firmware-handoff skill with four reviews; commits only with the user's approval, pushes only on request; no PRs). The test app's updater (`cmd_upload`, `guarded_erase/write`) is the reference.
 
 ## Dev board (N16R8)
 
@@ -171,6 +173,17 @@ Learned:
 - Junk bytes from the USB-UART powering up can read as test-app commands; hence the app's 1.5 s input drop after power-on. This is a dev-board effect: the Picco's console is native USB.
 - These cuts remove VBUS from a dev board with its own capacitors; the Picco runs from a battery, so its real-world equivalent is a brown-out or a flat battery. Not tested on the Picco itself.
 
+## CrossPoint fork: findings (2026-12-19)
+
+- Build: PlatformIO = pioarduino core 6.1.19 in the fork's ignored `.venv` (`. .venv/bin/activate; pio run -e picco`); platform espressif32 55.03.311, Arduino core 3.3.11 on **ESP-IDF 5.5.5**. The `picco` env extends `[base]` only: prebuilt core libs, no `custom_sdkconfig`, so no nested core pin. Build logs go to `out/crosspoint-build/`.
+- The prebuilt S3 core has `CONFIG_SPI_FLASH_DANGEROUS_WRITE_ABORTS=y`: a write inside the running partition **aborts**. `custom_sdkconfig` is not an option for the Picco (the custom core rebuild drops TinyUSB, needed for USB MSC). Plan: `-Wl,--wrap=esp_partition_main_flash_region_safe` (defined in `libesp_partition.a`, called from `libspi_flash.a`'s `main_flash_region_protected()` in `dio_opi/`), allowing only the inactive copy and the two boot-state sectors.
+- Also in that sdkconfig: `CONFIG_APP_ROLLBACK_ENABLE=y` (start-up may write otadata; the loader ignores otadata).
+- SD update: `firmware_flash::flashFromSdPath()` (`src/network/FirmwareFlasher.cpp`) already writes raw (`esp_partition_erase_range/write`, interleaved per 64 KB) and switches otadata itself (`OtaBootSwitch.cpp`); it validates the file but never reads back the written flash.
+- Wi-Fi update: `OtaUpdater::installUpdate()` streams into `esp_ota_begin/write/end` + `esp_ota_set_boot_partition` (the `FirmwareFlasher.h` comment saying it goes via an SD file is stale).
+- Picco gating: `SettingsActivity.cpp:211` hides both update actions; `main.cpp:758` keeps the SDK recovery hatch (`RecoveryBoot`, switches otadata) off on the Picco. One deep-sleep path: `enterDeepSleep()` (`main.cpp:593`). End of `setup()` (~`main.cpp:940-1000`) picks the first screen; `rebootedFromPanic` goes to the crash report.
+- `firmware_flash::runningPartitionChipId()` reads offset 12 of the `app` partition: with the loader that is the loader's header (also ESP32-S3, so it matches).
+- USB upload (`scripts/app_only_upload.py`) writes at 0xE0000, i.e. over the loader.
+
 ## Boox bootloader: UART pins
 
 Boox's bootloader is built without a UART console. Before starting the app it runs `release_default_console_io()`: GPIO43 (U0TXD) becomes a plain GPIO with output disabled, U0RXD is disconnected. An app with a UART console never re-routes them, so it runs but is silent and deaf on UART0 (looks like a hang). Fix in the test app: `uart_set_pin(UART_NUM_0, 43, 44, …)` first thing in `app_main`; logs before that are lost on hardware (QEMU doesn't model this, so it shows them). The dev loader does the same; the Picco loader leaves the pins alone. CrossPoint's console on the Picco is native USB (303a:4001), so probably unaffected (check in phase 6).
@@ -259,3 +272,6 @@ Matches the plan's assumptions.
 - 2026-12-19: First full phase-5 run stopped after 54 cuts (52 pass, 2 harness failures, no loader fault): the script read a new copy's start-up status before it confirmed, and junk bytes from the dev board's USB-UART powering up acted as a command ('s' = deep sleep). Fixes: the app drops UART input for the first 1.5 s after a power-on; the script waits for 'TESTAPP ready' before sending. Added write_late (cuts in the second half of the transfer and just past it). Short re-check 12/12; fresh full run started.
 - 2026-12-19: Phase 5 PASS. Main run 150/150 (erase 20, write 20, write_late 10, verify 20, record 20, record_erased 5, record_half 5, trial_boot 20, confirm 20, confirm_erased 5, confirm_half 5); record writes take only ~17 ms, so most 0-60 ms cuts landed after them (3/20 inside): added record_tight/confirm_tight (0-20 ms), 40/40, 37 inside the write. Every cut: power-on reset, old copy A or confirmed B as allowed, same after restart, running copy verifies, next update works. Regression after the test-app change: phase 0 (QEMU) 9/9 after making phase0.py wait for 'TESTAPP ready' before sending (the 1.5 s input drop ate its keys); phase 4 guard + round_trip pass (a first round_trip failure was phase 0 and phase 4 sharing out/state.bin when run at once; phase 4 now uses out/state4.bin). README and plan 0.2 updated.
 - 2026-12-19: Phase 1 re-run on the board after the test-app and phase0.py changes: 11/11 (incl. 50 reboots, deep sleep). Hand-over check for phase 5: PROGRESS.md (phase 5 section, test-app commands, tools, gotchas, board state), README (status, tools, departure 10) and plan 0.2 (§6 tools, what-changed table, phase 5 row) updated.
+- 2026-12-19: Made a full project snapshot for the user: `~/ipad-share/picco-2026-12-19-phase5.zip` (294 MB, incl. backup/; Picco dump hashes checked inside). Cloned the user's CrossPoint fork to ../crosspoint-reader-picco-ota (develop, submodules initialised, repo-local noreply identity).
+- 2026-12-19: CrossPoint fork: installed PlatformIO (pioarduino 6.1.19, fork .venv), first `pio run -e picco` running. Read the update paths and Picco gating; found the abort-on-dangerous-write setting and the link-wrap way around it. Wrote the design for plan §5 into the fork's README (user asked for plan, changes and a link to this repo there); not committed (the fork's rules need the user's approval).
+- 2026-12-19: Fork docs: added `docs/picco-ab-updates.md` (record format, loader boot rules, update steps and power-cut behaviour, timings, toolchain facts and the wrap plan, code touched, install/remove, how to verify) and linked it from the README with a web-installer warning. Pushed branch `docs/picco-ab-readme` to the user's fork (origin only; no upstream remote; develop untouched; no PR). First `pio run -e picco` still compiling.
