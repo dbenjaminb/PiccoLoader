@@ -1,0 +1,4 @@
+# Picco variant (loader/build.sh picco): no UART console, so stage 2 never
+# touches GPIO43/44, matching Boox's bootloader. Messages are dropped.
+CONFIG_ESP_CONSOLE_NONE=y
+CONFIG_BOOTLOADER_LOG_LEVEL_NONE=y

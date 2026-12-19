@@ -1,0 +1,165 @@
+# Picco A/B Loader — progress
+
+Last updated: 2026-12-19
+
+Plan: `Picco AB Loader Plan.pdf` (draft 0.1). Section numbers below (§) refer to it.
+
+## Status at a glance
+
+| Step | State |
+|---|---|
+| Read plan and review it | Done (notes below) |
+| §8.2 step 1: Picco in download mode | Done (esptool's USB reset works, no button combination needed) |
+| §8.2 step 2: double full-flash backup + eFuse check | Done, hashes match |
+| §8.2 step 3: record Boox bootloader details | Done (IDF 5.5.4) |
+| §7 tool setup (ESP-IDF, QEMU) | Done: ESP-IDF v5.5.5 + qemu-xtensa |
+| §3 check: stage-2 RAM window in IDF 5.5.5 | Done (see below) |
+| Dev board: Boox boot area flashed (review point 1) | Done |
+| §6 repo layout + git | Git repo, branch `main`, remote `git@github.com:dbenjaminb/PiccoLoader.git`. **Not pushed yet**: this Pi's SSH key isn't on GitHub |
+| test-apps (app_a, app_b, app_b_crash) | Done, built with IDF 5.5.5 |
+| tools: mkstate.py, mkflash.sh, qemu-run.sh, serlog.py, build-testapps.sh | Done |
+| Sanity: Boox bootloader starts app_a at 0xE0000 (no loader) | **Pass** on dev board and in QEMU; deep-sleep wake + RTC data OK on dev board |
+| loader/ (stage 1 + 2) | **Done**: `loader/build.sh dev` or `picco` → `out/loader.bin` / `out/loader-picco.bin` (61,504 bytes) |
+| §9 phase 0 (QEMU) | **Pass**: 9/9 scenarios (`tools/phase0.py`) |
+| §9 phase 1 (dev board) | **Pass**: 11/11 scenarios incl. 50 reboots and one deep-sleep wake (`TARGET=board tools/phase0.py`) |
+| §9 phases 2–7 | Not started |
+
+## Next steps
+
+1. Phase 2 (dev board): 200 deep-sleep cycles (`L` command in app_a), check RTC data and measure loader time with `loader-picco.bin` (no logging). Dev build adds ~86 ms (app_main at 282 ms vs 196 ms without loader), much of it log output at 115200.
+2. Phase 4: add "write the other slot" to the test app (over serial), then the update round-trip.
+3. Phase 5: power-cut tests.
+4. Fold the plan corrections below into draft 0.2.
+5. Push to GitHub once this Pi has access (`git push -u origin main`). Copy the Picco backups off this Pi.
+
+## Dev board (N16R8)
+
+- Port: CH343 USB-UART `1a86:55d3` (serial 5D62316264), shows as `/dev/ttyACM0` (same name the Picco gets: **check `udevadm info` before every write**). Auto-reset via DTR/RTS works; use the default `--before`.
+- ESP32-S3 (QFN56) rev v0.2, 8 MB PSRAM, 40 MHz crystal, MAC ec:d6:1b:d1:93:cc.
+- Flash 16 MB, Boya (mfr 0x68, device 0x4018), quad, 3.3 V. Secure Boot / flash encryption off, download mode on.
+- Original flash: `backup/devboard/devboard-orig.bin` (sha256 d73b6dd5…fb15), stock IDF layout with factory app at 0x10000.
+- Now: Boox bootloader + partition table + otadata (from `boox/`), 0x9000–0xE0000 erased, **dev loader at 0xE0000, VALID-A state, app_a at 0x100000, app_b at 0x820000**.
+- Boox bootloader on it: ROM loads the same 3 segments as the Picco, then with no app at 0xE0000 it soft-resets in a loop (rst:0x3, Saved PC 0x403ccba9).
+
+## Boox bootloader behaviour
+
+- **Logging compiled out**: no ESP_LOG strings in the binary, so there is no boot log on any port. Behaviour must be inferred from code / experiments.
+- Contains `verify_load_addresses` + `bootloader_util_regions_overlap` (the overlap check §3 relies on) and SHA verification.
+
+## Stage-2 RAM window (IDF v5.5.5 `bootloader.ld`, `memory.ld.in`)
+
+- `iram_seg` 0x403C8700–0x403CB700 (0x3000): **below** SRAM_IRAM_END, so apps may use it for statics. Stage 2 must not.
+- `iram_loader_seg` 0x403CB700–0x403D2700 (0x7000, 28 KB): stage 2 code goes here.
+- `dram_seg` 0x3FCE2700–0x3FCE7700 (0x5000), then bootloader stack overhead up to 0x3FCE9700 (last usable).
+- `SRAM_IRAM_END` = 0x403CB700, asserted in the linker script; matches the Boox bootloader's segments.
+
+## Loader (how it works, how to build)
+
+- `loader/build.sh dev|picco`. dev: stage 2 logs on UART0 (re-attaches GPIO43/44). picco: `CONSOLE_NONE` + `LOG_LEVEL_NONE`, no pin changes of its own.
+- **Stage 2** (`loader/stage2`): an IDF 5.5.5 bootloader override (`bootloader_components/main/loader_main.c`), linked by IDF's own bootloader.ld into the bootloader window. Reads the boot state (via `bootloader_mmap`, fresh each read), picks a copy per plan §4.2 + review notes 3/4, then calls IDF's `bootloader_utility_load_boot_image()` with a fake `bootloader_state_t` (ota[0] = chosen copy, ota[1] = other). That never writes otadata (no `get_selected_boot_partition()` call).
+  - Quick check: header (magic, chip id/rev, segment count, hash appended) + `esp_image_get_metadata()`.
+  - Full check: quick check + `bootloader_sha256_flash_contents()` vs the appended hash and the record's hash.
+  - `-Wl,--wrap=bootloader_load_image` → `bootloader_load_image_no_verify()`; the wrapper is IRAM_ATTR so it sits in iram_loader_seg.
+  - RTC watchdog stays on (re-armed by `bootloader_init()`); "halt" = spin until it resets.
+- **Stage 1** (`loader/stage1/stage1.c`): runs in app IRAM at 0x40380000, checks every stage-2 segment lies in the bootloader window (and below SP − 1 KB), copies them, calls stage 2's entry. Image packed by `loader/stage1/mkimage.py` (own packer).
+
+## Findings that change the plan (for draft 0.2)
+
+1. **Stage 1 can't be "RAM segments only"** (§2). Boox's bootloader always maps a DROM and an IROM range; with none, `mmu_hal_map_region(vaddr 0, len 0)` fails a HAL assert (asserts are compiled into Boox's bootloader). It also reads an `esp_app_desc_t` at the start of segment 0 for the eFuse block-revision check. So the loader image has: DROM (app desc + stage 2 blob), IRAM (stage 1), IROM (16-byte placeholder).
+2. **esptool elf2image can't make a ≤64 KB image with DROM + IROM**: it always puts the next flash segment in a later 64 KB page (→ 127 KB). `mkimage.py` puts both in page 0 (IROM vaddr 0x4200F000 at file offset 0xF000, padding segment between). `esptool image-info` validates checksum + SHA.
+3. **Never use `CONFIG_BOOTLOADER_SKIP_VALIDATE_*`** in stage 2: they select `BOOTLOADER_RESERVE_RTC_MEM`, and IDF's loader then writes a retained block into RTC fast memory every boot.
+4. **Don't call `esp_image_verify()` before a no-verify load in the same boot**: it sets the static `ram_obfs_value`, and the later load XORs the plainly copied RAM segments → app dies at its first instruction (IllegalInstruction on hardware, odd crashes in QEMU). Hence the own SHA check.
+5. **IDF's no-verify load and `esp_image_get_metadata()` don't check the header magic/chip id**: a copy with a broken magic byte would boot. Stage 2 checks the header itself.
+6. Plan §4.3 "extra DROM page": IDF's `set_cache_and_start_app()` already does it; nothing to port.
+7. Boox's bootloader switches the flash to **QIO** at runtime (its header says DIO); stage 2 leaves that alone.
+8. UART0 pins: see "Boox bootloader: UART pins". The dev loader re-attaches them; the Picco loader doesn't.
+9. QEMU quirk: direct ROM SPI reads (`bootloader_flash_read(..., false)`) return data shifted by 2 bytes in QEMU; stage 2 doesn't use that path.
+
+## Test apps and tools (how to use)
+
+- Build all: `tools/build-testapps.sh` → `out/app_a.bin`, `out/app_b.bin`, `out/app_b_crash.bin`, plus `out/idf-bootloader.bin` / `out/idf-partition-table.bin` (stock IDF 5.5.5, for comparison). Full build ~10 min the first time, ~1.5 min after.
+- One project `test-apps/testapp` (not separate app_a/app_b dirs as §6 says): `-DAPP_NAME=A|B`, `-DCRASH_BEFORE_CONFIRM=1`.
+- Uses Picco partition table `test-apps/testapp/partitions_picco.csv`; the generated binary is byte-identical to Boox's.
+- `CONFIG_SPI_FLASH_DANGEROUS_WRITE_ALLOWED=y` (state sectors are inside the running partition).
+- App prints `TESTAPP app=… slot=… boot=… rtc=… reset=… wake=… state=… t_app_main_ms=…` each boot, confirms a TRIAL of its own slot (crash variant aborts instead), then takes commands: `i` info, `r` restart, `s` sleep 5 s, `L` 200-cycle sleep loop, `c` crash, `v` verify both slots, `t` trial the other slot, `x` erase state. Writing the other slot (phase 4) not done yet.
+- Its slot comes from `spi_flash_cache2phys()` of a rodata marker.
+- Boot-state struct: `common/boot_state/include/boot_state.h` (static_asserts: size 96, crc at 88, tries at 92). crc = zlib CRC-32 = `esp_rom_crc32_le(0, …)` (same convention as otatool; still to confirm on chip).
+- `tools/mkstate.py`: builds the 8 KB state area (`--active`, `--state`, `--tries-used`, `--sector`, `--seq`, `--empty`). Checks each image's appended SHA-256.
+- `tools/mkflash.sh`: merges a 16 MB image (Boox boot area + loader + state + A + B); `--no-loader` puts app A at 0xE0000; `--idf-bootloader` uses the stock one.
+- `tools/qemu-run.sh IMG SECS`: runs it in QEMU like `idf.py qemu` (-m 32M, default eFuse file in out/qemu/).
+- `tools/phase0.py [scenario…]`: scenario runner. QEMU by default (logs `docs/logs/phase0/`); `TARGET=board` flashes loader/state/A/B to the dev board (refuses unless the port is the CH343) and runs over serial (logs `docs/logs/phase1/`); `BL=idf` uses the stock IDF bootloader. Run board mode with the IDF python (pyserial). Scenarios: valid_a, valid_b, valid_b_bad_header, trial_b_ok, trial_b_bad_sha, trial_b_crash_rollback, trial_b_wrong_image, no_record, no_record_no_a, reboots_50 (board), deep_sleep (board).
+- `tools/serlog.py`: resets the dev board via RTS and prints serial; `--no-reset`, `--send KEYS`. Run with `~/.espressif/python_env/*/bin/python` (has pyserial).
+
+## Boox bootloader: UART pins
+
+Boox's bootloader is built without a UART console. Before starting the app it runs `release_default_console_io()`: GPIO43 (U0TXD) becomes a plain GPIO with output disabled, U0RXD is disconnected. An app with a UART console never re-routes them, so it runs but is silent and deaf on UART0 (looks like a hang). Fix in the test app: `uart_set_pin(UART_NUM_0, 43, 44, …)` first thing in `app_main`; logs before that are lost on hardware (QEMU doesn't model this, so it shows them). The loader will meet the same issue.
+
+## Backups (§8.2 step 2)
+
+- `backup/picco-stock-1.bin` and `backup/picco-stock-2.bin`, 16 MB each, mode 600, folder mode 700.
+- SHA-256 of both: `52733f11536324ee156cf973d655e1667c6c96c45524c7693ee6b0bc9eed9e58`
+- Private: NVS may hold Wi-Fi credentials. **Still to do: copy them off this Pi.**
+- Restore: `esptool --chip esp32s3 -p /dev/ttyACM0 write-flash 0 backup/picco-stock-1.bin`
+
+## Device facts
+
+- ESP32-S3 (QFN56) rev v0.2, 240 MHz dual core, 8 MB embedded PSRAM, 40 MHz crystal.
+- Flash: 16 MB, GigaDevice (mfr 0xc8, device 0x4018), quad per eFuse, 3.3 V.
+- USB: USB-Serial/JTAG (`303a:1001`), shows up as `/dev/ttyACM0` on this Pi.
+- eFuses (read-only `summary`): Secure Boot off, flash encryption off (SPI_BOOT_CRYPT_CNT=0), download mode enabled. Never run `espefuse burn-*`.
+
+### Partition table (from dump, 0x8000)
+
+| Name | Type | Offset | Size |
+|---|---|---|---|
+| nvs | data | 0x9000 | 0xC000 |
+| otadata | data | 0x15000 | 0x2000 |
+| safeboot | app factory | 0x20000 | 0xC0000 |
+| app | app ota_0 | 0xE0000 | 0xE70000 (14.44 MiB) |
+| spiffs | data | 0xF50000 | 0x80000 |
+| coredump | data | 0xFD0000 | 0x10000 |
+
+Matches the plan's assumptions.
+
+### Boox bootloader (0x0–0x8000)
+
+- Valid ESP32-S3 image, DIO, 80 MHz, 16 MB, entry 0x403C8898, has validation hash.
+- Segments: DRAM 0x3FCE2820 (0x640), IRAM 0x403C8700 (0xC84), IRAM **0x403CB700** (0x2924).
+- 0x403CB700 matches the plan's `iram_loader_seg` start for stage 2.
+- `esp_bootloader_desc_t` at 0x20 (magic 0x50, version 1): **ESP-IDF 5.5.4**, built Sep 14 2026 12:19:21.
+
+### App images (esp_app_desc_t)
+
+| Slot | Project | Version | IDF | Built |
+|---|---|---|---|---|
+| safeboot (0x20000) | nano_reader | 0.0.1+2621 | 5.5.4 | Sep 15 2026 |
+| app (0xE0000) | arduino-lib-builder (CrossPoint 2.1.0, PlatformIO env `picco-gh_release`) | ee57070 | **v5.5.5** | Jul 20 2026 |
+
+- While CrossPoint runs, USB shows `303a:4001` (native USB CDC), not the USB-Serial/JTAG `303a:1001`.
+
+## Tools on this Pi
+
+- esptool v5.7.0 was installed in a throwaway venv in the session scratchpad; it may be gone. Reinstall with `python3 -m venv ~/.venvs/esptool && ~/.venvs/esptool/bin/pip install esptool`.
+- esptool v5 syntax: `esptool`, `read-flash`, `--before no-reset --after no-reset`. A plain connect (default `--before`) resets the Picco into download mode; `--after no-reset` keeps it there. Press reset or unplug to boot normally.
+- User is in `dialout`.
+- All §7 apt prerequisites are already installed (Debian 13 trixie, aarch64). No sudo without a password.
+- ESP-IDF v5.5.5: `~/esp/esp-idf-v5.5.5` (shallow clone). Logs in `~/esp/{clone,install,qemu}.log`. Activate with `. ~/esp/esp-idf-v5.5.5/export.sh`.
+
+## Review notes on the plan (to fold into draft 0.2)
+
+1. Test with Boox's real bootloader on the N16R8 for phases 1–6 (backup now exists), not only a stock IDF one.
+2. Specify stage 2's stack location; include it and ROM data in the runtime overlap check.
+3. Rule: CrossPoint must confirm (VALID) before any deep sleep, or each wake uses a trial try and a full SHA-256.
+4. When the VALID-state quick check fails and the loader falls back, write a VALID record for the fallback, so later boots don't repeat the full SHA-256. Same for a failed SHA during a trial.
+5. `static_assert` on `sizeof(boot_state_t)` and `offsetof(tries)`, so `mkstate.py` matches the C struct.
+6. The normal USB web flasher writes at 0xE0000 and removes the loader; needs a loader-aware USB path or a warning.
+7. Broaden the "own image at offset 0" audit: Arduino `ESP.getSketchSize()` / `getSketchMD5()` would report the loader.
+
+## Log
+
+- 2026-12-19: Reviewed plan. Connected Picco, took two matching 16 MB dumps, checked eFuses, read partition table and bootloader header. Created this file.
+- 2026-12-19: Read bootloader and app descriptors from the dump: bootloader IDF 5.5.4, CrossPoint 2.1.0 on IDF v5.5.5. Boot-log capture was not needed.
+- 2026-12-19: Installed ESP-IDF v5.5.5 + QEMU. Confirmed stage-2 window. Backed up dev board flash, flashed Boox bootloader/ptable/otadata to it; found the Boox bootloader has logging compiled out.
+- 2026-12-19: Wrote common/boot_state, test-apps/testapp (3 variants), tools/. Sanity test passes: Boox bootloader starts app_a at 0xE0000 on the dev board (after fixing UART pins) and in QEMU; deep-sleep wake keeps RTC data. Dev board currently has app_a at 0xE0000.
+- 2026-12-19: Wrote the loader (stage 1 + stage 2, own image packer). Found and fixed: Boox needs DROM+IROM segments; elf2image too big; SKIP_VALIDATE → RTC writes; esp_image_verify + no-verify load → RAM XOR corruption; no-verify load skips magic check. Phase 0 (QEMU) 9/9 and phase 1 (dev board) 11/11 pass, incl. 50 reboots. Picco variant builds (stage 2 14 KB).
+- 2026-12-19: Wrote README.md (plan summary, status, departures). git init + first commit. Not committed on purpose: backup/, out/, boox/*.bin (Boox's firmware). Repo-local git identity: dbenjaminb with the GitHub noreply address (the account blocks pushes that expose a private email).

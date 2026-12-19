@@ -1,0 +1,15 @@
+# Flash dumps: NVS may hold Wi-Fi credentials. Never commit.
+backup/
+# Build outputs
+out/
+test-apps/*/build_*/
+test-apps/*/build_*.log
+test-apps/*/sdkconfig
+test-apps/*/sdkconfig.old
+loader/stage2/build_*/
+loader/stage2/build_*.log
+loader/stage2/sdkconfig
+loader/stage2/sdkconfig.old
+# Boox's own firmware (bootloader, partition table, otadata), cut from a device
+# backup: not ours to redistribute. See boox/README.md / README.md §7.
+boox/*.bin

@@ -1,0 +1,406 @@
+# PiccoLoader: A/B updates for CrossPoint on the BOOX Picco
+
+A small two-stage loader that lets [CrossPoint](https://github.com/crosspoint-reader/crosspoint-reader)
+update itself on the BOOX Picco (ESP32-S3), **without changing Boox's bootloader, partition
+table or safeboot**. It puts a loader at the start of the Picco's only app slot and two copies of
+CrossPoint behind it. Updates always go to the copy that isn't running. A new copy boots on trial
+and rolls back on its own if it never confirms.
+
+> **Status: experimental.** The loader is written and passes its tests in QEMU (phase 0) and on
+> an ESP32-S3 N16R8 dev board that runs Boox's real bootloader (phase 1). It has **not** been
+> installed on a Picco yet (phase 7), and CrossPoint does not support it yet (section 5).
+> Don't install it on a device you can't recover over USB.
+
+The design comes from *Picco A/B Loader: design, build, install and test plan* (draft 0.1,
+[`Picco AB Loader Plan.pdf`](Picco%20AB%20Loader%20Plan.pdf)). This README summarizes that plan and
+lists where the implementation departs from it. [`PROGRESS.md`](PROGRESS.md) is the working log:
+device facts, findings, test results and next steps.
+
+---
+
+## 1. Goal and ground rules
+
+CrossPoint can't update itself on the Picco because Boox's partition table has only one app slot
+(`app`, ota_0, 0xE0000, 14.4 MiB). Updating that slot from the running firmware would erase the
+code that is running. So CrossPoint hides *Check for updates* and *SD firmware update* on the
+Picco, and updates go over USB.
+
+PiccoLoader puts a small **loader** at the start of that slot, with two copies of CrossPoint
+behind it. Updates always go to the copy that isn't running, so neither the running copy nor the
+loader is ever rewritten.
+
+**Hard rules:**
+
+- Never write below 0xE0000. The bootloader, partition table, NVS, otadata and safeboot stay
+  exactly as Boox shipped them.
+- Never write the running copy or the loader from the device. Only USB installs touch the loader.
+- Never overwrite flash from RAM (no "copy to PSRAM, then rewrite myself" step).
+- Never burn eFuses, and never enable Secure Boot or flash encryption. Commands that change eFuses
+  are off-limits.
+
+## 2. Flash layout
+
+Everything lives inside the existing `app` partition (0xE0000 to 0xF50000). Both copies start on
+a 64 KB boundary, which ESP32-S3 app images need for flash mapping.
+
+| Area       | Address  | Size                  | Contents |
+|------------|----------|-----------------------|----------|
+| Loader     | 0xE0000  | 64 KB                 | Stage 1 + stage 2 loader image (an ordinary ESP app image) |
+| Boot state | 0xF0000  | 64 KB                 | Two 4 KB record sectors at 0xF0000 and 0xF1000; rest reserved |
+| Copy A     | 0x100000 | 7.125 MiB (0x720000)  | A normal CrossPoint Picco `.bin`, unchanged |
+| Copy B     | 0x820000 | 7.125 MiB (0x720000)  | A normal CrossPoint Picco `.bin`, unchanged |
+| Spare      | 0xF40000 | 64 KB                 | Unused; the partition ends at 0xF50000 |
+
+The CrossPoint 2.1.0 Picco image is 5,358,560 bytes (about 5.1 MiB), so each copy has about
+2 MiB of room to grow. Everything outside these ranges is untouched, including `spiffs` at
+0xF50000 and `coredump`.
+
+The Picco's partition table, read from the device:
+
+| Name     | Type | SubType  | Offset   | Size     |
+|----------|------|----------|----------|----------|
+| nvs      | data | nvs      | 0x9000   | 0xC000   |
+| otadata  | data | ota      | 0x15000  | 0x2000   |
+| safeboot | app  | factory  | 0x20000  | 0xC0000  |
+| app      | app  | ota_0    | 0xE0000  | 0xE70000 |
+| spiffs   | data | spiffs   | 0xF50000 | 0x80000  |
+| coredump | data | coredump | 0xFD0000 | 0x10000  |
+
+## 3. How a boot works
+
+1. **Boox's bootloader** runs as usual, reads otadata, and loads the image at 0xE0000, which is
+   now the loader. It sees a valid, small app image and jumps to its entry point.
+2. **Loader stage 1** (in normal app RAM) copies stage 2 into the RAM window that ESP-IDF reserves
+   for the bootloader, then jumps there. Boox's bootloader is finished by then, so the window is free.
+3. **Loader stage 2** reads the boot state and chooses copy A or B. It checks that copy, loads its
+   RAM segments, maps its flash segments with the MMU, and jumps to CrossPoint's entry point,
+   exactly as the ESP-IDF bootloader would.
+4. **CrossPoint** starts normally. If it was on a trial boot, it confirms itself in the boot state
+   once it has started cleanly.
+
+### Why two stages
+
+Boox's bootloader refuses to load any segment that overlaps its own memory, so the loader can't go
+into the bootloader window directly. But CrossPoint's RAM segments can fill almost all of normal
+app RAM, so code that loads them can't live there either. ESP-IDF solves the same problem: it
+guarantees that apps never use RAM at or above the bootloader window for static data. Stage 2 uses
+that window.
+
+Checked against ESP-IDF **v5.5.5**, the version CrossPoint 2.1.0's Arduino core uses:
+
+| Region            | Range                   | Use |
+|-------------------|-------------------------|-----|
+| `iram_seg`        | 0x403C8700–0x403CB700   | Below `SRAM_IRAM_END`: **apps may use it for static data**. Only code that runs *before* loading may live here |
+| `iram_loader_seg` | 0x403CB700–0x403D2700   | Code that runs while the app is loaded (28 KB) |
+| `dram_seg`        | 0x3FCE2700–0x3FCE7700   | Stage 2 data |
+| stack             | up to 0x3FCE9700        | The ROM stack, shared by Boox's bootloader, stage 1 and stage 2 |
+
+`SRAM_IRAM_END` = `bootloader_iram_loader_seg_start` = 0x403CB700, asserted in IDF's linker script.
+
+## 4. Loader design
+
+### 4.1 Boot-state record
+
+The boot state works like ESP-IDF's otadata: two sectors, each with a sequence number and a
+checksum. The newest valid record wins, and an interrupted write can only damage the sector being
+written. Defined in [`common/boot_state/include/boot_state.h`](common/boot_state/include/boot_state.h):
+
+```c
+#define BS_MAGIC 0x52444C50u            /* "PLDR" */
+enum { SLOT_A = 0, SLOT_B = 1 };
+enum { STATE_VALID = 1, STATE_TRIAL = 2 };
+
+typedef struct {
+    uint32_t magic;          /* BS_MAGIC */
+    uint32_t format;         /* 1 */
+    uint32_t seq;            /* higher wins; increments on every write */
+    uint8_t  active;         /* slot to boot */
+    uint8_t  state;          /* VALID or TRIAL */
+    uint8_t  fallback;       /* slot to return to if a trial fails */
+    uint8_t  max_tries;      /* e.g. 3 */
+    uint32_t len[2];         /* image length in each slot */
+    uint8_t  sha256[2][32];  /* esptool's appended image hash, per slot */
+    uint32_t crc32;          /* over every field above */
+    uint32_t tries;          /* starts 0xFFFFFFFF; NOT covered by crc32 */
+} boot_state_t;              /* 96 bytes, one per 4 KB sector at 0xF0000 / 0xF1000 */
+```
+
+`tries` sits after the checksum because the loader changes it in place, clearing one bit per trial
+boot. Flash bits can go from 1 to 0 without an erase, so counting boots costs no erase cycles and
+can't corrupt the rest of the record. `crc32` is zlib's CRC-32 over the first 88 bytes, which is
+the same as `esp_rom_crc32_le(0, …)` on the chip. `static_assert`s pin the layout, so
+`tools/mkstate.py` and the C struct can't drift apart.
+
+### 4.2 Choosing what to boot
+
+```
+rec = newest record with good magic + crc32 (check both sectors)
+if no record: boot A if A's header is valid, else B, else halt
+
+if rec.state == TRIAL:
+    used = number of cleared bits in rec.tries
+    if used >= rec.max_tries:
+        write new record: active = rec.fallback, state = VALID, seq + 1
+        boot rec.fallback
+    else:
+        clear one more bit in rec.tries
+        fully verify rec.active (SHA-256 over the whole image, and against the record's hash)
+        boot rec.active; if verification fails, fall back (below)
+
+if rec.state == VALID:
+    quick check of rec.active (header magic, chip id and revision, segment table)
+    boot it; if the quick check fails, fall back (below)
+
+fall back to slot S:
+    fully verify S; write a VALID record for S (so later boots don't repeat the SHA); boot S
+```
+
+A full SHA-256 check runs only when a new image is first tried, or on a fallback. Normal boots and
+wakes from deep sleep do the quick header check only. When stage 2 "halts", it spins until the RTC
+watchdog resets the chip; ROM download mode always remains available over USB.
+
+### 4.3 Loading and starting the image
+
+Stage 2 doesn't port any loading code. It calls ESP-IDF's own
+`bootloader_utility_load_boot_image()` with a `bootloader_state_t` whose two OTA entries are copy A
+and copy B, the chosen copy first. That IDF code:
+
+- copies IRAM, DRAM and RTC segments to their load addresses, and skips RTC segments when waking
+  from deep sleep, so CrossPoint's RTC data survives;
+- refuses any segment that overlaps stage 2's loader code, data or stack (`verify_load_addresses`);
+- disables the cache, unmaps everything, maps DROM and IROM from the chosen copy, adds IDF's extra
+  DROM page (which apps use to find their partition), enables the cache and jumps to the entry
+  point.
+
+It never writes otadata here, and stage 2 never touches GPIOs, peripherals or RTC memory. On the
+Picco, GPIO4 is held high through deep sleep and GPIO0 controls a peripheral power rail. The one
+exception is the **dev** build, which re-attaches UART0 to GPIO43/44 for its log; see the notes
+below.
+
+### 4.4 Building the loader
+
+The loader is a bare-metal program like the ESP-IDF bootloader: no FreeRTOS, no heap.
+
+- **Stage 2** ([`loader/stage2`](loader/stage2)) is an ESP-IDF 5.5.5 *bootloader override*
+  ([`loader_main.c`](loader/stage2/bootloader_components/main/loader_main.c)). IDF's own
+  bootloader linker script places it in the bootloader window.
+- **Stage 1** ([`loader/stage1/stage1.c`](loader/stage1/stage1.c)) is about 370 bytes of code in
+  app IRAM at 0x40380000. It holds stage 2's image as flash rodata. It checks that every stage-2
+  segment lies inside the bootloader window and below the current stack, copies them, and calls
+  stage 2's entry.
+- [`loader/stage1/mkimage.py`](loader/stage1/mkimage.py) packs stage 1 into an ESP32-S3 app image
+  of at most 64 KB (see "Departures from the plan" for why esptool's `elf2image` can't).
+
+## 5. CrossPoint changes (not done yet)
+
+1. **Detect the loader.** At start-up, read 0xF0000. Show *Check for updates* and *SD firmware
+   update* on the Picco only when a valid boot-state record exists.
+2. **Write to the inactive copy only.** Erase and write its 7.125 MiB range in 64 KB blocks, with a
+   hard bounds check against the running copy and the loader.
+3. **Verify.** Read back the written range and compare its SHA-256 with the hash esptool appends to
+   the image.
+4. **Start a trial.** Write a new record to the older sector: active = new copy, fallback = current
+   copy, state = TRIAL, tries = 0xFFFFFFFF, seq + 1. Then reboot.
+5. **Confirm.** Once CrossPoint has started cleanly (settings loaded, display working, home screen
+   shown), write a new record with state = VALID. Do this **before any deep sleep**, or each wake
+   uses up a trial try and runs a full SHA-256.
+
+**Expected blocker:** ESP-IDF's flash driver refuses writes inside the running app partition
+(`esp_partition_main_flash_region_safe()`, the `CONFIG_SPI_FLASH_DANGEROUS_WRITE` check), and both
+copies are inside it. The Picco build will need either `CONFIG_SPI_FLASH_DANGEROUS_WRITE_ALLOWED`
+(via PlatformIO's `custom_sdkconfig`) or its own guarded write path. `esp_ota_begin()` will also
+refuse, so the existing OTA code can't be reused unchanged. The test apps here use
+`DANGEROUS_WRITE_ALLOWED`.
+
+Also audit code that assumes the running image starts at the beginning of its partition, for
+example code that reads its own image from partition offset 0 to get a size or hash (Arduino's
+`ESP.getSketchSize()` / `getSketchMD5()` would report the loader). And note that CrossPoint's
+normal USB web flasher writes at 0xE0000, which removes the loader.
+
+**Power loss is safe at every step.** During steps 2 and 3 the boot state still points at the old
+copy. A torn record write in step 4 fails its checksum, so the older record wins. A crash or power
+loss before step 5 uses up a try, and after three tries the loader returns to the old copy.
+
+## 6. Repository layout
+
+| Path | Purpose |
+|------|---------|
+| [`loader/`](loader) | Stage 1 and stage 2 sources, linker script, image packer, `build.sh` |
+| [`common/boot_state/`](common/boot_state) | The boot-state record (`boot_state.h`), shared by the loader and the apps |
+| [`test-apps/testapp/`](test-apps/testapp) | One ESP-IDF test app, built as `app_a`, `app_b` and `app_b_crash` (crashes before confirming) |
+| [`tools/`](tools) | Build, image, QEMU and test tooling (below) |
+| [`docs/logs/`](docs/logs) | Serial logs of the test runs (phase0 = QEMU, phase1 = dev board) |
+| [`boox/`](boox) | Where to put Boox's bootloader, partition table and otadata cut from your own backup (binaries not included) |
+| [`PROGRESS.md`](PROGRESS.md) | Working log: device facts, findings, status, next steps |
+| `Picco AB Loader Plan.pdf` | The original design plan (draft 0.1) |
+
+### Tools
+
+| Tool | What it does |
+|------|--------------|
+| `loader/build.sh dev\|picco` | Builds `out/loader.bin` (logs on UART0) or `out/loader-picco.bin` (silent) |
+| `tools/build-testapps.sh` | Builds `out/app_a.bin`, `out/app_b.bin`, `out/app_b_crash.bin` |
+| `tools/mkstate.py` | Builds the 8 KB boot-state area (`--active A\|B`, `--state valid\|trial`, `--tries-used`, `--empty`, …) |
+| `tools/mkflash.sh` | Merges a 16 MB image: Boox boot area + loader + state + A + B (`--no-loader`, `--idf-bootloader`) |
+| `tools/qemu-run.sh` | Runs a merged image in Espressif's QEMU, like `idf.py qemu` |
+| `tools/phase0.py` | Scenario runner: QEMU by default; `TARGET=board` flashes the dev board and runs over serial |
+| `tools/serlog.py` | Resets the dev board and prints its serial output; can send keys |
+
+The test app prints one machine-readable `TESTAPP …` line per boot and takes one-letter commands
+over serial: `i` info, `r` restart, `s` deep sleep 5 s, `L` 200-cycle sleep loop, `c` crash,
+`v` verify both slots, `t` start a trial of the other slot, `x` erase the boot state.
+
+## 7. Tool setup
+
+Use the same ESP-IDF version as CrossPoint's Arduino core (**v5.5.5**), so the linker addresses and
+bootloader code match. On a Raspberry Pi (64-bit OS) or other Linux:
+
+```sh
+git clone -b v5.5.5 --recursive https://github.com/espressif/esp-idf.git ~/esp/esp-idf-v5.5.5
+cd ~/esp/esp-idf-v5.5.5 && ./install.sh esp32s3
+. ./export.sh && python tools/idf_tools.py install qemu-xtensa
+python3 -m venv ~/.venvs/esptool && ~/.venvs/esptool/bin/pip install esptool   # esptool v5
+```
+
+Add yourself to the `dialout` group for USB serial access. On macOS, install the prerequisites with
+Homebrew, ESP-IDF with Espressif's EIM installer, and QEMU through `idf_tools.py install qemu-xtensa`.
+
+Put Boox's boot area in `boox/`, cut from a full backup of your own Picco (section 8.2):
+
+```sh
+python3 -c "d=open('picco-stock-1.bin','rb').read(); \
+open('boox/bootloader.bin','wb').write(d[0:0x8000]); \
+open('boox/partition-table.bin','wb').write(d[0x8000:0x9000]); \
+open('boox/otadata.bin','wb').write(d[0x15000:0x17000])"
+```
+
+## 8. Installing
+
+### 8.1 ESP32-S3 N16R8 development board
+
+The dev board runs **Boox's real bootloader and partition table**, so the tests exercise the same
+hand-over the Picco does. It must have 16 MB flash and should have 8 MB PSRAM.
+
+```sh
+esptool -p PORT flash-id                     # expect 16MB
+esptool -p PORT read-flash 0 0x1000000 devboard-orig.bin   # keep a backup
+esptool -p PORT erase-region 0x9000 0xD7000
+esptool -p PORT write-flash 0x0 boox/bootloader.bin 0x8000 boox/partition-table.bin \
+    0x15000 boox/otadata.bin
+loader/build.sh dev && tools/build-testapps.sh
+python3 tools/mkstate.py --active A --img-a out/app_a.bin --img-b out/app_b.bin -o out/state.bin
+esptool -p PORT write-flash 0xE0000 out/loader.bin 0xF0000 out/state.bin \
+    0x100000 out/app_a.bin 0x820000 out/app_b.bin
+```
+
+Or let the scenario runner do the last part: `TARGET=board tools/phase0.py`.
+
+### 8.2 BOOX Picco (only after the dev-board phases pass)
+
+1. Charge it and connect it over USB. esptool's USB reset puts the Picco into ROM download mode;
+   no button combination is needed.
+2. Back up the whole flash twice, without letting the Picco boot in between, and compare:
+   ```sh
+   esptool read-flash 0 0x1000000 picco-stock-1.bin
+   esptool --before no-reset read-flash 0 0x1000000 picco-stock-2.bin
+   sha256sum picco-stock-*.bin               # the two hashes must match
+   espefuse summary                          # read-only: Secure Boot and flash encryption must be off
+   ```
+   **Keep the backups private:** NVS can contain saved Wi-Fi details. `summary` only reads eFuses.
+   Never run any `espefuse burn-*` command.
+3. Record the Boox bootloader's details (`esptool image-info` on 0x0–0x8000 of the backup).
+4. Install the loader, a boot state pointing at A, and the current CrossPoint release as copy A:
+   ```sh
+   loader/build.sh picco
+   python3 tools/mkstate.py --active A --img-a crosspoint-2.1.0-picco.bin -o out/state.bin
+   esptool write-flash 0xE0000 out/loader-picco.bin 0xF0000 out/state.bin 0x100000 crosspoint-2.1.0-picco.bin
+   esptool verify-flash 0xE0000 out/loader-picco.bin 0xF0000 out/state.bin 0x100000 crosspoint-2.1.0-picco.bin
+   ```
+
+### 8.3 Removing it
+
+Flash a normal CrossPoint Picco build at 0xE0000 with CrossPoint's web flasher, or with
+`esptool write-flash 0xE0000 crosspoint-X-picco.bin`. That overwrites the loader; leftover data
+later in the slot is harmless. For a full restore, write the backup back with
+`esptool write-flash 0 picco-stock-1.bin`. The chip's ROM download mode can't be overwritten, so
+USB recovery is always available.
+
+## 9. Test plan and status
+
+Each phase must pass before the next one starts. Serial logs of every run go in `docs/logs/`.
+
+| Phase | Where | What to do | Passes when | Status |
+|-------|-------|-----------|-------------|--------|
+| 0. Emulator | QEMU | `tools/phase0.py` | A boots; switching the record boots B; a corrupted B falls back to A; trials, rollback and no-record cases behave | **Pass** (9/9) |
+| 1. Handoff | N16R8 | `TARGET=board tools/phase0.py` | Same on real hardware behind Boox's bootloader; 50 reboots in a row | **Pass** (11/11) |
+| 2. Deep sleep | N16R8 | app_a sleeps 5 s on a timer, 200 cycles; measure loader time | No failed wakes; RTC data survives; loader adds well under 100 ms on quick-check boots | One wake passes; 200 cycles to do |
+| 3. Rollback | N16R8 | Trial of a B that crashes before confirming | After 3 tries the loader writes a VALID record for A and boots it | **Pass** (`trial_b_crash_rollback`) |
+| 4. Updates | N16R8 | app_a writes B over serial or from SD, verifies, starts a trial; B confirms | B becomes VALID; a second update returns to A | Trial/confirm pass; writing B from the app to do |
+| 5. Power cuts | N16R8 | Pull USB power during erase, write, verify, state write and trial boot; ≥ 20 cuts per point | Always boots a working copy; never needs USB recovery | To do |
+| 6. Real image | N16R8 | `crosspoint-2.1.0-picco.bin` in copy A | CrossPoint's start-up log appears | To do |
+| 7. Picco | Picco | Install as in 8.2; read, sleep and wake 50 times; SD update, Wi-Fi update, then a deliberately broken build | Everything works as before; the broken build rolls back on its own | To do |
+
+Measured on the dev board (dev build, with logging): stage 2 starts the chosen copy 78 ms after
+reset, and the test app's `app_main` runs at 282 ms (196 ms without the loader). A full SHA-256 of
+the 236 KB test app takes about 45 ms; expect about 1 s for CrossPoint's 5 MB image, which happens
+only on trial boots and fallbacks.
+
+## Departures from the plan, and things learned
+
+These came up while building and testing, and will go into draft 0.2:
+
+1. **Stage 1 can't be "RAM segments only."** Boox's bootloader always maps a DROM and an IROM range;
+   with none, a HAL assert compiled into it fails. It also reads an `esp_app_desc_t` from the start
+   of segment 0 (eFuse block-revision check). The loader image therefore has a DROM segment
+   (app descriptor + stage 2), an IRAM segment (stage 1) and a 16-byte IROM placeholder.
+2. **`esptool elf2image` can't build a ≤ 64 KB image with both DROM and IROM:** it always puts the
+   next flash segment in a later 64 KB page (127 KB result). `mkimage.py` keeps both in page 0.
+   `esptool image-info` validates the result's checksum and hash.
+3. **`CONFIG_BOOTLOADER_SKIP_VALIDATE_*` must not be used.** They select
+   `BOOTLOADER_RESERVE_RTC_MEM`, and IDF's loader then writes into RTC fast memory on every boot.
+   Stage 2 instead link-wraps `bootloader_load_image()` to IDF's no-verify load.
+4. **`esp_image_verify()` followed by a no-verify load in the same boot corrupts the app.** The
+   verify sets a static `ram_obfs_value`, and the later load "de-obfuscates" (XORs) RAM segments it
+   copied in plain form. Stage 2 runs its own SHA-256 (`bootloader_sha256_flash_contents()`).
+5. **IDF's no-verify load doesn't check the header magic or chip id,** so a copy with a broken header
+   would boot. Stage 2's quick check validates the header itself.
+6. **The "extra DROM page" (plan §4.3)** is already done by IDF's `set_cache_and_start_app()`.
+7. **Boox's bootloader has logging compiled out** (there is no boot log on any port). It is built
+   without a UART console, so before starting the app it **detaches UART0 from GPIO43/44**. An app
+   with a UART console then runs but is silent and deaf on UART0. The test app and the dev loader
+   re-attach the pins; the Picco loader doesn't touch them.
+8. Boox's bootloader is ESP-IDF **5.5.4** and switches the flash to **QIO** at runtime (its header
+   says DIO). CrossPoint 2.1.0 is built on ESP-IDF **v5.5.5**.
+9. In QEMU, direct ROM SPI reads (`bootloader_flash_read(..., false)`) return data shifted by two
+   bytes; stage 2 reads through `bootloader_mmap()` instead.
+
+## 10. Risks and open questions
+
+| Item | Why it matters | How to settle it |
+|------|----------------|------------------|
+| Boox bootloader behaviour | Image checks, rollback setting and watchdog | Version known (5.5.4); no boot log exists, so test behaviour on the dev board |
+| Bootloader watchdog | The RTC watchdog keeps running into the app | Stage 2 re-arms it in `bootloader_init()`; full checks must stay well under its timeout |
+| Protected-write check | Blocks the updater from writing the inactive copy | `custom_sdkconfig` or a guarded raw write path (section 5) |
+| RAM window | Stage 2 must never overlap CrossPoint's segments | Linked from IDF 5.5.5's bootloader script; IDF checks overlaps at runtime |
+| Image growth | A copy is limited to 7.125 MiB | `mkflash.sh` fails above 7 MiB; CrossPoint's build should too |
+| Assumptions in CrossPoint | Code may expect its image at partition offset 0 | Audit the OTA, SD update and About code |
+| Flash wear | Each update writes two records plus a few bit-clears | Negligible |
+
+## 11. Path to upstream
+
+Develop the loader in its own repository and keep it opt-in, so CrossPoint's default stays Boox's
+untouched layout. Once phases 0 to 7 pass, share the design and test logs in
+[discussion #4309](https://github.com/crosspoint-reader/crosspoint-reader/discussions/4309) and propose:
+a clearly marked "A/B updates" option in the web flasher, updater support that turns on only when
+the boot state is present, and a documented way back to the standard layout.
+
+## References
+
+- ESP-IDF `components/bootloader_support/src/bootloader_utility.c` (image loading and MMU mapping)
+- ESP-IDF `components/bootloader_support/src/esp_image_format.c` (image checks, `ram_obfs_value`)
+- ESP-IDF `components/bootloader/subproject/main/ld/esp32s3/bootloader.ld` (bootloader RAM window)
+- ESP-IDF `components/esp_partition/partition_target.c` (protected flash regions)
+- ESP-IDF `examples/custom_bootloader/bootloader_override`
+- CrossPoint 2.1.0: `partitions_picco.csv`, `scripts/app_only_upload.py`, `src/network/OtaUpdater.cpp`,
+  `src/activities/settings/SettingsActivity.cpp`
+- ESP-IDF QEMU guide: docs.espressif.com, API Guides › Tools › QEMU

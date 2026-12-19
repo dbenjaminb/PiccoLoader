@@ -1,0 +1,14 @@
+CONFIG_IDF_TARGET="esp32s3"
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_ESPTOOLPY_FLASHMODE_DIO=y
+CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="../../test-apps/testapp/partitions_picco.csv"
+# Do NOT use CONFIG_BOOTLOADER_SKIP_VALIDATE_*: they select
+# CONFIG_BOOTLOADER_RESERVE_RTC_MEM, and then IDF's loader writes a retained block
+# into RTC fast memory on every boot (the loader must not touch RTC memory).
+# Stage 2 instead wraps bootloader_load_image() to load without hashing, and runs
+# its own SHA-256 only on trial boots and fallbacks (plan §4.2).
+CONFIG_BOOTLOADER_LOG_LEVEL_INFO=y
+# Keep the RTC watchdog on: it re-arms in bootloader_init() and resets a hung loader.
+CONFIG_BOOTLOADER_WDT_ENABLE=y

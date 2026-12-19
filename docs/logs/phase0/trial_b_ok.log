@@ -1,0 +1,118 @@
+Adding SPI flash device
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x4 (SPI_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x640
+load:0x403c8700,len:0xc84
+load:0x403cb700,len:0x2924
+entry 0x403c8898
+I (136) boot: ESP-IDF v5.5.5 2nd stage bootloader
+I (138) boot: compile time Dec 19 2026 05:23:14
+I (138) boot: Multicore bootloader
+I (146) boot: chip revision: v0.3
+I (147) boot: efuse block revision: v0.0
+I (149) boot.esp32s3: Boot SPI Speed : 80MHz
+I (149) boot.esp32s3: SPI Mode       : SLOW READ
+I (150) boot.esp32s3: SPI Flash Size : 16MB
+I (151) boot: Enabling RNG early entropy source...
+I (158) pldr: Picco A/B loader stage 2, built Dec 19 2026 05:23:16
+I (163) pldr: record seq=1 sector=0 active=B state=TRIAL fallback=A tries=0/3
+I (258) pldr: slot B: SHA-256 ok, 236496 bytes
+I (259) pldr: booting copy B at 0x820000
+I (261) esp_image: segment 0: paddr=00820020 vaddr=3c020020 size=0bfdch ( 49116) map
+I (262) esp_image: segment 1: paddr=0082c004 vaddr=3fc94600 size=03028h ( 12328) load
+I (265) esp_image: segment 2: paddr=0082f034 vaddr=40374000 size=00fe4h (  4068) load
+I (268) esp_image: segment 3: paddr=00830020 vaddr=42000020 size=1a4ech (107756) map
+I (269) esp_image: segment 4: paddr=0084a514 vaddr=40374fe4 size=0f5ech ( 62956) load
+I (273) esp_image: segment 5: paddr=00859b08 vaddr=50000000 size=0002ch (    44) load
+I (275) esp_image: segment 6: paddr=00859b3c vaddr=600fe000 size=0006ch (   108) load
+I (278) boot: Loaded app from partition at offset 0x820000
+I (279) boot: Disabling RNG early entropy source...
+W (602) rtcinit: o_code calibration fail
+
+I (312) cpu_start: Multicore app
+I (327) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+I (333) cpu_start: Pro cpu start user code
+I (334) cpu_start: cpu freq: 160000000 Hz
+I (334) app_init: Application information:
+I (334) app_init: Project name:     testapp
+I (334) app_init: App version:      1
+I (334) app_init: Compile time:     Dec 19 2026 04:29:12
+I (335) app_init: ELF file SHA256:  1089c5f7b...
+I (335) app_init: ESP-IDF:          v5.5.5
+I (335) efuse_init: Min chip rev:     v0.0
+I (335) efuse_init: Max chip rev:     v0.99 
+I (335) efuse_init: Chip rev:         v0.3
+I (336) heap_init: Initializing. RAM available for dynamic allocation:
+I (337) heap_init: At 3FC97F60 len 000517B0 (325 KiB): RAM
+I (337) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (337) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (338) heap_init: At 600FE06C len 00001F7C (7 KiB): RTCRAM
+I (350) spi_flash: detected chip: issi
+I (350) spi_flash: flash io: dio
+I (352) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (353) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (358) main_task: Started on CPU0
+I (378) main_task: Calling app_main()
+TESTAPP app=B variant=normal slot=B addr=0x829fe8 boot=1 rtc=1 reset=POWERON wake=0 state=TRIAL seq=1 active=B fallback=A tries_used=1/3 sector=0 t_app_main_ms=370
+I (438) testapp: write record seq=2 to 0xf1000: ESP_OK
+TESTAPP confirmed slot=B
+TESTAPP ready (i r s L c v t x)
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0x4 (SPI_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x640
+load:0x403c8700,len:0xc84
+load:0x403cb700,len:0x2924
+entry 0x403c8898
+I (1112) boot: ESP-IDF v5.5.5 2nd stage bootloader
+I (1113) boot: compile time Dec 19 2026 05:23:14
+I (1113) boot: Multicore bootloader
+I (1121) boot: chip revision: v0.3
+I (1121) boot: efuse block revision: v0.0
+I (1123) boot.esp32s3: Boot SPI Speed : 80MHz
+I (1124) boot.esp32s3: SPI Mode       : SLOW READ
+I (1124) boot.esp32s3: SPI Flash Size : 16MB
+I (1126) boot: Enabling RNG early entropy source...
+I (1132) pldr: Picco A/B loader stage 2, built Dec 19 2026 05:23:16
+I (1137) pldr: record seq=2 sector=1 active=B state=VALID fallback=A tries=0/3
+I (1142) pldr: booting copy B at 0x820000
+I (1143) esp_image: segment 0: paddr=00820020 vaddr=3c020020 size=0bfdch ( 49116) map
+I (1145) esp_image: segment 1: paddr=0082c004 vaddr=3fc94600 size=03028h ( 12328) load
+I (1148) esp_image: segment 2: paddr=0082f034 vaddr=40374000 size=00fe4h (  4068) load
+I (1151) esp_image: segment 3: paddr=00830020 vaddr=42000020 size=1a4ech (107756) map
+I (1152) esp_image: segment 4: paddr=0084a514 vaddr=40374fe4 size=0f5ech ( 62956) load
+I (1197) esp_image: segment 5: paddr=00859b08 vaddr=50000000 size=0002ch (    44) load
+I (1200) esp_image: segment 6: paddr=00859b3c vaddr=600fe000 size=0006ch (   108) load
+I (1202) boot: Loaded app from partition at offset 0x820000
+I (1203) boot: Disabling RNG early entropy source...
+I (1217) cpu_start: Multicore app
+I (1230) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+I (1231) cpu_start: Pro cpu start user code
+I (1231) cpu_start: cpu freq: 160000000 Hz
+I (1231) app_init: Application information:
+I (1231) app_init: Project name:     testapp
+I (1231) app_init: App version:      1
+I (1231) app_init: Compile time:     Dec 19 2026 04:29:12
+I (1232) app_init: ELF file SHA256:  1089c5f7b...
+I (1232) app_init: ESP-IDF:          v5.5.5
+I (1232) efuse_init: Min chip rev:     v0.0
+I (1232) efuse_init: Max chip rev:     v0.99 
+I (1232) efuse_init: Chip rev:         v0.3
+I (1233) heap_init: Initializing. RAM available for dynamic allocation:
+I (1233) heap_init: At 3FC97F60 len 000517B0 (325 KiB): RAM
+I (1233) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (1233) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (1233) heap_init: At 600FE06C len 00001F7C (7 KiB): RTCRAM
+I (1241) spi_flash: detected chip: issi
+I (1242) spi_flash: flash io: dio
+I (1243) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (1244) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (1248) main_task: Started on CPU0
+I (1248) main_task: Calling app_main()
+TESTAPP app=B variant=normal slot=B addr=0x829fe8 boot=1 rtc=1 reset=SW wake=0 state=VALID seq=2 active=B fallback=A tries_used=0/3 sector=1 t_app_main_ms=1254
+TESTAPP ready (i r s L c v t x)
