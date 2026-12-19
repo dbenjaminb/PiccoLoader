@@ -15,25 +15,31 @@ Plan: `Picco AB Loader Plan.pdf` (draft 0.1). Section numbers below (§) refer t
 | §7 tool setup (ESP-IDF, QEMU) | Done: ESP-IDF v5.5.5 + qemu-xtensa |
 | §3 check: stage-2 RAM window in IDF 5.5.5 | Done (see below) |
 | Dev board: Boox boot area flashed (review point 1) | Done |
-| §6 repo layout + git | Git repo, branch `main`, remote `git@github.com:dbenjaminb/PiccoLoader.git`. **Not pushed yet**: this Pi's SSH key isn't on GitHub |
-| test-apps (app_a, app_b, app_b_crash) | Done, built with IDF 5.5.5 |
-| tools: mkstate.py, mkflash.sh, qemu-run.sh, serlog.py, build-testapps.sh | Done |
+| §6 repo layout + git | Done: https://github.com/dbenjaminb/PiccoLoader (public), branch `main`, pushed over HTTPS with `gh` auth (this Pi's SSH key is not accepted by GitHub) |
+| test-apps | Done: app_a, app_b, app_b_crash, app_b_v2, app_a_v3, app_b_big (5.25 MB), built with IDF 5.5.5 |
+| tools: mkstate.py, mkflash.sh, qemu-run.sh, serlog.py, build-testapps.sh, phase0.py, phase2.py, phase4.py | Done |
 | Sanity: Boox bootloader starts app_a at 0xE0000 (no loader) | **Pass** on dev board and in QEMU; deep-sleep wake + RTC data OK on dev board |
 | loader/ (stage 1 + 2) | **Done**: `loader/build.sh dev` or `picco` → `out/loader.bin` / `out/loader-picco.bin` (61,504 bytes) |
 | §9 phase 0 (QEMU) | **Pass**: 9/9 scenarios (`tools/phase0.py`) |
 | §9 phase 1 (dev board) | **Pass**: 11/11 scenarios incl. 50 reboots and one deep-sleep wake (`TARGET=board tools/phase0.py`) |
 | §9 phase 2 (deep sleep) | **Pass**: 200/200 wakes with loader-picco, RTC counter 2..201, no other resets, app_main at 172 ms every wake. Baseline: the loader makes wakes *faster* (173 vs 202 ms for 254 KB; 173 vs 975 ms for 5.25 MB) |
+| §9 phase 3 (rollback) | **Pass**: covered by phase 0/1 `trial_b_crash_rollback` (3 tries, then VALID record for A) |
 | §9 phase 4 (updates) | **Pass**: 9/9 (`tools/phase4.py`): guard, round_trip, bad_sha, bad_image, truncated, oversize, chunk_retry, big (5.25 MB), repeat_20 |
-| §9 phases 5–7 | Not started |
+| §9 phase 5 (power cuts) | Not started (on hold, user 2026-12-19) |
+| §9 phase 6 (real CrossPoint image) | Not started (on hold, user 2026-12-19) |
+| §9 phase 7 (Picco) | Not started |
+| Plan §5: CrossPoint changes | Not started |
 
 ## Next steps
 
-1. Phase 5: power cuts during erase, write, verify, record write and trial boot (needs a switchable USB power supply or a relay on the board's 5 V).
-2. Phase 6: CrossPoint 2.1.0 image in copy A on the dev board.
-(User: leave phases 5 and 6 for now, 2026-12-19.)
-3. Phase 5: power-cut tests.
-4. Fold the plan corrections below into draft 0.2.
-5. Push to GitHub once this Pi has access (`git push -u origin main`). Copy the Picco backups off this Pi.
+On hold (user, 2026-12-19): phases 5 and 6.
+
+1. Copy the Picco backups (`backup/`) off this Pi, somewhere private.
+2. Fold the findings below into plan draft 0.2.
+3. Phase 5 (when resumed): power cuts during erase, write, verify, record write and trial boot. Needs a way to switch the board's power from the Pi (USB hub with per-port power switching, or a relay on 5 V). Reuse `tools/phase4.py`'s upload path.
+4. Phase 6 (when resumed): CrossPoint 2.1.0 Picco image in copy A on the dev board; check its start-up log.
+5. Phase 7: install on the Picco (README §8.2), only after 5 and 6 pass. Confirm the faster-wake finding there.
+6. CrossPoint changes (plan §5), using the test app's updater (`cmd_upload`, `guarded_erase/write`) as the reference.
 
 ## Dev board (N16R8)
 
@@ -41,7 +47,7 @@ Plan: `Picco AB Loader Plan.pdf` (draft 0.1). Section numbers below (§) refer t
 - ESP32-S3 (QFN56) rev v0.2, 8 MB PSRAM, 40 MHz crystal, MAC ec:d6:1b:d1:93:cc.
 - Flash 16 MB, Boya (mfr 0x68, device 0x4018), quad, 3.3 V. Secure Boot / flash encryption off, download mode on.
 - Original flash: `backup/devboard/devboard-orig.bin` (sha256 d73b6dd5…fb15), stock IDF layout with factory app at 0x10000.
-- Now: Boox bootloader + partition table + otadata (from `boox/`), 0x9000–0xE0000 erased, **dev loader at 0xE0000, VALID-A state, app_a at 0x100000, app_b at 0x820000**.
+- Now: Boox bootloader + partition table + otadata (from `boox/`), 0x9000–0xE0000 erased, **loader-picco at 0xE0000, VALID-B state, app_a at 0x100000, app_b_big at 0x820000** (left by the phase 2 baselines). `tools/phase0.py` / `phase4.py` reflash what they need.
 - Boox bootloader on it: ROM loads the same 3 segments as the Picco, then with no app at 0xE0000 it soft-resets in a loop (rst:0x3, Saved PC 0x403ccba9).
 
 ## Boox bootloader behaviour
@@ -173,4 +179,5 @@ Matches the plan's assumptions.
 - 2026-12-19: Phase 2 run started (loader-picco, 200 cycles). Wrote phase-4 updater in the test app (guarded erase/write, upload protocol, guard test), versioned + 5 MB variants, tools/phase4.py.
 - 2026-12-19: Phase 2 PASS: 200/200 deep-sleep wakes with loader-picco (docs/logs/phase2/picco-loader-200.log); app_main at 172 ms on every wake.
 - 2026-12-19: Phase 4 PASS 9/9 (docs/logs/phase4/). Numbers: 5.25 MB image transfer 121 s at 921600 baud; erase 1.7 s (mostly blank) to 12.3 s (full 5 MB); read-back SHA 1.6 s; esp_image_verify 0.5 s; loader's trial-boot SHA-256 of 5.25 MB ~0.4 s (SHA ok at 484 ms vs 78 ms normal boot). First full run: `big` failed on a host-script bug (re-expected a line already consumed; device behaved correctly, log kept as big-run1-script-bug.log), fixed and re-run PASS. Also fixed: host must not send for 300 ms after an upload (app returns to 115200 100 ms after its last line).
+- 2026-12-19: Pushed phase 2/4 work to GitHub (208efe6), then the baselines (0a9a860). User put phases 5 and 6 on hold.
 - 2026-12-19: Phase 2 baselines (same app build both ways): 30 wakes no-loader 202 ms vs loader-picco 173 ms; 5.25 MB image, 5 wakes each: 975 ms vs 173 ms. Boox's bootloader verifies the whole image at 0xE0000 every wake; the loader avoids that. Board left with loader-picco, VALID B, app_b_big in B.
