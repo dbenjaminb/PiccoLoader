@@ -67,17 +67,23 @@ The board tools refuse to flash unless `/dev/ttyACM0` is the dev board's CH343 (
 | §9 phase 5 (power cuts) | **Pass**: 190/190 cuts at 13 points (`tools/phase5.py`, logs docs/logs/phase5/, `summary.txt`). Power cut by the Pi itself (`tools/usbpower.py`) |
 | §9 phase 6 (real CrossPoint image) | Not started (on hold, user 2026-12-19) |
 | §9 phase 7 (Picco) | Not started |
-| Plan §5: CrossPoint changes | **Design written** in the fork's README (section "This fork: A/B updates on the Boox Picco"), branch `docs/picco-ab-readme` (pushed, commits fcb1aded + b1c5c414), with a reference page `docs/picco-ab-updates.md`; waiting for the user's review. Build setup in progress |
+| Plan §5: CrossPoint changes | **Design agreed, implementation started.** Fork docs merged into `develop` (PRs #1, #2: plan, reference page `docs/picco-ab-updates.md`, baseline build); decisions on branch `docs/picco-ab-decisions` (pushed, 87a0a959, PR not opened yet). Baseline build passes (5,407,024 B = 72.4% of a copy). **Change 1 (boot-state module)** written, host-tested (8/8), Picco build passes; pushed to `feat/picco-ab-updates` as a work-in-progress commit (ac0e70e2), **not yet through the fork's four handoff reviews** |
 
 ## Next steps
 
-On hold (user, 2026-12-19): phase 6. Phase 5 done (pass) the same day.
+Status at the user's break (2026-12-19 ~11:10). Phase 6 is on hold (user).
 
-1. Copy the Picco backups (`backup/`) off this Pi, somewhere private.
-2. Phase 5: done 2026-12-19, 190/190 (see "Phase 5: power cuts" below). Optional: re-run `sudo tools/setup-usb-power.sh` in a real terminal so `uhubctl` works without `-S` (its udev rule was fixed after the first run; `tools/usbpower.py` doesn't need it).
-3. Phase 6 (when resumed): CrossPoint 2.1.0 Picco image in copy A on the dev board; check its start-up log. The image can be cut from the Picco dump: `backup/picco-stock-1.bin[0xE0000 : 0xE0000+5358560]` (appended SHA-256 checks out). Its console is native USB, so watch the board's USB-OTG port, not the CH343.
-4. Phase 7: install on the Picco (plan 0.2 §8.2), only after phase 6 passes too. Confirm the faster-wake finding there.
-5. CrossPoint changes (plan §5): design is in the fork's README on branch `docs/picco-ab-readme` (pushed to the fork; README section + `docs/picco-ab-updates.md` reference page). Next: the user reviews it and answers its open questions; then implement in the fork, following its `CLAUDE.md` (firmware-handoff skill with four reviews; commits only with the user's approval, pushes only on request; no PRs). The test app's updater (`cmd_upload`, `guarded_erase/write`) is the reference.
+1. **Fork change 1, finish the handoff** (fork's `.agents/skills/firmware-handoff/SKILL.md`). The code is on `feat/picco-ab-updates` (WIP commit ac0e70e2, pushed at the user's request before the reviews; the commit message says so). Still to do:
+   - Ask the user, then run the four independent read-only review agents (correctness, architecture, embedded, i18n-docs), each given: the requirement, repo path, base `c0b495c1` (develop), the diff, the axis, and check results (host tests 8/8; `pio run -e picco` SUCCESS, 0 warnings; log `out/crosspoint-build/picco-build-2.log`).
+   - Fix accepted findings in one batch (one follow-up round at most); re-run host tests and a final `pio run -e picco`.
+   - Explain the design for the user's explicit acceptance: the record rules split from flash access for host tests; the running copy from `spi_flash_cache2phys` of a rodata marker (loader present = running from 0x100000 or 0x820000; a record isn't required, as the loader boots A without one); writes refused without the loader (the state sectors would be inside the running image) and when `seq` wouldn't outrank the newest record; `esp_flash_*` with the loader's absolute addresses rather than `esp_partition_*`.
+   - Expected reviewer points to answer: `src/network` uses the SDK directly (precedent: `OtaBootSwitch`, `FirmwareFlasher`); the module has no caller until change 3/4 (one commit per change, by plan); `writeRecord` aborts without change 2's wrap (prebuilt core `DANGEROUS_WRITE_ABORTS`).
+   - Commits need the user's approval; pushes need an explicit instruction. No co-author line in fork commits. Never open PRs (the user does; base must be the fork's `develop`, not upstream).
+2. **Fork changes 2–9** (plan in the fork's `docs/picco-ab-updates.md`, "Implementation plan"), one commit each, same handoff: 2 write-permission wrap; 3 SD path (inactive copy, read-back SHA-256, TRIAL record); 4 confirm at first screen (not after panic) + before deep sleep; 5 show update actions when the loader is present; 6 A/B marker, refuse images without it; 7 Wi-Fi via SD file from the fork's releases; 8 About shows A/B; 9 version comparison orders pre-release suffixes.
+3. Fork releases (step 3): check `release.yml` runs on the fork; first release e.g. `2.1.0-ab.1`.
+4. Phase 6 (when resumed): the fork's build behind the loader on the dev board (start-up, SD update trial/confirm/sleep, broken build rolls back). Needs the board's USB-OTG port cabled to the Pi (native-USB console). Stock 2.1.0 can also be cut from the dump: `backup/picco-stock-1.bin[0xE0000 : 0xE0000+5358560]`.
+5. Phase 7: install on the Picco (plan 0.2 §8.2), only after phase 6 and the fork changes pass. Confirm the faster-wake finding there.
+6. Optional: re-run `sudo tools/setup-usb-power.sh` in a real terminal so `uhubctl` works without `-S`.
 
 ## Dev board (N16R8)
 
@@ -174,6 +180,12 @@ Learned:
 - These cuts remove VBUS from a dev board with its own capacitors; the Picco runs from a battery, so its real-world equivalent is a brown-out or a flat battery. Not tested on the Picco itself.
 
 ## CrossPoint fork: findings (2026-12-19)
+
+**Building and testing the fork on this Pi** (all from `../crosspoint-reader-picco-ota`):
+- Firmware: `.venv/bin/pio run -e picco` (pioarduino core 6.1.19 in the fork's `.venv`). First build 41 min; later builds ~10 min, because PlatformIO's build cache refills most objects even when it resets `.pio/build/picco`; the single-core link is ~5 min of it. Log to `../picco/out/crosspoint-build/`.
+- Host tests: `cmake -S test -B <dir> && cmake --build <dir> --target PiccoBootRecordTest -j4 && <dir>/picco_boot_record/PiccoBootRecordTest` (system cmake + g++; gtest is fetched).
+- Formatting: clang-format 21.1.8 is in the fork's `.venv` (pip `clang-format`); run `PATH="$PWD/.venv/bin:$PATH" ./bin/clang-format-fix -g` for tracked files, and `.venv/bin/clang-format -i <file>` for new untracked ones (`-g` skips them).
+- Test vectors for the record come from this repo's `tools/mkstate.py` (install record VALID-A seq 1; TRIAL-B seq 2 with one try used).
 
 - Build: PlatformIO = pioarduino core 6.1.19 in the fork's ignored `.venv` (`. .venv/bin/activate; pio run -e picco`); platform espressif32 55.03.311, Arduino core 3.3.11 on **ESP-IDF 5.5.5**. The `picco` env extends `[base]` only: prebuilt core libs, no `custom_sdkconfig`, so no nested core pin. Build logs go to `out/crosspoint-build/`.
 - The prebuilt S3 core has `CONFIG_SPI_FLASH_DANGEROUS_WRITE_ABORTS=y`: a write inside the running partition **aborts**. `custom_sdkconfig` is not an option for the Picco (the custom core rebuild drops TinyUSB, needed for USB MSC). Plan: `-Wl,--wrap=esp_partition_main_flash_region_safe` (defined in `libesp_partition.a`, called from `libspi_flash.a`'s `main_flash_region_protected()` in `dio_opi/`), allowing only the inactive copy and the two boot-state sectors.
@@ -281,3 +293,6 @@ Matches the plan's assumptions.
 - 2026-12-19: Fork PR #1 (docs/picco-ab-readme) merged by the user into develop (bf8ebee3). Build result pushed on new branch `docs/picco-ab-build-baseline` (9624b6f1), for the user to PR.
 - 2026-12-19: README and plan 0.2 brought up to date with the fork: §5 links the fork and its reference page, the write-permission blocker now describes the abort and the link-time wrap (custom_sdkconfig ruled out), and the risks tables gain 'update source' and 'version scheme'.
 - 2026-12-19: User decided the fork's open questions (all as recommended): confirm at first screen (not after panic) + before deep sleep; Wi-Fi via SD file then the SD path; About shows A/B when the loader is present; loader-aware USB upload later; extend ota_version::isNewerThan() to order pre-release suffixes (2.1.0-ab.N). Fork PR #2 merged. Decisions pushed on fork branch docs/picco-ab-decisions (87a0a959), for the user to PR.
+- 2026-12-19: Fork change 1 (boot-state module) started on feat/picco-ab-updates (from develop c0b495c1), uncommitted: src/network/PiccoBootRecord.{h,cpp} (record rules, no SDK; host tests test/picco_boot_record, 8/8 pass against mkstate.py records), src/network/PiccoLoader.{h,cpp} (esp_flash read/write with read-back, running copy via spi_flash_cache2phys; refuses writes without the loader or with a seq that wouldn't win). All behind FREEINK_DEVICE_PICCO. clang-format 21 installed in the fork's .venv (pip). Nothing calls the module yet (later changes do). Next: Picco build, then the fork's four handoff reviews.
+- 2026-12-19: Change 1 Picco build passes (10 min incremental; PlatformIO's build cache refills most objects, the ~5 min link dominates), 0 warnings, firmware.bin still 5,407,024 B (module unreferenced so far; gc'd). Host tests 8/8. Waiting on the user before the four handoff reviews.
+- 2026-12-19: Break. Change 1 pushed as WIP to the fork's feat/picco-ab-updates (user asked to push all changes); handoff reviews still to run. Next steps rewritten for a cold pick-up.
