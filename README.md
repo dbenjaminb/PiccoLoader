@@ -8,10 +8,11 @@ table or safeboot**. It puts a loader at the start of the Picco's only app slot 
 CrossPoint behind it. Updates always go to the copy that isn't running. A new copy boots on trial
 and rolls back on its own if it never confirms.
 
-> **Status: experimental.** The loader is written and passes its tests in QEMU (phase 0) and on
-> an ESP32-S3 N16R8 dev board that runs Boox's real bootloader (phase 1). It has **not** been
-> installed on a Picco yet (phase 7), and CrossPoint does not support it yet (section 5).
-> Don't install it on a device you can't recover over USB.
+> **Status: experimental.** The loader is written and passes phases 0–4: in QEMU, and on an
+> ESP32-S3 N16R8 dev board that runs Boox's real bootloader (hand-over, 200 deep-sleep wakes,
+> rollback, and updates written by the running copy). It has **not** been installed on a Picco yet
+> (phase 7), and CrossPoint does not support it yet (section 5). Don't install it on a device you
+> can't recover over USB.
 
 The design comes from *Picco A/B Loader: design, build, install and test plan* (draft 0.1,
 [`Picco AB Loader Plan.pdf`](Picco%20AB%20Loader%20Plan.pdf)). This README summarizes that plan and

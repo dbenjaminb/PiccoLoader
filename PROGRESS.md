@@ -4,6 +4,35 @@ Last updated: 2026-12-19
 
 Plan: `Picco AB Loader Plan.pdf` (draft 0.1). Section numbers below (§) refer to it.
 
+## Picking this up
+
+Read this file, then `docs/plan-draft-0.2.md` (the current plan) and `README.md`.
+
+**What exists only on this Pi (not in git):**
+- `backup/` — the two Picco dumps and the dev board's original flash. **Irreplaceable** (the Picco's stock firmware and NVS); private (NVS may hold Wi-Fi credentials). Not yet copied anywhere else.
+- `boox/*.bin` — cut from the Picco dump (README §7 shows the one-liner); Boox's firmware, so never committed. Hashes in `boox/README.md`.
+- `out/` — all build output; rebuild with the commands below.
+- ESP-IDF v5.5.5 in `~/esp/esp-idf-v5.5.5`, esptool v5 in `~/.venvs/esptool`, `gh` login for pushing.
+
+**Rebuild and re-test from a fresh clone** (about 15 min of builds on the Pi):
+```sh
+. ~/esp/esp-idf-v5.5.5/export.sh
+loader/build.sh dev && loader/build.sh picco        # out/loader.bin, out/loader-picco.bin
+tools/build-testapps.sh                             # 6 variants; also generates out/blob/bigblob.bin
+python3 tools/phase0.py                             # QEMU, 9 scenarios, no hardware needed
+PY=$(ls ~/.espressif/python_env/*/bin/python)       # has pyserial
+TARGET=board $PY tools/phase0.py                    # dev board: phase 1 (11 scenarios)
+$PY tools/phase2.py LABEL [--stop-after N]          # dev board: deep-sleep loop (needs a configuration flashed first)
+$PY tools/phase4.py [scenario ...]                  # dev board: update scenarios (9)
+```
+The board tools refuse to flash unless `/dev/ttyACM0` is the dev board's CH343 (`1a86`). The Picco shows up under the same name.
+
+**Git:** https://github.com/dbenjaminb/PiccoLoader (public), branch `main`. Push with plain `git push`: the remote is HTTPS and git uses `gh`'s login (`gh auth setup-git`). This Pi's SSH key is **not** accepted by GitHub. The repo's own git identity is `dbenjaminb` with the GitHub noreply address; the account rejects pushes that expose a private email.
+
+**Session gotchas:**
+- Long board runs (phase 2's 200 cycles about 19 min, phase 4 about 8 min) are best run in the background; logs fill in as they go.
+- After an upload the test app returns to 115200 baud 100 ms after its last line: the host must not send anything for about 300 ms (`tools/phase4.py` handles it).
+
 ## Status at a glance
 
 | Step | State |
@@ -36,9 +65,9 @@ Plan: `Picco AB Loader Plan.pdf` (draft 0.1). Section numbers below (§) refer t
 On hold (user, 2026-12-19): phases 5 and 6.
 
 1. Copy the Picco backups (`backup/`) off this Pi, somewhere private.
-2. Phase 5 (when resumed): power cuts during erase, write, verify, record write and trial boot. Needs a way to switch the board's power from the Pi (USB hub with per-port power switching, or a relay on 5 V). Reuse `tools/phase4.py`'s upload path.
-3. Phase 6 (when resumed): CrossPoint 2.1.0 Picco image in copy A on the dev board; check its start-up log.
-4. Phase 7: install on the Picco (README §8.2), only after 5 and 6 pass. Confirm the faster-wake finding there.
+2. Phase 5 (when resumed): power cuts during erase, write, verify, record write and trial boot, ≥ 20 per point. Needs a way to switch the board's power from the Pi (USB hub with per-port power switching, e.g. via `uhubctl`, or a relay on 5 V). Idea: reuse `tools/phase4.py`'s upload path, and add a test-app option to pause or print a marker at each point so the cut lands where intended. After each cut: boot, check it runs a working copy and the record is sane.
+3. Phase 6 (when resumed): CrossPoint 2.1.0 Picco image in copy A on the dev board; check its start-up log. The image can be cut from the Picco dump: `backup/picco-stock-1.bin[0xE0000 : 0xE0000+5358560]` (appended SHA-256 checks out). Its console is native USB, so watch the board's USB-OTG port, not the CH343.
+4. Phase 7: install on the Picco (plan 0.2 §8.2), only after 5 and 6 pass. Confirm the faster-wake finding there.
 5. CrossPoint changes (plan §5), using the test app's updater (`cmd_upload`, `guarded_erase/write`) as the reference.
 
 ## Dev board (N16R8)
@@ -72,7 +101,7 @@ On hold (user, 2026-12-19): phases 5 and 6.
   - RTC watchdog stays on (re-armed by `bootloader_init()`); "halt" = spin until it resets.
 - **Stage 1** (`loader/stage1/stage1.c`): runs in app IRAM at 0x40380000, checks every stage-2 segment lies in the bootloader window (and below SP − 1 KB), copies them, calls stage 2's entry. Image packed by `loader/stage1/mkimage.py` (own packer).
 
-## Findings that change the plan (for draft 0.2)
+## Findings that change the plan (folded into draft 0.2)
 
 - **The loader makes every boot and wake faster, not slower.** Boox's bootloader fully verifies (SHA-256 + checksum) the image at 0xE0000 on every boot, deep-sleep wakes included. With the loader that image is the 61 KB loader; stage 2 then does only the quick header check. Deep-sleep wake to app_main, same test apps, same board: 254 KB app 202 ms without loader vs 173 ms with; 5.25 MB app 975 ms vs 173 ms. So today's CrossPoint (5.36 MB) likely spends ~0.8 s per wake in Boox's verification, and the loader would remove it. To confirm on the Picco itself in phase 7. Logs: docs/logs/phase2/nolo-*.log, picco-loader-*.log.
 
@@ -88,7 +117,7 @@ On hold (user, 2026-12-19): phases 5 and 6.
 
 ## Test apps and tools (how to use)
 
-- Build all: `tools/build-testapps.sh` → `out/app_a.bin`, `out/app_b.bin`, `out/app_b_crash.bin`, plus `out/idf-bootloader.bin` / `out/idf-partition-table.bin` (stock IDF 5.5.5, for comparison). Full build ~10 min the first time, ~1.5 min after.
+- Build all: `tools/build-testapps.sh [names]` → `out/app_*.bin` (6 variants, below), plus `out/idf-bootloader.bin` / `out/idf-partition-table.bin` (stock IDF 5.5.5, for comparison). Each variant has its own build dir (`test-apps/testapp/build_<name>`): ~2–3 min each from scratch, much less after.
 - One project `test-apps/testapp` (not separate app_a/app_b dirs as §6 says): `-DAPP_NAME=A|B`, `-DCRASH_BEFORE_CONFIRM=1`.
 - Uses Picco partition table `test-apps/testapp/partitions_picco.csv`; the generated binary is byte-identical to Boox's.
 - `CONFIG_SPI_FLASH_DANGEROUS_WRITE_ALLOWED=y` (state sectors are inside the running partition).
@@ -96,7 +125,7 @@ On hold (user, 2026-12-19): phases 5 and 6.
 - Variants (`tools/build-testapps.sh [names]`): app_a, app_b (v1), app_b_crash, app_b_v2, app_a_v3, app_b_big (v4, 5,000,000-byte random blob embedded, CrossPoint-sized).
 - `tools/phase2.py LABEL`: deep-sleep loop runner (logs docs/logs/phase2/). `tools/phase4.py [scenario]`: update scenarios (logs docs/logs/phase4/).
 - Its slot comes from `spi_flash_cache2phys()` of a rodata marker.
-- Boot-state struct: `common/boot_state/include/boot_state.h` (static_asserts: size 96, crc at 88, tries at 92). crc = zlib CRC-32 = `esp_rom_crc32_le(0, …)` (same convention as otatool; still to confirm on chip).
+- Boot-state struct: `common/boot_state/include/boot_state.h` (static_asserts: size 96, crc at 88, tries at 92). crc = zlib CRC-32 = `esp_rom_crc32_le(0, …)`; confirmed on the chip (the loader accepts `mkstate.py`'s records, and `mkstate`-style checks accept the app's).
 - `tools/mkstate.py`: builds the 8 KB state area (`--active`, `--state`, `--tries-used`, `--sector`, `--seq`, `--empty`). Checks each image's appended SHA-256.
 - `tools/mkflash.sh`: merges a 16 MB image (Boox boot area + loader + state + A + B); `--no-loader` puts app A at 0xE0000; `--idf-bootloader` uses the stock one.
 - `tools/qemu-run.sh IMG SECS`: runs it in QEMU like `idf.py qemu` (-m 32M, default eFuse file in out/qemu/).
@@ -105,7 +134,7 @@ On hold (user, 2026-12-19): phases 5 and 6.
 
 ## Boox bootloader: UART pins
 
-Boox's bootloader is built without a UART console. Before starting the app it runs `release_default_console_io()`: GPIO43 (U0TXD) becomes a plain GPIO with output disabled, U0RXD is disconnected. An app with a UART console never re-routes them, so it runs but is silent and deaf on UART0 (looks like a hang). Fix in the test app: `uart_set_pin(UART_NUM_0, 43, 44, …)` first thing in `app_main`; logs before that are lost on hardware (QEMU doesn't model this, so it shows them). The loader will meet the same issue.
+Boox's bootloader is built without a UART console. Before starting the app it runs `release_default_console_io()`: GPIO43 (U0TXD) becomes a plain GPIO with output disabled, U0RXD is disconnected. An app with a UART console never re-routes them, so it runs but is silent and deaf on UART0 (looks like a hang). Fix in the test app: `uart_set_pin(UART_NUM_0, 43, 44, …)` first thing in `app_main`; logs before that are lost on hardware (QEMU doesn't model this, so it shows them). The dev loader does the same; the Picco loader leaves the pins alone. CrossPoint's console on the Picco is native USB (303a:4001), so probably unaffected (check in phase 6).
 
 ## Backups (§8.2 step 2)
 
@@ -152,13 +181,15 @@ Matches the plan's assumptions.
 
 ## Tools on this Pi
 
-- esptool v5.7.0 was installed in a throwaway venv in the session scratchpad; it may be gone. Reinstall with `python3 -m venv ~/.venvs/esptool && ~/.venvs/esptool/bin/pip install esptool`.
+- esptool v5.7.0: `~/.venvs/esptool/bin/esptool` (reinstall: `python3 -m venv ~/.venvs/esptool && ~/.venvs/esptool/bin/pip install esptool`). IDF's own esptool is v4 (underscore commands).
+- pyserial: in IDF's Python, `~/.espressif/python_env/idf5.5_py3.13_env/bin/python`. Use it for `tools/phase0.py` (board mode), `phase2.py`, `phase4.py`, `serlog.py`.
+- `gh` is logged in as dbenjaminb (HTTPS) and set as git's credential helper.
 - esptool v5 syntax: `esptool`, `read-flash`, `--before no-reset --after no-reset`. A plain connect (default `--before`) resets the Picco into download mode; `--after no-reset` keeps it there. Press reset or unplug to boot normally.
 - User is in `dialout`.
 - All §7 apt prerequisites are already installed (Debian 13 trixie, aarch64). No sudo without a password.
 - ESP-IDF v5.5.5: `~/esp/esp-idf-v5.5.5` (shallow clone). Logs in `~/esp/{clone,install,qemu}.log`. Activate with `. ~/esp/esp-idf-v5.5.5/export.sh`.
 
-## Review notes on the plan (to fold into draft 0.2)
+## Review notes on the plan (all folded into draft 0.2)
 
 1. Test with Boox's real bootloader on the N16R8 for phases 1–6 (backup now exists), not only a stock IDF one.
 2. Specify stage 2's stack location; include it and ROM data in the runtime overlap check.
@@ -182,3 +213,4 @@ Matches the plan's assumptions.
 - 2026-12-19: Pushed phase 2/4 work to GitHub (208efe6), then the baselines (0a9a860). User put phases 5 and 6 on hold.
 - 2026-12-19: Phase 2 baselines (same app build both ways): 30 wakes no-loader 202 ms vs loader-picco 173 ms; 5.25 MB image, 5 wakes each: 975 ms vs 173 ms. Boox's bootloader verifies the whole image at 0xE0000 every wake; the loader avoids that. Board left with loader-picco, VALID B, app_b_big in B.
 - 2026-12-19: Wrote plan draft 0.2 (docs/plan-draft-0.2.md, Markdown; no PDF renderer on this Pi). Keeps 0.1's sections 1–11, marks every change, adds a 'what changed' table and per-phase status.
+- 2026-12-19: Hand-over check: added 'Picking this up' (what lives only on this Pi, rebuild and test commands, git/push setup, gotchas); fixed stale tool paths and notes; recorded that CrossPoint 2.1.0 can be cut from the Picco dump for phase 6.
