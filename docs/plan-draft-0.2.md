@@ -27,6 +27,7 @@ repository; test logs are in [`docs/logs/`](logs).
 | 8.1 | The dev board runs Boox's real bootloader, partition table and otadata | Review note 1 |
 | 8.2 | No button combination needed; Boox's bootloader has no boot log | Found on the Picco |
 | 9, 10 | Status and results per phase; risks updated, new ones added | Testing |
+| 9 | Phase 5 power is switched by the Pi 4 itself; extra cut points aimed inside the ~17 ms record writes and at records left erased or half written | Phase 5 |
 
 ---
 
@@ -311,8 +312,8 @@ over USB would lose A/B updates. The web flasher needs a loader-aware option, or
 
 **Power loss is safe at every step:** during steps 2 and 3 the boot state still points at the old
 copy; a torn record write in step 4 fails its checksum, so the older record wins; a crash or power
-loss before step 5 uses up a try, and after three the loader returns to the old copy. (Phase 5 is
-the test of this claim.)
+loss before step 5 uses up a try, and after three the loader returns to the old copy. (Phase 5
+tested this claim: 190 cuts, all pass.)
 
 **Measured costs** (dev board, 5.25 MB image): erase 1.7 s (mostly blank) to 12.3 s (full);
 read-back SHA-256 1.6 s; `esp_image_verify()` 0.5 s; the trial boot adds about 0.4 s once. The
@@ -325,13 +326,14 @@ differ.
 |------|---------|
 | `loader/` | Stage 1 (C, linker script, `mkimage.py` packer) and stage 2 (IDF bootloader override); `build.sh dev\|picco` → `out/loader.bin` / `out/loader-picco.bin` |
 | `common/boot_state/` | The boot-state record and helpers, shared by the loader and the apps |
-| `test-apps/testapp/` | One ESP-IDF test app built as `app_a`, `app_b`, `app_b_crash` (crashes before confirming), `app_b_v2`, `app_a_v3`, `app_b_big` (5.25 MB). Prints one status line per boot, confirms trials, and takes commands over serial: info, restart, deep sleep, a 200-cycle sleep loop, crash, verify, start a trial, erase the boot state, **receive an image for the other slot**, test the write guard |
+| `test-apps/testapp/` | One ESP-IDF test app built as `app_a`, `app_b`, `app_b_crash` (crashes before confirming), `app_b_v2`, `app_a_v3`, `app_b_big` (5.25 MB). Prints one status line per boot, confirms trials, and takes commands over serial: info, restart, deep sleep, a 200-cycle sleep loop, crash, verify, start a trial, erase the boot state, **receive an image for the other slot**, test the write guard, and (phase 5) stop inside a record write. Prints a marker line before each risky step; after a power-on it ignores input for 1.5 s, then prints `TESTAPP ready` |
 | `tools/mkstate.py` | Builds the boot-state sectors (`state.bin`) for a given active slot, state and images |
 | `tools/mkflash.sh` | Merges Boox's boot area, loader, state and both apps into a 16 MB image (for QEMU); fails if an app is over 7 MiB |
 | `tools/phase0.py` | Loader scenarios in QEMU, or on the dev board with `TARGET=board` |
 | `tools/phase2.py`, `tools/phase4.py` | Deep-sleep loop; update scenarios and the host side of the upload protocol |
+| `tools/phase5.py`, `tools/usbpower.py` | Power cuts at 13 points of an update, with checks after each; switching the Pi 4's USB port power in ~1 ms |
 | `boox/` | Boox's bootloader, partition table and otadata cut from your own backup (not in the repository) |
-| `docs/` | This plan, test logs (`docs/logs/phase0`, `phase1`, `phase2`, `phase4`) |
+| `docs/` | This plan, test logs (`docs/logs/phase0`, `phase1`, `phase2`, `phase4`, `phase5`) |
 
 ## 7. Tool setup
 
@@ -419,7 +421,7 @@ Each phase must pass before the next starts. Serial logs of every run are in `do
 | 2. Deep sleep | N16R8 | `tools/phase2.py`: app_a sleeps 5 s on a timer, 200 cycles, Picco build of the loader; compare with the same app without the loader | No failed wakes; RTC data survives; loader adds well under 100 ms on quick-check boots | **Pass** 200/200. The loader *saves* time: 173 vs 202 ms (254 KB app), 173 vs 975 ms (5.25 MB) |
 | 3. Rollback | N16R8 | Trial of a B that crashes before confirming | After 3 tries the loader writes a VALID record for A and boots it | **Pass** (`trial_b_crash_rollback`) |
 | 4. Updates | N16R8 | `tools/phase4.py`: the running app receives the other copy over serial, verifies it, starts a trial; the new copy confirms. Also refused uploads, the write guard, a 5.25 MB image, 20 updates in a row | B becomes VALID; a second update returns to A; bad uploads change nothing | **Pass** 9/9 |
-| 5. Power cuts | N16R8 | Cut power at chosen points during erase, write, verify, record write and the trial boot; at least 20 cuts per point. Needs power switched from the host (USB hub with per-port power, or a relay) | Always boots a working copy; never needs USB recovery | On hold |
+| 5. Power cuts | N16R8 | Cut power at chosen points during erase, write, verify, record write and the trial boot; at least 20 cuts per point. Power switched by the host: the Pi 4's own USB port power (`tools/usbpower.py`) | Always boots a working copy; never needs USB recovery | **Pass** 190/190 (`tools/phase5.py`): 20 cuts each during erase, write, verify, the TRIAL record write, the trial boot and the confirm; 10 late in the write; 5 each with a record left erased or half written; 40 more aimed inside the 17 ms record writes. Every cut: board came back by itself on the old copy or the confirmed new one, and the next update worked |
 | 6. Real image | N16R8 | `crosspoint-2.1.0-picco.bin` in copy A | CrossPoint's start-up log appears. Missing-hardware errors after that are expected | On hold |
 | 7. Picco | Picco | Install as in 8.2. Read, sleep and wake 50 times, SD update, Wi-Fi update, then a deliberately broken build. Measure wake time with and without the loader | Everything works as before; the broken build rolls back on its own; wakes are not slower | Not started |
 

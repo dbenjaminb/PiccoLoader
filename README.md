@@ -8,9 +8,9 @@ table or safeboot**. It puts a loader at the start of the Picco's only app slot 
 CrossPoint behind it. Updates always go to the copy that isn't running. A new copy boots on trial
 and rolls back on its own if it never confirms.
 
-> **Status: experimental.** The loader is written and passes phases 0–4: in QEMU, and on an
+> **Status: experimental.** The loader is written and passes phases 0–5: in QEMU, and on an
 > ESP32-S3 N16R8 dev board that runs Boox's real bootloader (hand-over, 200 deep-sleep wakes,
-> rollback, and updates written by the running copy). It has **not** been installed on a Picco yet
+> rollback, updates written by the running copy, and 190 power cuts during updates). It has **not** been installed on a Picco yet
 > (phase 7), and CrossPoint does not support it yet (section 5). Don't install it on a device you
 > can't recover over USB.
 
@@ -231,9 +231,9 @@ loss before step 5 uses up a try, and after three tries the loader returns to th
 |------|---------|
 | [`loader/`](loader) | Stage 1 and stage 2 sources, linker script, image packer, `build.sh` |
 | [`common/boot_state/`](common/boot_state) | The boot-state record (`boot_state.h`), shared by the loader and the apps |
-| [`test-apps/testapp/`](test-apps/testapp) | One ESP-IDF test app, built as `app_a`, `app_b` and `app_b_crash` (crashes before confirming) |
+| [`test-apps/testapp/`](test-apps/testapp) | One ESP-IDF test app, built as `app_a`, `app_b`, `app_b_crash` (crashes before confirming), `app_b_v2`, `app_a_v3` and `app_b_big` (5.25 MB). Takes one-letter commands over serial; send them only after it prints `TESTAPP ready` |
 | [`tools/`](tools) | Build, image, QEMU and test tooling (below) |
-| [`docs/logs/`](docs/logs) | Serial logs of the test runs (phase0 = QEMU; phase1, phase2, phase4 = dev board) |
+| [`docs/logs/`](docs/logs) | Serial logs of the test runs (phase0 = QEMU; phase1, phase2, phase4, phase5 = dev board) |
 | [`boox/`](boox) | Where to put Boox's bootloader, partition table and otadata cut from your own backup (binaries not included) |
 | [`PROGRESS.md`](PROGRESS.md) | Working log: device facts, findings, status, next steps |
 | `Picco AB Loader Plan.pdf` | The original design plan (draft 0.1) |
@@ -250,6 +250,9 @@ loss before step 5 uses up a try, and after three tries the loader returns to th
 | `tools/phase0.py` | Scenario runner: QEMU by default; `TARGET=board` flashes the dev board and runs over serial |
 | `tools/phase2.py` | Deep-sleep loop on the dev board: counts wakes, checks RTC data, reports wake timing |
 | `tools/phase4.py` | Update scenarios on the dev board, plus the host side of the test app's upload protocol |
+| `tools/phase5.py` | Power cuts at 13 points of an update, with checks after each cut (logs in `docs/logs/phase5/`, one line per cut in `summary.txt`) |
+| `tools/usbpower.py` | Cuts or restores the Pi 4's USB port power in about 1 ms (the four ports switch together) |
+| `tools/setup-usb-power.sh` | One-time setup for that: installs `uhubctl` and a udev rule for the `dialout` group (run with sudo) |
 | `tools/serlog.py` | Resets the dev board and prints its serial output; can send keys |
 
 The test app prints one machine-readable `TESTAPP …` line per boot and takes one-letter commands
@@ -344,7 +347,7 @@ Each phase must pass before the next one starts. Serial logs of every run go in 
 | 2. Deep sleep | N16R8 | `tools/phase2.py`: app_a sleeps 5 s on a timer, 200 cycles; measure loader time | No failed wakes; RTC data survives; loader adds well under 100 ms on quick-check boots | **Pass** (200/200, `app_main` at 172 ms every wake; faster than without the loader, see below) |
 | 3. Rollback | N16R8 | Trial of a B that crashes before confirming | After 3 tries the loader writes a VALID record for A and boots it | **Pass** (`trial_b_crash_rollback`) |
 | 4. Updates | N16R8 | `tools/phase4.py`: app_a receives B over serial, verifies, starts a trial; B confirms | B becomes VALID; a second update returns to A | **Pass** (9/9, incl. a 5.25 MB image and 20 updates in a row) |
-| 5. Power cuts | N16R8 | Pull USB power during erase, write, verify, state write and trial boot; ≥ 20 cuts per point | Always boots a working copy; never needs USB recovery | To do |
+| 5. Power cuts | N16R8 | `tools/phase5.py`: the Pi cuts the board's USB power (`tools/usbpower.py`) during erase, write, verify, record write and trial boot; ≥ 20 cuts per point | Always boots a working copy; never needs USB recovery | **Pass** 190/190 (`tools/phase5.py`): 20 cuts each during erase, write, verify, the TRIAL record write, the trial boot and the confirm; 10 late in the write; 5 each with a record left erased or half written; 40 more aimed inside the 17 ms record writes. Every cut: board came back by itself on the old copy or the confirmed new one, and the next update worked |
 | 6. Real image | N16R8 | `crosspoint-2.1.0-picco.bin` in copy A | CrossPoint's start-up log appears | To do |
 | 7. Picco | Picco | Install as in 8.2; read, sleep and wake 50 times; SD update, Wi-Fi update, then a deliberately broken build | Everything works as before; the broken build rolls back on its own | To do |
 
@@ -405,6 +408,11 @@ These came up while building and testing, and will go into draft 0.2:
    says DIO). CrossPoint 2.1.0 is built on ESP-IDF **v5.5.5**.
 9. In QEMU, direct ROM SPI reads (`bootloader_flash_read(..., false)`) return data shifted by two
    bytes; stage 2 reads through `bootloader_mmap()` instead.
+10. **Phase 5 needs no extra hardware on a Raspberry Pi 4:** its four USB ports share one power
+    switch, which `tools/usbpower.py` flips in about 1 ms. A boot-state record write (sector erase
+    plus 96 bytes) takes only ~17 ms, so cuts aimed at it need a 0–20 ms window. Junk bytes from the
+    dev board's USB-UART powering up can read as test-app commands, so the test app ignores input
+    for 1.5 s after a power-on.
 
 ## 10. Risks and open questions
 

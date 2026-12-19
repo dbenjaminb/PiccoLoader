@@ -61,9 +61,9 @@ class Dev:
 
     def flash(self, a="app_a", b="app_b"):
         subprocess.run(f"python3 tools/mkstate.py --active A --img-a out/{a}.bin --img-b out/{b}.bin "
-                       f"-o out/state.bin", shell=True, check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
+                       f"-o out/state4.bin", shell=True, check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
         subprocess.run(f"{ESPTOOL} -p {PORT} -b 921600 --after no-reset write-flash --flash-mode keep "
-                       f"--flash-freq keep --flash-size keep 0xE0000 out/loader.bin 0xF0000 out/state.bin "
+                       f"--flash-freq keep --flash-size keep 0xE0000 out/loader.bin 0xF0000 out/state4.bin "
                        f"0x100000 out/{a}.bin 0x820000 out/{b}.bin", shell=True, check=True, cwd=ROOT,
                        stdout=subprocess.DEVNULL)
         self.note(f"flashed loader, VALID A, A={a}, B={b}")

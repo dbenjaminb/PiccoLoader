@@ -13,6 +13,12 @@
  *   x  erase the boot-state sectors (back to "no record")
  *   u  receive a new image for the OTHER slot over the UART (phase 4, tools/upload.py)
  *   z  check that the write guard refuses everything outside the other slot
+ *   P0/P1/P2  phase 5: pause the next record write never / after its erase /
+ *             halfway through writing it (the host then cuts the power)
+ *
+ * Phase 5 also uses "TESTAPP mark <step>" lines, printed just before each
+ * risky step (erase, verify, record write), to time its power cuts, and a
+ * 300 ms window before a trial is confirmed in which P1/P2 can be sent.
  *
  * Build options: -DAPP_VERSION=N (printed as ver=N), -DBIG_BLOB=file (embeds the
  * file in rodata, to make a CrossPoint-sized image).
@@ -64,6 +70,7 @@ RTC_DATA_ATTR static uint32_t s_rtc_boots;      /* survives deep sleep only */
 RTC_DATA_ATTR static uint32_t s_rtc_magic;
 RTC_DATA_ATTR static uint32_t s_loop_left;      /* deep-sleep loop cycles to go */
 static uint32_t s_boot_count;                   /* this power-on, in RAM only */
+static int s_pause;                             /* phase 5: 0 none, 1 after erase, 2 half written */
 
 static const char *slot_name(int s)
 {
@@ -100,6 +107,27 @@ static int own_slot(void)
     return bs_slot_of(own_flash_addr());
 }
 
+/* Phase 5: tell the host a risky step starts now (it may time a power cut from it). */
+static void mark(const char *fmt, ...)
+{
+    va_list ap;
+    va_start(ap, fmt);
+    printf("TESTAPP mark ");
+    vprintf(fmt, ap);
+    printf("\n");
+    va_end(ap);
+    fflush(stdout);
+    uart_wait_tx_idle_polling(UART_NUM_0);
+}
+
+/* Phase 5: stay here until the power is cut. */
+static void __attribute__((noreturn)) pause_here(const char *at)
+{
+    printf("TESTAPP paused at=%s\n", at);
+    fflush(stdout);
+    for (;;) vTaskDelay(pdMS_TO_TICKS(100));
+}
+
 static void read_records(boot_state_t r[2])
 {
     esp_flash_read(NULL, &r[0], BS_SECTOR_0, sizeof(r[0]));
@@ -112,7 +140,13 @@ static esp_err_t write_record(int idx, boot_state_t *rec)
     uint32_t addr = idx ? BS_SECTOR_1 : BS_SECTOR_0;
     rec->tries = 0xFFFFFFFFu;
     rec->crc32 = bs_crc(rec);
+    mark("record seq=%" PRIu32 " state=%s sector=%d", rec->seq, rec->state == STATE_TRIAL ? "TRIAL" : "VALID", idx);
     esp_err_t err = esp_flash_erase_region(NULL, addr, BS_SECTOR_SIZE);
+    if (s_pause == 1) pause_here("record_erased");
+    if (s_pause == 2) {
+        esp_flash_write(NULL, rec, addr, sizeof(*rec) / 2);
+        pause_here("record_half");
+    }
     if (err == ESP_OK) err = esp_flash_write(NULL, rec, addr, sizeof(*rec));
     boot_state_t back;
     if (err == ESP_OK) err = esp_flash_read(NULL, &back, addr, sizeof(back));
@@ -159,6 +193,15 @@ static void confirm_if_trial(void)
     fflush(stdout);
     abort();
 #endif
+    /* Phase 5: a short window in which the host can ask for a pause in the
+     * confirm's record write ('P' then '1' or '2'). */
+    printf("TESTAPP confirm pending\n");
+    fflush(stdout);
+    uint8_t k[2];
+    if (uart_read_bytes(UART_NUM_0, k, 2, pdMS_TO_TICKS(300)) == 2 && k[0] == 'P' && k[1] >= '0' && k[1] <= '2') {
+        s_pause = k[1] - '0';
+        printf("TESTAPP pause=%d\n", s_pause);
+    }
     rec.seq++;
     rec.state = STATE_VALID;
     if (write_record(1 - idx, &rec) == ESP_OK) printf("TESTAPP confirmed slot=%s\n", slot_name(slot));
@@ -208,6 +251,7 @@ static void cmd_trial(void)
     if (me == SLOT_NONE) { printf("TESTAPP not running from a slot\n"); return; }
     int other = 1 - me;
     esp_image_metadata_t md;
+    mark("verify slot=%s", slot_name(other));
     esp_err_t err = verify_slot(other, &md);
     if (err != ESP_OK) { printf("TESTAPP slot %s does not verify: %s\n", slot_name(other), esp_err_to_name(err)); return; }
     if (start_trial(me, other, &md) == ESP_OK) {
@@ -348,6 +392,7 @@ static void cmd_upload(void)
         return;
     }
 
+    mark("erase");
     uint32_t t0 = now_ms();
     uint32_t erase_len = (hdr.len + UP_BLOCK - 1) / UP_BLOCK * UP_BLOCK;
     for (uint32_t off = 0; off < erase_len; off += UP_BLOCK) {
@@ -394,6 +439,7 @@ static void cmd_upload(void)
     uint32_t t_xfer = now_ms() - t0;
 
     /* Read back from flash, not from RAM. */
+    mark("verify slot=%s", slot_name(other));
     t0 = now_ms();
     uint8_t sha[32];
     mbedtls_sha256_context ctx;
@@ -486,7 +532,16 @@ void app_main(void)
         }
     }
 
-    printf("TESTAPP ready (i r s L c v t x u z)\n");
+    if (esp_reset_reason() == ESP_RST_POWERON) {
+        /* Phase 5: the dev board's USB-UART is powered up together with the chip
+         * and can put junk on RX while it starts; a junk byte that reads as a
+         * command ('s', 'x', 'c', ...) would act on it. Drop whatever came in
+         * during the first 1.5 s. */
+        int64_t left_us = 1500000 - esp_timer_get_time();
+        if (left_us > 0) vTaskDelay(pdMS_TO_TICKS(left_us / 1000));
+        uart_flush_input(UART_NUM_0);
+    }
+    printf("TESTAPP ready (i r s L c v t x u z P)\n");
     for (;;) {
         int c = read_key(1000);
         switch (c) {
@@ -500,6 +555,12 @@ void app_main(void)
         case 'x': cmd_erase_state(); break;
         case 'u': cmd_upload(); break;
         case 'z': cmd_guard_test(); break;
+        case 'P': {
+            int n = read_key(1000);
+            if (n >= '0' && n <= '2') s_pause = n - '0';
+            printf("TESTAPP pause=%d\n", s_pause);
+            break;
+        }
         default: break;
         }
     }

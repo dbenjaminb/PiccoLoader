@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-19
 
-Plan: `Picco AB Loader Plan.pdf` (draft 0.1). Section numbers below (§) refer to it.
+Plan: `Picco AB Loader Plan.pdf` (draft 0.1); the current plan is `docs/plan-draft-0.2.md`, which keeps 0.1's section numbers. Section numbers below (§) refer to either.
 
 ## Picking this up
 
@@ -24,21 +24,28 @@ PY=$(ls ~/.espressif/python_env/*/bin/python)       # has pyserial
 TARGET=board $PY tools/phase0.py                    # dev board: phase 1 (11 scenarios)
 $PY tools/phase2.py LABEL [--stop-after N]          # dev board: deep-sleep loop (needs a configuration flashed first)
 $PY tools/phase4.py [scenario ...]                  # dev board: update scenarios (9)
+$PY tools/phase5.py [-n N] [point ...]              # dev board: power cuts (13 points, 190 cuts, ~45 min)
 ```
-The board tools refuse to flash unless `/dev/ttyACM0` is the dev board's CH343 (`1a86`). The Picco shows up under the same name.
+The board tools refuse to flash unless `/dev/ttyACM0` is the dev board's CH343 (`1a86`). The Picco shows up under the same name. `tools/phase5.py` finds the board by its CH343 serial number instead, because its tty can change after a power cut.
+
+**Phase 5 hardware:** none beyond the Pi. The dev board must be the only thing on the Pi 4's USB ports (all four lose power together) and powered only through that one cable (its other USB port empty). Your user needs write access to `/dev/bus/usb` (`tools/setup-usb-power.sh`, already done on this Pi).
 
 **Git:** https://github.com/dbenjaminb/PiccoLoader (public), branch `main`. Push with plain `git push`: the remote is HTTPS and git uses `gh`'s login (`gh auth setup-git`). This Pi's SSH key is **not** accepted by GitHub. The repo's own git identity is `dbenjaminb` with the GitHub noreply address; the account rejects pushes that expose a private email.
 
 **Session gotchas:**
-- Long board runs (phase 2's 200 cycles about 19 min, phase 4 about 8 min) are best run in the background; logs fill in as they go.
+- Long board runs (phase 2's 200 cycles about 19 min, phase 4 about 8 min, phase 5 about 40 min for the 150 main cuts plus 7 min for the 40 `_tight` ones) are best run in the background; logs fill in as they go. Phase 5 prints one line per cut to `docs/logs/phase5/summary.txt` (appended across runs, each run headed `# run <time>`).
+- Only one tool may use the board at a time; phase 0 (QEMU) can run alongside a board tool.
 - After an upload the test app returns to 115200 baud 100 ms after its last line: the host must not send anything for about 300 ms (`tools/phase4.py` handles it).
+- After a power-on the test app drops UART input for its first 1.5 s (junk from the dev board's USB-UART powering up once read as `s`, deep sleep). Hosts must wait for `TESTAPP ready` before sending (phase 0/4/5 do). QEMU starts count as power-ons.
+- Phase 5 power: `tools/usbpower.py off|on|cycle` switches all four Pi 4 USB ports (ganged) in ~1.5 ms; nothing else may be plugged into them. Linux only notices the board left once power returns; it comes back with a new USB device number ~0.5 s later. `uhubctl` works too but takes 200-450 ms (use `-S` until `tools/setup-usb-power.sh` is re-run with its fixed rule).
+- Don't run two tools that write the same `out/` file at once: phase 0 uses `out/state.bin`, phase 4 `out/state4.bin`, phase 5 `out/state5.bin`.
 
 ## Status at a glance
 
 | Step | State |
 |---|---|
 | Read plan and review it | Done (notes below) |
-| Plan draft 0.2 | Done: `docs/plan-draft-0.2.md` (review notes 1–7, findings and phase 0–4 results folded in) |
+| Plan draft 0.2 | Done: `docs/plan-draft-0.2.md` (review notes 1–7, findings and phase 0–5 results folded in) |
 | §8.2 step 1: Picco in download mode | Done (esptool's USB reset works, no button combination needed) |
 | §8.2 step 2: double full-flash backup + eFuse check | Done, hashes match |
 | §8.2 step 3: record Boox bootloader details | Done (IDF 5.5.4) |
@@ -47,7 +54,7 @@ The board tools refuse to flash unless `/dev/ttyACM0` is the dev board's CH343 (
 | Dev board: Boox boot area flashed (review point 1) | Done |
 | §6 repo layout + git | Done: https://github.com/dbenjaminb/PiccoLoader (public), branch `main`, pushed over HTTPS with `gh` auth (this Pi's SSH key is not accepted by GitHub) |
 | test-apps | Done: app_a, app_b, app_b_crash, app_b_v2, app_a_v3, app_b_big (5.25 MB), built with IDF 5.5.5 |
-| tools: mkstate.py, mkflash.sh, qemu-run.sh, serlog.py, build-testapps.sh, phase0.py, phase2.py, phase4.py | Done |
+| tools: mkstate.py, mkflash.sh, qemu-run.sh, serlog.py, build-testapps.sh, phase0.py, phase2.py, phase4.py, phase5.py, usbpower.py, setup-usb-power.sh | Done |
 | Sanity: Boox bootloader starts app_a at 0xE0000 (no loader) | **Pass** on dev board and in QEMU; deep-sleep wake + RTC data OK on dev board |
 | loader/ (stage 1 + 2) | **Done**: `loader/build.sh dev` or `picco` → `out/loader.bin` / `out/loader-picco.bin` (61,504 bytes) |
 | §9 phase 0 (QEMU) | **Pass**: 9/9 scenarios (`tools/phase0.py`) |
@@ -55,19 +62,19 @@ The board tools refuse to flash unless `/dev/ttyACM0` is the dev board's CH343 (
 | §9 phase 2 (deep sleep) | **Pass**: 200/200 wakes with loader-picco, RTC counter 2..201, no other resets, app_main at 172 ms every wake. Baseline: the loader makes wakes *faster* (173 vs 202 ms for 254 KB; 173 vs 975 ms for 5.25 MB) |
 | §9 phase 3 (rollback) | **Pass**: covered by phase 0/1 `trial_b_crash_rollback` (3 tries, then VALID record for A) |
 | §9 phase 4 (updates) | **Pass**: 9/9 (`tools/phase4.py`): guard, round_trip, bad_sha, bad_image, truncated, oversize, chunk_retry, big (5.25 MB), repeat_20 |
-| §9 phase 5 (power cuts) | Not started (on hold, user 2026-12-19) |
+| §9 phase 5 (power cuts) | **Pass**: 190/190 cuts at 13 points (`tools/phase5.py`, logs docs/logs/phase5/, `summary.txt`). Power cut by the Pi itself (`tools/usbpower.py`) |
 | §9 phase 6 (real CrossPoint image) | Not started (on hold, user 2026-12-19) |
 | §9 phase 7 (Picco) | Not started |
 | Plan §5: CrossPoint changes | Not started |
 
 ## Next steps
 
-On hold (user, 2026-12-19): phases 5 and 6.
+On hold (user, 2026-12-19): phase 6. Phase 5 done (pass) the same day.
 
 1. Copy the Picco backups (`backup/`) off this Pi, somewhere private.
-2. Phase 5 (when resumed): power cuts during erase, write, verify, record write and trial boot, ≥ 20 per point. Needs a way to switch the board's power from the Pi (USB hub with per-port power switching, e.g. via `uhubctl`, or a relay on 5 V). Idea: reuse `tools/phase4.py`'s upload path, and add a test-app option to pause or print a marker at each point so the cut lands where intended. After each cut: boot, check it runs a working copy and the record is sane.
+2. Phase 5: done 2026-12-19, 190/190 (see "Phase 5: power cuts" below). Optional: re-run `sudo tools/setup-usb-power.sh` in a real terminal so `uhubctl` works without `-S` (its udev rule was fixed after the first run; `tools/usbpower.py` doesn't need it).
 3. Phase 6 (when resumed): CrossPoint 2.1.0 Picco image in copy A on the dev board; check its start-up log. The image can be cut from the Picco dump: `backup/picco-stock-1.bin[0xE0000 : 0xE0000+5358560]` (appended SHA-256 checks out). Its console is native USB, so watch the board's USB-OTG port, not the CH343.
-4. Phase 7: install on the Picco (plan 0.2 §8.2), only after 5 and 6 pass. Confirm the faster-wake finding there.
+4. Phase 7: install on the Picco (plan 0.2 §8.2), only after phase 6 passes too. Confirm the faster-wake finding there.
 5. CrossPoint changes (plan §5), using the test app's updater (`cmd_upload`, `guarded_erase/write`) as the reference.
 
 ## Dev board (N16R8)
@@ -76,7 +83,8 @@ On hold (user, 2026-12-19): phases 5 and 6.
 - ESP32-S3 (QFN56) rev v0.2, 8 MB PSRAM, 40 MHz crystal, MAC ec:d6:1b:d1:93:cc.
 - Flash 16 MB, Boya (mfr 0x68, device 0x4018), quad, 3.3 V. Secure Boot / flash encryption off, download mode on.
 - Original flash: `backup/devboard/devboard-orig.bin` (sha256 d73b6dd5…fb15), stock IDF layout with factory app at 0x10000.
-- Now: Boox bootloader + partition table + otadata (from `boox/`), 0x9000–0xE0000 erased, **loader-picco at 0xE0000, VALID-B state, app_a at 0x100000, app_b_big at 0x820000** (left by the phase 2 baselines). `tools/phase0.py` / `phase4.py` reflash what they need.
+- Now: Boox bootloader + partition table + otadata (from `boox/`), 0x9000–0xE0000 erased, **dev loader at 0xE0000, VALID-A state, app_a at 0x100000** and a test app in B (left by phase 1's `deep_sleep` scenario, 2026-12-19). `tools/phase0.py` / `phase4.py` / `phase5.py` reflash what they need.
+- Powered only from the Pi 4's USB (CH343 port); `tools/usbpower.py` can cut that power.
 - Boox bootloader on it: ROM loads the same 3 segments as the Picco, then with no app at 0xE0000 it soft-resets in a loop (rst:0x3, Saved PC 0x403ccba9).
 
 ## Boox bootloader behaviour
@@ -121,16 +129,47 @@ On hold (user, 2026-12-19): phases 5 and 6.
 - One project `test-apps/testapp` (not separate app_a/app_b dirs as §6 says): `-DAPP_NAME=A|B`, `-DCRASH_BEFORE_CONFIRM=1`.
 - Uses Picco partition table `test-apps/testapp/partitions_picco.csv`; the generated binary is byte-identical to Boox's.
 - `CONFIG_SPI_FLASH_DANGEROUS_WRITE_ALLOWED=y` (state sectors are inside the running partition).
-- App prints `TESTAPP app=… slot=… boot=… rtc=… reset=… wake=… state=… t_app_main_ms=…` each boot, confirms a TRIAL of its own slot (crash variant aborts instead), then takes commands: `i` info, `r` restart, `s` sleep 5 s, `L` 200-cycle sleep loop, `c` crash, `v` verify both slots, `t` trial the other slot, `x` erase state, `u` receive an image for the other slot (921600 baud, 4 KB chunks with CRC and ack; reads back, checks SHA-256 and the image's own hash, then TRIAL + restart), `z` guard test (all writes outside the other slot must be refused; test data is 0xFF so a guard bug can't change flash). Status line also has `ver=N big=bytes`.
+- App prints `TESTAPP app=… slot=… boot=… rtc=… reset=… wake=… state=… t_app_main_ms=…` each boot, confirms a TRIAL of its own slot (crash variant aborts instead), then takes commands: `i` info, `r` restart, `s` sleep 5 s, `L` 200-cycle sleep loop, `c` crash, `v` verify both slots, `t` trial the other slot, `x` erase state, `u` receive an image for the other slot (921600 baud, 4 KB chunks with CRC and ack; reads back, checks SHA-256 and the image's own hash, then TRIAL + restart), `z` guard test (all writes outside the other slot must be refused; test data is 0xFF so a guard bug can't change flash), `P0`/`P1`/`P2` (phase 5: make the next record write stop for good after its sector erase / after writing half the record, so the host can cut the power there). Status line also has `ver=N big=bytes`.
+- Phase 5 additions: `TESTAPP mark <step>` lines just before each risky step (`erase`, `verify slot=X`, `record seq=N state=S sector=K`), used to time cuts; on a trial boot `TESTAPP confirm pending` and a 300 ms window in which `P1`/`P2` can be sent before the confirm's record write; after a power-on reset the app drops UART input received in its first 1.5 s, then prints `TESTAPP ready`. **Send commands only after `TESTAPP ready`.**
 - Variants (`tools/build-testapps.sh [names]`): app_a, app_b (v1), app_b_crash, app_b_v2, app_a_v3, app_b_big (v4, 5,000,000-byte random blob embedded, CrossPoint-sized).
-- `tools/phase2.py LABEL`: deep-sleep loop runner (logs docs/logs/phase2/). `tools/phase4.py [scenario]`: update scenarios (logs docs/logs/phase4/).
+- `tools/phase2.py LABEL`: deep-sleep loop runner (logs docs/logs/phase2/). `tools/phase4.py [scenario]`: update scenarios (logs docs/logs/phase4/; its state file is `out/state4.bin`).
+- `tools/phase5.py [-n N] [point ...]`: power cuts (logs docs/logs/phase5/; state file `out/state5.bin`). See "Phase 5: power cuts" below.
+- `tools/usbpower.py off|on|cycle [SECONDS]`: switches the Pi 4's USB port power (the VIA hub 1-1 and root hub usb2, all ports ganged) with a usbdevfs ioctl in ~1.5 ms. `tools/setup-usb-power.sh` (sudo, once): installs `uhubctl` and `/etc/udev/rules.d/52-usb-power.rules` (dialout may use /dev/bus/usb and the ports' `disable` files).
 - Its slot comes from `spi_flash_cache2phys()` of a rodata marker.
 - Boot-state struct: `common/boot_state/include/boot_state.h` (static_asserts: size 96, crc at 88, tries at 92). crc = zlib CRC-32 = `esp_rom_crc32_le(0, …)`; confirmed on the chip (the loader accepts `mkstate.py`'s records, and `mkstate`-style checks accept the app's).
 - `tools/mkstate.py`: builds the 8 KB state area (`--active`, `--state`, `--tries-used`, `--sector`, `--seq`, `--empty`). Checks each image's appended SHA-256.
 - `tools/mkflash.sh`: merges a 16 MB image (Boox boot area + loader + state + A + B); `--no-loader` puts app A at 0xE0000; `--idf-bootloader` uses the stock one.
 - `tools/qemu-run.sh IMG SECS`: runs it in QEMU like `idf.py qemu` (-m 32M, default eFuse file in out/qemu/).
-- `tools/phase0.py [scenario…]`: scenario runner. QEMU by default (logs `docs/logs/phase0/`); `TARGET=board` flashes loader/state/A/B to the dev board (refuses unless the port is the CH343) and runs over serial (logs `docs/logs/phase1/`); `BL=idf` uses the stock IDF bootloader. Run board mode with the IDF python (pyserial). Scenarios: valid_a, valid_b, valid_b_bad_header, trial_b_ok, trial_b_bad_sha, trial_b_crash_rollback, trial_b_wrong_image, no_record, no_record_no_a, reboots_50 (board), deep_sleep (board).
+- `tools/phase0.py [scenario…]`: scenario runner. QEMU by default (logs `docs/logs/phase0/`); `TARGET=board` flashes loader/state/A/B to the dev board (refuses unless the port is the CH343) and runs over serial (logs `docs/logs/phase1/`); `BL=idf` uses the stock IDF bootloader. Run board mode with the IDF python (pyserial). Before each key it sends, it waits for the current boot's `TESTAPP ready`. Scenarios: valid_a, valid_b, valid_b_bad_header, trial_b_ok, trial_b_bad_sha, trial_b_crash_rollback, trial_b_wrong_image, no_record, no_record_no_a, reboots_50 (board), deep_sleep (board).
 - `tools/serlog.py`: resets the dev board via RTS and prints serial; `--no-reset`, `--send KEYS`. Run with `~/.espressif/python_env/*/bin/python` (has pyserial).
+
+## Phase 5: power cuts (how it works, results)
+
+- **Power:** the Pi cuts the dev board's USB power itself (`tools/usbpower.py`, ~1.5 ms; off for 1 s per cut). The board's USB-UART loses power too, so **the first boot after a cut is never logged**: the board has booted before it is back on USB (~0.5 s after power-on, new USB device number). The script reopens the port without a reset, waits for `TESTAPP ready`, and judges that boot from its status line (`reset=POWERON` proves the cut was real).
+- **Aiming:** each point waits for a `TESTAPP mark` line (or another known line) and cuts after a random delay in that step's window; the `_erased`/`_half` points instead make the app stop inside a record write and cut there.
+- **After every cut** it checks: power-on reset; record VALID and the running copy is the one it names; (copy, seq) is one the point allows; a restart gives the same (loader log); the running copy passes `esp_image_verify`; and an update still works (a full upload for the small-image points, a trial of the other copy for the rest).
+- **Setups:** `erase`, `write`, `write_late`: dev loader, A = app_a, B = app_b, record VALID A seq 1. The rest: B = app_b_big (5.25 MB), so verify (~0.5 s) and the loader's trial SHA-256 (~0.4 s) are long enough to cut into. The 5 MB image is flashed once per run (~75 s); before each cut only the boot state (8 KB) is re-flashed.
+
+| Point | Cuts | Window after marker | Allowed outcome | Result |
+|---|---|---|---|---|
+| erase (81 blocks, ~1.7 s) | 20 | 0–1.6 s | A seq 1 | 20/20 |
+| write (transfer ~4.6 s) | 20 | 0.05–2.3 s | A seq 1 | 20/20 (cuts 7–51% in) |
+| write_late | 10 | 2.3–4.7 s | A seq 1; past the end as for record | 10/10 (88–98% in) |
+| verify (esp_image_verify, 5.25 MB) | 20 | 0–0.6 s | A seq 1, or B seq 3 if the TRIAL record was complete | 20/20 |
+| record (TRIAL record write) | 20 | 0–60 ms | A seq 1 or B seq 3 | 20/20 (3 inside the write) |
+| record_tight | 20 | 0–20 ms | A seq 1 or B seq 3 | 20/20 (17 inside) |
+| record_erased / record_half | 5 + 5 | paused there | A seq 1 | 10/10 |
+| trial_boot (restart, loader SHA, start, confirm) | 20 | 0–1.2 s | B seq 3 | 20/20 |
+| confirm (VALID record write by the new copy) | 20 | 0–60 ms | B seq 3 | 20/20 |
+| confirm_tight | 20 | 0–20 ms | B seq 3 | 20/20 (20 inside) |
+| confirm_erased / confirm_half | 5 + 5 | paused there | B seq 3 (trial retried, then confirmed) | 10/10 |
+
+Logs: `docs/logs/phase5/<point>.log` (last run of each point), `summary.txt`, `full-run-main.out` (the 150-cut run), `tight-run.out`.
+
+Learned:
+- A record write (4 KB sector erase + 96 bytes) takes only **~17 ms** on the dev board's Boya flash, so cuts aimed at it need a 0–20 ms window.
+- Junk bytes from the USB-UART powering up can read as test-app commands; hence the app's 1.5 s input drop after power-on. This is a dev-board effect: the Picco's console is native USB.
+- These cuts remove VBUS from a dev board with its own capacitors; the Picco runs from a battery, so its real-world equivalent is a brown-out or a flat battery. Not tested on the Picco itself.
 
 ## Boox bootloader: UART pins
 
@@ -214,3 +253,9 @@ Matches the plan's assumptions.
 - 2026-12-19: Phase 2 baselines (same app build both ways): 30 wakes no-loader 202 ms vs loader-picco 173 ms; 5.25 MB image, 5 wakes each: 975 ms vs 173 ms. Boox's bootloader verifies the whole image at 0xE0000 every wake; the loader avoids that. Board left with loader-picco, VALID B, app_b_big in B.
 - 2026-12-19: Wrote plan draft 0.2 (docs/plan-draft-0.2.md, Markdown; no PDF renderer on this Pi). Keeps 0.1's sections 1–11, marks every change, adds a 'what changed' table and per-phase status.
 - 2026-12-19: Hand-over check: added 'Picking this up' (what lives only on this Pi, rebuild and test commands, git/push setup, gotchas); fixed stale tool paths and notes; recorded that CrossPoint 2.1.0 can be cut from the Picco dump for phase 6.
+- 2026-12-19: Added tools/setup-usb-power.sh (uhubctl + udev rule) for phase 5 power cuts via the Pi 4's USB port power. Not run yet (needs sudo in a real terminal).
+- 2026-12-19: Ran the setup script; power cut via uhubctl confirmed on the dev board (LEDs off, board left USB, came back with reset=POWERON, booted B via loader at 172 ms). Fixed the script's 'disable'-file udev rule (DRIVER hub, not usb); needs a re-run.
+- 2026-12-19: Phase 5 started. `tools/usbpower.py` cuts the board's power through the Pi 4's hubs in ~1.5 ms (uhubctl took 200-450 ms, too uneven to aim); the board returns on USB ~0.5 s after power-on. Test app: `TESTAPP mark <step>` lines before erase/verify/record writes, `P1`/`P2` pause a record write after its erase or half-way, and a 300 ms window before confirming (all 6 variants rebuilt). `tools/phase5.py`: cut points erase, write, verify, record, record_erased, record_half, trial_boot, confirm, confirm_erased, confirm_half (20 or 5 each); after each cut checks POWERON, allowed copy/record, restart, verify, and a working update. Shake-out 5/5 pass; full run started (logs docs/logs/phase5/).
+- 2026-12-19: First full phase-5 run stopped after 54 cuts (52 pass, 2 harness failures, no loader fault): the script read a new copy's start-up status before it confirmed, and junk bytes from the dev board's USB-UART powering up acted as a command ('s' = deep sleep). Fixes: the app drops UART input for the first 1.5 s after a power-on; the script waits for 'TESTAPP ready' before sending. Added write_late (cuts in the second half of the transfer and just past it). Short re-check 12/12; fresh full run started.
+- 2026-12-19: Phase 5 PASS. Main run 150/150 (erase 20, write 20, write_late 10, verify 20, record 20, record_erased 5, record_half 5, trial_boot 20, confirm 20, confirm_erased 5, confirm_half 5); record writes take only ~17 ms, so most 0-60 ms cuts landed after them (3/20 inside): added record_tight/confirm_tight (0-20 ms), 40/40, 37 inside the write. Every cut: power-on reset, old copy A or confirmed B as allowed, same after restart, running copy verifies, next update works. Regression after the test-app change: phase 0 (QEMU) 9/9 after making phase0.py wait for 'TESTAPP ready' before sending (the 1.5 s input drop ate its keys); phase 4 guard + round_trip pass (a first round_trip failure was phase 0 and phase 4 sharing out/state.bin when run at once; phase 4 now uses out/state4.bin). README and plan 0.2 updated.
+- 2026-12-19: Phase 1 re-run on the board after the test-app and phase0.py changes: 11/11 (incl. 50 reboots, deep sleep). Hand-over check for phase 5: PROGRESS.md (phase 5 section, test-app commands, tools, gotchas, board state), README (status, tools, departure 10) and plan 0.2 (§6 tools, what-changed table, phase 5 row) updated.

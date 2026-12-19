@@ -19,13 +19,13 @@ I (56) boot: Enabling RNG early entropy source...
 I (60) pldr: Picco A/B loader stage 2, built Dec 19 2026 05:23:16
 W (66) pldr: no valid boot-state record
 I (70) pldr: booting copy A at 0x100000
-I (73) esp_image: segment 0: paddr=00100020 vaddr=3c020020 size=0bfdch ( 49116) map
-I (81) esp_image: segment 1: paddr=0010c004 vaddr=3fc94600 size=03028h ( 12328) load
-I (89) esp_image: segment 2: paddr=0010f034 vaddr=40374000 size=00fe4h (  4068) load
-I (96) esp_image: segment 3: paddr=00110020 vaddr=42000020 size=1a4ech (107756) map
-I (103) esp_image: segment 4: paddr=0012a514 vaddr=40374fe4 size=0f5ech ( 62956) load
-I (114) esp_image: segment 5: paddr=00139b08 vaddr=50000000 size=0002ch (    44) load
-I (118) esp_image: segment 6: paddr=00139b3c vaddr=600fe000 size=0006ch (   108) load
+I (73) esp_image: segment 0: paddr=00100020 vaddr=3c020020 size=0c734h ( 50996) map
+I (81) esp_image: segment 1: paddr=0010c75c vaddr=3fc94600 size=03028h ( 12328) load
+I (89) esp_image: segment 2: paddr=0010f78c vaddr=40374000 size=0088ch (  2188) load
+I (96) esp_image: segment 3: paddr=00110020 vaddr=42000020 size=1e454h (123988) map
+I (103) esp_image: segment 4: paddr=0012e47c vaddr=4037488c size=0fd44h ( 64836) load
+I (115) esp_image: segment 5: paddr=0013e1c8 vaddr=50000000 size=0002ch (    44) load
+I (118) esp_image: segment 6: paddr=0013e1fc vaddr=600fe000 size=0006ch (   108) load
 I (126) boot: Loaded app from partition at offset 0x100000
 I (131) boot: Disabling RNG early entropy source...
 I (147) cpu_start: Multicore app
@@ -34,23 +34,22 @@ I (156) cpu_start: Pro cpu start user code
 I (156) cpu_start: cpu freq: 160000000 Hz
 I (158) app_init: Application information:
 I (161) app_init: Project name:     testapp
-I (165) app_init: App version:      1
-I (169) app_init: Compile time:     Dec 19 2026 04:26:03
-I (174) app_init: ELF file SHA256:  0c3da044e...
-I (178) app_init: ESP-IDF:          v5.5.5
-I (182) efuse_init: Min chip rev:     v0.0
-I (186) efuse_init: Max chip rev:     v0.99 
-I (190) efuse_init: Chip rev:         v0.2
-I (194) heap_init: Initializing. RAM available for dynamic allocation:
-I (200) heap_init: At 3FC97F60 len 000517B0 (325 KiB): RAM
-I (205) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
-I (210) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
-I (215) heap_init: At 600FE06C len 00001F7C (7 KiB): RTCRAM
-I (221) spi_flash: detected chip: boya
-I (224) spi_flash: flash io: dio
-I (227) sleep_gpio: Configure to isolate all GPIO pins in sleep state
-I (233) sleep_gpio: Enable automatic switching of GPIO sleep configuration
-I (240) main_task: Started on CPU0
-I (270) main_task: Calling app_main()
-TESTAPP app=A variant=normal slot=A addr=0x109fe8 boot=1 rtc=1 reset=POWERON wake=0 state=none t_app_main_ms=272
-TESTAPP ready (i r s L c v t x)
+I (165) app_init: App version:      f6135ca-dirty
+I (170) app_init: Compile time:     Dec 19 2026 08:23:10
+I (175) app_init: ELF file SHA256:  92d39874c...
+I (179) app_init: ESP-IDF:          v5.5.5
+I (183) efuse_init: Min chip rev:     v0.0
+I (187) efuse_init: Max chip rev:     v0.99 
+I (191) efuse_init: Chip rev:         v0.2
+I (195) heap_init: Initializing. RAM available for dynamic allocation:
+I (201) heap_init: At 3FC98F60 len 000507B0 (321 KiB): RAM
+I (206) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (211) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (216) heap_init: At 600FE06C len 00001F7C (7 KiB): RTCRAM
+I (222) spi_flash: detected chip: boya
+I (225) spi_flash: flash io: dio
+I (228) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (234) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (241) main_task: Started on CPU0
+I (271) main_task: Calling app_main()
+TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=1 reset=POWERON wake=0 state=none t_app_main_ms=273

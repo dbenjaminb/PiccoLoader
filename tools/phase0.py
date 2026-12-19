@@ -205,6 +205,20 @@ def run(name, timeout=240):
     deadline = time.time() + timeout
     for kind, arg in steps:
         if kind == "send":
+            # Send only once the current boot takes commands: after a power-on
+            # the app drops input received in its first 1.5 s (phase 5's junk
+            # bytes), and QEMU starts count as power-ons.
+            while True:
+                with lock:
+                    text = "".join(buf)
+                if text.rfind("TESTAPP ready") > text.rfind("TESTAPP app="):
+                    break
+                if time.time() > deadline:
+                    ok, failed_step = False, "TESTAPP ready (before sending %r)" % arg
+                    break
+                time.sleep(0.1)
+            if not ok:
+                break
             time.sleep(0.3)
             dev.write(arg.encode())
             continue
