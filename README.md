@@ -15,7 +15,8 @@ and rolls back on its own if it never confirms.
 
 The design comes from *Picco A/B Loader: design, build, install and test plan* (draft 0.1,
 [`Picco AB Loader Plan.pdf`](Picco%20AB%20Loader%20Plan.pdf)). This README summarizes that plan and
-lists where the implementation departs from it. [`PROGRESS.md`](PROGRESS.md) is the working log:
+lists where the implementation departs from it. [`docs/plan-draft-0.2.md`](docs/plan-draft-0.2.md) is
+the updated plan, with those findings and the test results folded in. [`PROGRESS.md`](PROGRESS.md) is the working log:
 device facts, findings, test results and next steps.
 
 ---

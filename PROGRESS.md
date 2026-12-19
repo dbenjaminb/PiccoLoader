@@ -9,6 +9,7 @@ Plan: `Picco AB Loader Plan.pdf` (draft 0.1). Section numbers below (§) refer t
 | Step | State |
 |---|---|
 | Read plan and review it | Done (notes below) |
+| Plan draft 0.2 | Done: `docs/plan-draft-0.2.md` (review notes 1–7, findings and phase 0–4 results folded in) |
 | §8.2 step 1: Picco in download mode | Done (esptool's USB reset works, no button combination needed) |
 | §8.2 step 2: double full-flash backup + eFuse check | Done, hashes match |
 | §8.2 step 3: record Boox bootloader details | Done (IDF 5.5.4) |
@@ -35,11 +36,10 @@ Plan: `Picco AB Loader Plan.pdf` (draft 0.1). Section numbers below (§) refer t
 On hold (user, 2026-12-19): phases 5 and 6.
 
 1. Copy the Picco backups (`backup/`) off this Pi, somewhere private.
-2. Fold the findings below into plan draft 0.2.
-3. Phase 5 (when resumed): power cuts during erase, write, verify, record write and trial boot. Needs a way to switch the board's power from the Pi (USB hub with per-port power switching, or a relay on 5 V). Reuse `tools/phase4.py`'s upload path.
-4. Phase 6 (when resumed): CrossPoint 2.1.0 Picco image in copy A on the dev board; check its start-up log.
-5. Phase 7: install on the Picco (README §8.2), only after 5 and 6 pass. Confirm the faster-wake finding there.
-6. CrossPoint changes (plan §5), using the test app's updater (`cmd_upload`, `guarded_erase/write`) as the reference.
+2. Phase 5 (when resumed): power cuts during erase, write, verify, record write and trial boot. Needs a way to switch the board's power from the Pi (USB hub with per-port power switching, or a relay on 5 V). Reuse `tools/phase4.py`'s upload path.
+3. Phase 6 (when resumed): CrossPoint 2.1.0 Picco image in copy A on the dev board; check its start-up log.
+4. Phase 7: install on the Picco (README §8.2), only after 5 and 6 pass. Confirm the faster-wake finding there.
+5. CrossPoint changes (plan §5), using the test app's updater (`cmd_upload`, `guarded_erase/write`) as the reference.
 
 ## Dev board (N16R8)
 
@@ -181,3 +181,4 @@ Matches the plan's assumptions.
 - 2026-12-19: Phase 4 PASS 9/9 (docs/logs/phase4/). Numbers: 5.25 MB image transfer 121 s at 921600 baud; erase 1.7 s (mostly blank) to 12.3 s (full 5 MB); read-back SHA 1.6 s; esp_image_verify 0.5 s; loader's trial-boot SHA-256 of 5.25 MB ~0.4 s (SHA ok at 484 ms vs 78 ms normal boot). First full run: `big` failed on a host-script bug (re-expected a line already consumed; device behaved correctly, log kept as big-run1-script-bug.log), fixed and re-run PASS. Also fixed: host must not send for 300 ms after an upload (app returns to 115200 100 ms after its last line).
 - 2026-12-19: Pushed phase 2/4 work to GitHub (208efe6), then the baselines (0a9a860). User put phases 5 and 6 on hold.
 - 2026-12-19: Phase 2 baselines (same app build both ways): 30 wakes no-loader 202 ms vs loader-picco 173 ms; 5.25 MB image, 5 wakes each: 975 ms vs 173 ms. Boox's bootloader verifies the whole image at 0xE0000 every wake; the loader avoids that. Board left with loader-picco, VALID B, app_b_big in B.
+- 2026-12-19: Wrote plan draft 0.2 (docs/plan-draft-0.2.md, Markdown; no PDF renderer on this Pi). Keeps 0.1's sections 1–11, marks every change, adds a 'what changed' table and per-phase status.
