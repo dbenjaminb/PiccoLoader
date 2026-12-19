@@ -279,3 +279,4 @@ Matches the plan's assumptions.
 - 2026-12-19: Added a ruleset to the fork (user's choice): PR required on develop, no bypass. Fork docs branch now also has the implementation plan (16848e60).
 - 2026-12-19: Fork's first Picco build passed: 5,407,024 bytes, fits a copy with 2.06 MB to spare.
 - 2026-12-19: Fork PR #1 (docs/picco-ab-readme) merged by the user into develop (bf8ebee3). Build result pushed on new branch `docs/picco-ab-build-baseline` (9624b6f1), for the user to PR.
+- 2026-12-19: README and plan 0.2 brought up to date with the fork: §5 links the fork and its reference page, the write-permission blocker now describes the abort and the link-time wrap (custom_sdkconfig ruled out), and the risks tables gain 'update source' and 'version scheme'.

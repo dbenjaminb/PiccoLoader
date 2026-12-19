@@ -195,7 +195,12 @@ The loader is a bare-metal program like the ESP-IDF bootloader: no FreeRTOS, no 
 - [`loader/stage1/mkimage.py`](loader/stage1/mkimage.py) packs stage 1 into an ESP32-S3 app image
   of at most 64 KB (see "Departures from the plan" for why esptool's `elf2image` can't).
 
-## 5. CrossPoint changes (not done yet)
+## 5. CrossPoint changes (designed, not implemented yet)
+
+The CrossPoint side lives in a fork, [crosspoint-reader-picco-ota](https://github.com/dbenjaminb/crosspoint-reader-picco-ota). Its README has the
+planned changes and open questions, and [docs/picco-ab-updates.md](https://github.com/dbenjaminb/crosspoint-reader-picco-ota/blob/develop/docs/picco-ab-updates.md) has the details
+and the step-by-step implementation plan. The unchanged fork builds for the Picco: 5,407,024
+bytes, 72.4% of a copy.
 
 1. **Detect the loader.** At start-up, read 0xF0000. Show *Check for updates* and *SD firmware
    update* on the Picco only when a valid boot-state record exists.
@@ -209,12 +214,21 @@ The loader is a bare-metal program like the ESP-IDF bootloader: no FreeRTOS, no 
    shown), write a new record with state = VALID. Do this **before any deep sleep**, or each wake
    uses up a trial try and runs a full SHA-256.
 
-**Expected blocker:** ESP-IDF's flash driver refuses writes inside the running app partition
-(`esp_partition_main_flash_region_safe()`, the `CONFIG_SPI_FLASH_DANGEROUS_WRITE` check), and both
-copies are inside it. The Picco build will need either `CONFIG_SPI_FLASH_DANGEROUS_WRITE_ALLOWED`
-(via PlatformIO's `custom_sdkconfig`) or its own guarded write path. `esp_ota_begin()` will also
-refuse, so the existing OTA code can't be reused unchanged. The test apps here use
+**Write permission (blocker, solved on paper):** the Arduino core CrossPoint uses is prebuilt with
+`CONFIG_SPI_FLASH_DANGEROUS_WRITE_ABORTS=y`, so any write inside the running partition (both
+copies and the boot state) **aborts**. `custom_sdkconfig` can't change that for the Picco: the
+custom core rebuild drops the TinyUSB component that its USB storage needs. The plan is a
+link-time wrap, `-Wl,--wrap=esp_partition_main_flash_region_safe` (defined in
+`libesp_partition.a`, called from `libspi_flash.a`), that allows only the inactive copy and the
+two boot-state sectors; every other write still aborts. CrossPoint's build already uses
+`-Wl,--wrap` for other functions. `esp_ota_begin()` also refuses (the only OTA partition is the
+running one), so Wi-Fi updates need the same raw write path. The test apps here use
 `DANGEROUS_WRITE_ALLOWED`.
+
+**Update source:** CrossPoint's Wi-Fi updater fetches upstream's releases. Upstream builds have
+no confirm step, so on a Picco with the loader they would roll back after three boots every time.
+Picco builds must update from the fork's releases and refuse images without an "A/B-capable"
+marker.
 
 Also audit code that assumes the running image starts at the beginning of its partition, for
 example code that reads its own image from partition offset 0 to get a size or hash (Arduino's
@@ -420,7 +434,9 @@ These came up while building and testing, and will go into draft 0.2:
 |------|----------------|------------------|
 | Boox bootloader behaviour | Image checks, rollback setting and watchdog | Version known (5.5.4); no boot log exists, so test behaviour on the dev board |
 | Bootloader watchdog | The RTC watchdog keeps running into the app | Stage 2 re-arms it in `bootloader_init()`; full checks must stay well under its timeout |
-| Protected-write check | Blocks the updater from writing the inactive copy | `custom_sdkconfig` or a guarded raw write path (section 5) |
+| Protected-write check | The prebuilt core aborts on writes inside the running partition | Link-time wrap of `esp_partition_main_flash_region_safe` that allows only the inactive copy and the boot state; `custom_sdkconfig` is not an option on the Picco (section 5) |
+| Update source | Upstream builds can't confirm a trial, so they roll back | Picco builds update from the fork's releases and refuse images without an A/B marker |
+| Version scheme | CrossPoint's version check can't order pre-release suffixes (`2.1.0-ab.1` = `2.1.0-ab.2`) | Choose the fork's scheme, or extend the check |
 | RAM window | Stage 2 must never overlap CrossPoint's segments | Linked from IDF 5.5.5's bootloader script; IDF checks overlaps at runtime |
 | Image growth | A copy is limited to 7.125 MiB | `mkflash.sh` fails above 7 MiB; CrossPoint's build should too |
 | Assumptions in CrossPoint | Code may expect its image at partition offset 0 | Audit the OTA, SD update and About code |
