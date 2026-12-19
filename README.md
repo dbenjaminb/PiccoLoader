@@ -11,7 +11,7 @@ and rolls back on its own if it never confirms.
 > **Status: experimental.** The loader is written and passes phases 0–5: in QEMU, and on an
 > ESP32-S3 N16R8 dev board that runs Boox's real bootloader (hand-over, 200 deep-sleep wakes,
 > rollback, updates written by the running copy, and 190 power cuts during updates). It has **not** been installed on a Picco yet
-> (phase 7), and CrossPoint does not support it yet (section 5). Don't install it on a device you
+> (phase 7), and CrossPoint support is still being built in the fork (section 5). Don't install it on a device you
 > can't recover over USB.
 
 The design comes from *Picco A/B Loader: design, build, install and test plan* (draft 0.1,
@@ -195,49 +195,52 @@ The loader is a bare-metal program like the ESP-IDF bootloader: no FreeRTOS, no 
 - [`loader/stage1/mkimage.py`](loader/stage1/mkimage.py) packs stage 1 into an ESP32-S3 app image
   of at most 64 KB (see "Departures from the plan" for why esptool's `elf2image` can't).
 
-## 5. CrossPoint changes (designed, not implemented yet)
+## 5. CrossPoint changes (in the fork)
 
-The CrossPoint side lives in a fork, [crosspoint-reader-picco-ota](https://github.com/dbenjaminb/crosspoint-reader-picco-ota). Its README has the
-planned changes and open questions, and [docs/picco-ab-updates.md](https://github.com/dbenjaminb/crosspoint-reader-picco-ota/blob/develop/docs/picco-ab-updates.md) has the details
-and the step-by-step implementation plan. The unchanged fork builds for the Picco: 5,407,024
-bytes, 72.4% of a copy.
+The CrossPoint side is built in a fork, [crosspoint-reader-picco-ota](https://github.com/dbenjaminb/crosspoint-reader-picco-ota). Its
+reference page, [docs/picco-ab-updates.md](https://github.com/dbenjaminb/crosspoint-reader-picco-ota/blob/develop/docs/picco-ab-updates.md), is the source for the CrossPoint
+side: the design as built, the implementation plan (one commit per change), the maintainer's
+decisions and the hardware checks for each change. This repository stays the source for the
+loader and for the boot-state record (`common/boot_state/include/boot_state.h`); the fork pins
+the record layout with `static_assert`s, and its host tests check its records against
+`tools/mkstate.py`'s.
 
-1. **Detect the loader.** At start-up, read 0xF0000. Show *Check for updates* and *SD firmware
-   update* on the Picco only when a valid boot-state record exists.
-2. **Write to the inactive copy only.** Erase and write its 7.125 MiB range in 64 KB blocks, with a
-   hard bounds check against the running copy and the loader.
-3. **Verify.** Read back the written range and compare its SHA-256 with the hash esptool appends to
-   the image.
-4. **Start a trial.** Write a new record to the older sector: active = new copy, fallback = current
-   copy, state = TRIAL, tries = 0xFFFFFFFF, seq + 1. Then reboot.
-5. **Confirm.** Once CrossPoint has started cleanly (settings loaded, display working, home screen
-   shown), write a new record with state = VALID. Do this **before any deep sleep**, or each wake
-   uses up a trial try and runs a full SHA-256.
+**Status (2026-12-19):** changes 1 and 2 are committed on the fork's `feat/picco-ab-updates`
+(PR #4) and change 3 is in progress. All are host-tested and built for the Picco; none is tested
+on hardware yet (that is phase 6 on the dev board, then phase 7 on the Picco).
 
-**Write permission (blocker, solved on paper):** the Arduino core CrossPoint uses is prebuilt with
-`CONFIG_SPI_FLASH_DANGEROUS_WRITE_ABORTS=y`, so any write inside the running partition (both
-copies and the boot state) **aborts**. `custom_sdkconfig` can't change that for the Picco: the
-custom core rebuild drops the TinyUSB component that its USB storage needs. The plan is a
-link-time wrap, `-Wl,--wrap=esp_partition_main_flash_region_safe` (defined in
-`libesp_partition.a`, called from `libspi_flash.a`), that allows only the inactive copy and the
-two boot-state sectors; every other write still aborts. CrossPoint's build already uses
-`-Wl,--wrap` for other functions. `esp_ota_begin()` also refuses (the only OTA partition is the
-running one), so Wi-Fi updates need the same raw write path. The test apps here use
-`DANGEROUS_WRITE_ALLOWED`.
+What the firmware does, in short:
 
-**Update source:** CrossPoint's Wi-Fi updater fetches upstream's releases. Upstream builds have
-no confirm step, so on a Picco with the loader they would roll back after three boots every time.
-Picco builds must update from the fork's releases and refuse images without an "A/B-capable"
-marker.
+1. **Detect the loader** from where the running image starts: its app descriptor sits 0x20 bytes
+   into the image, so 0x100020 means copy A, 0x820020 copy B, anything else (0xE0020 for a
+   normal install) no loader. No record is needed. *(Changed from the earlier plan, which read
+   0xF0000 for a valid record: a normal install at 0xE0000 extends into copy A's range, so
+   only an exact image start is safe.)*
+2. **Allow writes to the inactive copy and the boot state, and nowhere else.** The prebuilt
+   Arduino core has `CONFIG_SPI_FLASH_DANGEROUS_WRITE_ABORTS=y` and `custom_sdkconfig` is not an
+   option on the Picco, so the Picco builds link with
+   `-Wl,--wrap=esp_partition_main_flash_region_safe`. Under the loader the wrapper allows only a
+   range wholly inside the other copy or the two boot-state sectors; every other write still
+   aborts, and without the loader nothing changes.
+3. **SD update:** check the file (size ≤ 7.125 MiB, appended SHA-256 required), write the
+   inactive copy 64 KB at a time, read it back from flash and compare its SHA-256 with the
+   image's appended hash, then write the TRIAL record (active = new copy, fallback = running
+   copy, the image's `len` and `sha256`) and restart. otadata is never touched.
+4. **Confirm** once the first screen is shown (not after a crash), and before any deep sleep:
+   otherwise each wake uses up a trial try and runs a full SHA-256.
+5. Later changes: show the update actions under the loader; refuse images without an
+   "A/B-capable" marker; Wi-Fi updates download to the SD card and use the SD path, from the
+   fork's own releases (upstream builds have no confirm step, so they would roll back);
+   *About* shows the running copy; the version check orders pre-release suffixes
+   (`2.1.0-ab.1` < `2.1.0-ab.2` < `2.1.0`).
 
-Also audit code that assumes the running image starts at the beginning of its partition, for
-example code that reads its own image from partition offset 0 to get a size or hash (Arduino's
-`ESP.getSketchSize()` / `getSketchMD5()` would report the loader). And note that CrossPoint's
-normal USB web flasher writes at 0xE0000, which removes the loader.
+CrossPoint's normal USB upload and web installer write at 0xE0000, which replaces the loader
+with a plain install: a safe way back (section 8.3), but it ends A/B updates.
 
-**Power loss is safe at every step.** During steps 2 and 3 the boot state still points at the old
-copy. A torn record write in step 4 fails its checksum, so the older record wins. A crash or power
-loss before step 5 uses up a try, and after three tries the loader returns to the old copy.
+**Power loss is safe at every step.** While the copy is written and read back, the boot state
+still points at the old copy. A torn record write fails its checksum, so the older record wins.
+A crash or power loss before the confirm uses up a try, and after three tries the loader returns
+to the old copy. (Phase 5: 190 cuts, all pass.)
 
 ## 6. Repository layout
 
@@ -434,12 +437,12 @@ These came up while building and testing, and will go into draft 0.2:
 |------|----------------|------------------|
 | Boox bootloader behaviour | Image checks, rollback setting and watchdog | Version known (5.5.4); no boot log exists, so test behaviour on the dev board |
 | Bootloader watchdog | The RTC watchdog keeps running into the app | Stage 2 re-arms it in `bootloader_init()`; full checks must stay well under its timeout |
-| Protected-write check | The prebuilt core aborts on writes inside the running partition | Link-time wrap of `esp_partition_main_flash_region_safe` that allows only the inactive copy and the boot state; `custom_sdkconfig` is not an option on the Picco (section 5) |
-| Update source | Upstream builds can't confirm a trial, so they roll back | Picco builds update from the fork's releases and refuse images without an A/B marker |
-| Version scheme | CrossPoint's version check can't order pre-release suffixes (`2.1.0-ab.1` = `2.1.0-ab.2`) | Choose the fork's scheme, or extend the check |
+| Protected-write check | The prebuilt core aborts on writes inside the running partition | **Implemented in the fork** (change 2): link-time wrap of `esp_partition_main_flash_region_safe`, allowing only the inactive copy and the boot state under the loader. Not yet tested on hardware |
+| Update source | Upstream builds can't confirm a trial, so they roll back | **Decided:** Picco builds update from the fork's releases and refuse images without an A/B marker (fork changes 6, 7) |
+| Version scheme | CrossPoint's version check can't order pre-release suffixes (`2.1.0-ab.1` = `2.1.0-ab.2`) | **Decided:** extend the check to order pre-release suffixes (fork change 9) |
 | RAM window | Stage 2 must never overlap CrossPoint's segments | Linked from IDF 5.5.5's bootloader script; IDF checks overlaps at runtime |
 | Image growth | A copy is limited to 7.125 MiB | `mkflash.sh` fails above 7 MiB; CrossPoint's build should too |
-| Assumptions in CrossPoint | Code may expect its image at partition offset 0 | Audit the OTA, SD update and About code |
+| Assumptions in CrossPoint | Code may expect its image at partition offset 0 | **Audited** in the fork's reference page ("Code this touches"): `runningPartitionChipId()` reads the loader's header (same chip id, fine); no `getSketchSize()` / `getSketchMD5()` |
 | Flash wear | Each update writes two records plus a few bit-clears | Negligible |
 
 ## 11. Path to upstream
