@@ -339,7 +339,7 @@ Each phase must pass before the next one starts. Serial logs of every run go in 
 |-------|-------|-----------|-------------|--------|
 | 0. Emulator | QEMU | `tools/phase0.py` | A boots; switching the record boots B; a corrupted B falls back to A; trials, rollback and no-record cases behave | **Pass** (9/9) |
 | 1. Handoff | N16R8 | `TARGET=board tools/phase0.py` | Same on real hardware behind Boox's bootloader; 50 reboots in a row | **Pass** (11/11) |
-| 2. Deep sleep | N16R8 | `tools/phase2.py`: app_a sleeps 5 s on a timer, 200 cycles; measure loader time | No failed wakes; RTC data survives; loader adds well under 100 ms on quick-check boots | **Pass** (200/200, `app_main` at 172 ms every wake); no-loader baseline to do |
+| 2. Deep sleep | N16R8 | `tools/phase2.py`: app_a sleeps 5 s on a timer, 200 cycles; measure loader time | No failed wakes; RTC data survives; loader adds well under 100 ms on quick-check boots | **Pass** (200/200, `app_main` at 172 ms every wake; faster than without the loader, see below) |
 | 3. Rollback | N16R8 | Trial of a B that crashes before confirming | After 3 tries the loader writes a VALID record for A and boots it | **Pass** (`trial_b_crash_rollback`) |
 | 4. Updates | N16R8 | `tools/phase4.py`: app_a receives B over serial, verifies, starts a trial; B confirms | B becomes VALID; a second update returns to A | **Pass** (9/9, incl. a 5.25 MB image and 20 updates in a row) |
 | 5. Power cuts | N16R8 | Pull USB power during erase, write, verify, state write and trial boot; ≥ 20 cuts per point | Always boots a working copy; never needs USB recovery | To do |
@@ -360,7 +360,20 @@ read-back SHA-256 1.6 s; image check 0.5 s; and the loader's full SHA-256 on the
 Measured on the dev board (dev build, with logging): stage 2 starts the chosen copy 78 ms after
 reset, and the test app's `app_main` runs at 282 ms (196 ms without the loader). A full SHA-256 takes about 45 ms for the 236 KB test app and about 0.4 s for a 5.25 MB image; it
 runs only on trial boots and fallbacks. With the silent Picco build, deep-sleep wakes reach
-`app_main` at 172 ms.
+`app_main` at 172–173 ms.
+
+**The loader makes wakes faster.** Boox's bootloader fully verifies whatever image is at 0xE0000 on
+every boot and every wake from deep sleep. With the loader, that image is the 61 KB loader, and the
+loader then does only a quick header check of the copy it starts. Time from deep-sleep wake to
+`app_main`, same test apps on the same dev board:
+
+| App size | Without loader | With Picco loader |
+|---|---|---|
+| 254 KB | 202 ms | 173 ms |
+| 5.25 MB (CrossPoint-sized) | 975 ms | 173 ms |
+
+So CrossPoint, at 5.36 MB, probably spends about 0.8 s of every wake in that verification today.
+This still needs confirming on a Picco (phase 7).
 
 ## Departures from the plan, and things learned
 

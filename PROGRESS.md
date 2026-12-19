@@ -22,15 +22,15 @@ Plan: `Picco AB Loader Plan.pdf` (draft 0.1). Section numbers below (§) refer t
 | loader/ (stage 1 + 2) | **Done**: `loader/build.sh dev` or `picco` → `out/loader.bin` / `out/loader-picco.bin` (61,504 bytes) |
 | §9 phase 0 (QEMU) | **Pass**: 9/9 scenarios (`tools/phase0.py`) |
 | §9 phase 1 (dev board) | **Pass**: 11/11 scenarios incl. 50 reboots and one deep-sleep wake (`TARGET=board tools/phase0.py`) |
-| §9 phase 2 (deep sleep) | **Pass**: 200/200 wakes with loader-picco, RTC counter 2..201, no other resets, app_main at 172 ms every wake. No-loader baseline still to measure |
+| §9 phase 2 (deep sleep) | **Pass**: 200/200 wakes with loader-picco, RTC counter 2..201, no other resets, app_main at 172 ms every wake. Baseline: the loader makes wakes *faster* (173 vs 202 ms for 254 KB; 173 vs 975 ms for 5.25 MB) |
 | §9 phase 4 (updates) | **Pass**: 9/9 (`tools/phase4.py`): guard, round_trip, bad_sha, bad_image, truncated, oversize, chunk_retry, big (5.25 MB), repeat_20 |
 | §9 phases 5–7 | Not started |
 
 ## Next steps
 
-1. Phase 2 baseline: app_a at 0xE0000 without the loader, ~20 deep-sleep wakes (`tools/phase2.py nolo-baseline --stop-after 20`), to get the loader's own cost (with loader-picco: 172 ms).
-2. Phase 5: power cuts during erase, write, verify, record write and trial boot (needs a switchable USB power supply or a relay on the board's 5 V).
-3. Phase 6: CrossPoint 2.1.0 image in copy A on the dev board.
+1. Phase 5: power cuts during erase, write, verify, record write and trial boot (needs a switchable USB power supply or a relay on the board's 5 V).
+2. Phase 6: CrossPoint 2.1.0 image in copy A on the dev board.
+(User: leave phases 5 and 6 for now, 2026-12-19.)
 3. Phase 5: power-cut tests.
 4. Fold the plan corrections below into draft 0.2.
 5. Push to GitHub once this Pi has access (`git push -u origin main`). Copy the Picco backups off this Pi.
@@ -67,6 +67,8 @@ Plan: `Picco AB Loader Plan.pdf` (draft 0.1). Section numbers below (§) refer t
 - **Stage 1** (`loader/stage1/stage1.c`): runs in app IRAM at 0x40380000, checks every stage-2 segment lies in the bootloader window (and below SP − 1 KB), copies them, calls stage 2's entry. Image packed by `loader/stage1/mkimage.py` (own packer).
 
 ## Findings that change the plan (for draft 0.2)
+
+- **The loader makes every boot and wake faster, not slower.** Boox's bootloader fully verifies (SHA-256 + checksum) the image at 0xE0000 on every boot, deep-sleep wakes included. With the loader that image is the 61 KB loader; stage 2 then does only the quick header check. Deep-sleep wake to app_main, same test apps, same board: 254 KB app 202 ms without loader vs 173 ms with; 5.25 MB app 975 ms vs 173 ms. So today's CrossPoint (5.36 MB) likely spends ~0.8 s per wake in Boox's verification, and the loader would remove it. To confirm on the Picco itself in phase 7. Logs: docs/logs/phase2/nolo-*.log, picco-loader-*.log.
 
 1. **Stage 1 can't be "RAM segments only"** (§2). Boox's bootloader always maps a DROM and an IROM range; with none, `mmu_hal_map_region(vaddr 0, len 0)` fails a HAL assert (asserts are compiled into Boox's bootloader). It also reads an `esp_app_desc_t` at the start of segment 0 for the eFuse block-revision check. So the loader image has: DROM (app desc + stage 2 blob), IRAM (stage 1), IROM (16-byte placeholder).
 2. **esptool elf2image can't make a ≤64 KB image with DROM + IROM**: it always puts the next flash segment in a later 64 KB page (→ 127 KB). `mkimage.py` puts both in page 0 (IROM vaddr 0x4200F000 at file offset 0xF000, padding segment between). `esptool image-info` validates checksum + SHA.
@@ -171,3 +173,4 @@ Matches the plan's assumptions.
 - 2026-12-19: Phase 2 run started (loader-picco, 200 cycles). Wrote phase-4 updater in the test app (guarded erase/write, upload protocol, guard test), versioned + 5 MB variants, tools/phase4.py.
 - 2026-12-19: Phase 2 PASS: 200/200 deep-sleep wakes with loader-picco (docs/logs/phase2/picco-loader-200.log); app_main at 172 ms on every wake.
 - 2026-12-19: Phase 4 PASS 9/9 (docs/logs/phase4/). Numbers: 5.25 MB image transfer 121 s at 921600 baud; erase 1.7 s (mostly blank) to 12.3 s (full 5 MB); read-back SHA 1.6 s; esp_image_verify 0.5 s; loader's trial-boot SHA-256 of 5.25 MB ~0.4 s (SHA ok at 484 ms vs 78 ms normal boot). First full run: `big` failed on a host-script bug (re-expected a line already consumed; device behaved correctly, log kept as big-run1-script-bug.log), fixed and re-run PASS. Also fixed: host must not send for 300 ms after an upload (app returns to 115200 100 ms after its last line).
+- 2026-12-19: Phase 2 baselines (same app build both ways): 30 wakes no-loader 202 ms vs loader-picco 173 ms; 5.25 MB image, 5 wakes each: 975 ms vs 173 ms. Boox's bootloader verifies the whole image at 0xE0000 every wake; the loader avoids that. Board left with loader-picco, VALID B, app_b_big in B.
