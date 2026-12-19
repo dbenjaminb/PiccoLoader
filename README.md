@@ -1,5 +1,7 @@
 # PiccoLoader: A/B updates for CrossPoint on the BOOX Picco
 
+*Loader for Split Image Booting on One Partition of Boox Picco.*
+
 A small two-stage loader that lets [CrossPoint](https://github.com/crosspoint-reader/crosspoint-reader)
 update itself on the BOOX Picco (ESP32-S3), **without changing Boox's bootloader, partition
 table or safeboot**. It puts a loader at the start of the Picco's only app slot and two copies of
