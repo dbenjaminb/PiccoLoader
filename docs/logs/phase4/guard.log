@@ -1,0 +1,90 @@
+    8487.1 ## flashed loader, VALID A, A=app_a, B=app_b
+    8641.8 ESP-ROM:esp32s3-20210327
+    8641.9 Build:Mar 27 2021
+    8641.9 rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+    8641.9 SPIWP:0xee
+    8641.9 mode:DIO, clock div:1
+    8641.9 load:0x3fce2820,len:0x640
+    8641.9 load:0x403c8700,len:0xc84
+    8642.0 load:0x403cb700,len:0x2924
+    8642.0 entry 0x403c8898
+    8692.2 I (37) boot: ESP-IDF v5.5.5 2nd stage bootloader
+    8692.2 I (38) boot: compile time Dec 19 2026 05:23:14
+    8692.2 I (38) boot: Multicore bootloader
+    8692.2 I (38) boot: chip revision: v0.2
+    8692.2 I (41) boot: efuse block revision: v1.4
+    8692.2 I (44) boot.esp32s3: Boot SPI Speed : 80MHz
+    8692.2 I (48) boot.esp32s3: SPI Mode       : QIO
+    8692.2 I (52) boot.esp32s3: SPI Flash Size : 16MB
+    8692.3 I (56) boot: Enabling RNG early entropy source...
+    8692.3 I (60) pldr: Picco A/B loader stage 2, built Dec 19 2026 05:23:16
+    8692.3 I (66) pldr: record seq=1 sector=0 active=A state=VALID fallback=B tries=0/3
+    8692.3 I (73) pldr: booting copy A at 0x100000
+    8742.4 I (76) esp_image: segment 0: paddr=00100020 vaddr=3c020020 size=0c684h ( 50820) map
+    8742.5 I (84) esp_image: segment 1: paddr=0010c6ac vaddr=3fc94600 size=03028h ( 12328) load
+    8742.5 I (92) esp_image: segment 2: paddr=0010f6dc vaddr=40374000 size=0093ch (  2364) load
+    8742.5 I (99) esp_image: segment 3: paddr=00110020 vaddr=42000020 size=1e29ch (123548) map
+    8742.5 I (106) esp_image: segment 4: paddr=0012e2c4 vaddr=4037493c size=0fc94h ( 64660) load
+    8742.5 I (118) esp_image: segment 5: paddr=0013df60 vaddr=50000000 size=0002ch (    44) load
+    8792.7 I (121) esp_image: segment 6: paddr=0013df94 vaddr=600fe000 size=0006ch (   108) load
+    8792.7 I (129) boot: Loaded app from partition at offset 0x100000
+    8792.7 I (134) boot: Disabling RNG early entropy source...
+    8792.7 I (150) cpu_start: Multicore app
+    8792.7 I (158) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+    8792.7 I (159) cpu_start: Pro cpu start user code
+    8792.7 I (159) cpu_start: cpu freq: 160000000 Hz
+    8792.8 I (161) app_init: Application information:
+    8792.8 I (165) app_init: Project name:     testapp
+    8792.8 I (169) app_init: App version:      1163df5-dirty
+    8792.8 I (173) app_init: Compile time:     Dec 19 2026 05:48:01
+    8842.9 I (178) app_init: ELF file SHA256:  03198dadc...
+    8843.0 I (182) app_init: ESP-IDF:          v5.5.5
+    8843.0 I (186) efuse_init: Min chip rev:     v0.0
+    8843.0 I (190) efuse_init: Max chip rev:     v0.99 
+    8843.0 I (194) efuse_init: Chip rev:         v0.2
+    8843.0 I (198) heap_init: Initializing. RAM available for dynamic allocation:
+    8843.0 I (204) heap_init: At 3FC98F60 len 000507B0 (321 KiB): RAM
+    8843.0 I (209) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+    8843.0 I (214) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+    8843.0 I (220) heap_init: At 600FE06C len 00001F7C (7 KiB): RTCRAM
+    8843.1 I (226) spi_flash: detected chip: boya
+    8843.1 I (228) spi_flash: flash io: dio
+    8893.2 I (231) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+    8893.3 I (238) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+    8893.3 I (245) main_task: Started on CPU0
+    8893.3 I (275) main_task: Calling app_main()
+    8893.3 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a460 boot=1 rtc=1 reset=POWERON wake=0 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=279
+    8893.3 TESTAPP ready (i r s L c v t x u z)
+    8893.7 ## send 'z'
+    8944.1 TESTAPP guard refused write 0x0+0x1000
+    8944.1 TESTAPP guard refused erase 0x0+0x1000
+    8944.2 TESTAPP guard bootloader 0x0+0x1000 write=refused erase=refused
+    8944.2 TESTAPP guard refused write 0x9000+0x1000
+    8944.2 TESTAPP guard refused erase 0x9000+0x1000
+    8944.2 TESTAPP guard nvs 0x9000+0x1000 write=refused erase=refused
+    8944.2 TESTAPP guard refused write 0xe0000+0x1000
+    8944.2 TESTAPP guard refused erase 0xe0000+0x1000
+    8944.2 TESTAPP guard loader 0xe0000+0x1000 write=refused erase=refused
+    8944.2 TESTAPP guard refused write 0xf0000+0x1000
+    8994.4 TESTAPP guard refused erase 0xf0000+0x1000
+    8994.4 TESTAPP guard boot_state 0xf0000+0x1000 write=refused erase=refused
+    8994.4 TESTAPP guard refused write 0x100000+0x1000
+    8994.4 TESTAPP guard refused erase 0x100000+0x1000
+    8994.4 TESTAPP guard running_start 0x100000+0x1000 write=refused erase=refused
+    8994.4 TESTAPP guard refused write 0x81f000+0x1000
+    8994.5 TESTAPP guard refused erase 0x81f000+0x1000
+    8994.5 TESTAPP guard running_end 0x81f000+0x1000 write=refused erase=refused
+    8994.5 TESTAPP guard refused write 0x81f000+0x2000
+    8994.5 TESTAPP guard refused erase 0x81f000+0x2000
+    9044.6 TESTAPP guard below_other 0x81f000+0x2000 write=refused erase=refused
+    9044.7 TESTAPP guard refused write 0xf3f000+0x2000
+    9044.7 TESTAPP guard refused erase 0xf3f000+0x2000
+    9044.7 TESTAPP guard past_other 0xf3f000+0x2000 write=refused erase=refused
+    9044.7 TESTAPP guard refused write 0xf50000+0x1000
+    9044.7 TESTAPP guard refused erase 0xf50000+0x1000
+    9044.7 TESTAPP guard after_app 0xf50000+0x1000 write=refused erase=refused
+    9044.7 TESTAPP guard refused write 0x820000+0xfffff000
+    9044.7 TESTAPP guard refused erase 0x820000+0xfffff000
+    9044.7 TESTAPP guard huge_len 0x820000+0xfffff000 write=refused erase=refused
+    9044.8 TESTAPP guard other_slot first=allowed last=allowed
+    9044.8 TESTAPP guard ok

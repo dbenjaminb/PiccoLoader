@@ -1,0 +1,125 @@
+    8578.1 ## flashed loader, VALID A, A=app_a, B=app_b
+    8732.1 ESP-ROM:esp32s3-20210327
+    8732.2 Build:Mar 27 2021
+    8732.2 rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+    8732.2 SPIWP:0xee
+    8732.2 mode:DIO, clock div:1
+    8732.2 load:0x3fce2820,len:0x640
+    8732.2 load:0x403c8700,len:0xc84
+    8732.2 load:0x403cb700,len:0x2924
+    8732.2 entry 0x403c8898
+    8782.4 I (37) boot: ESP-IDF v5.5.5 2nd stage bootloader
+    8782.4 I (38) boot: compile time Dec 19 2026 05:23:14
+    8782.4 I (38) boot: Multicore bootloader
+    8782.5 I (38) boot: chip revision: v0.2
+    8782.5 I (41) boot: efuse block revision: v1.4
+    8782.5 I (44) boot.esp32s3: Boot SPI Speed : 80MHz
+    8782.5 I (48) boot.esp32s3: SPI Mode       : QIO
+    8782.5 I (52) boot.esp32s3: SPI Flash Size : 16MB
+    8782.5 I (56) boot: Enabling RNG early entropy source...
+    8782.5 I (60) pldr: Picco A/B loader stage 2, built Dec 19 2026 05:23:16
+    8782.5 I (66) pldr: record seq=1 sector=0 active=A state=VALID fallback=B tries=0/3
+    8782.5 I (73) pldr: booting copy A at 0x100000
+    8832.7 I (76) esp_image: segment 0: paddr=00100020 vaddr=3c020020 size=0c684h ( 50820) map
+    8832.7 I (84) esp_image: segment 1: paddr=0010c6ac vaddr=3fc94600 size=03028h ( 12328) load
+    8832.7 I (92) esp_image: segment 2: paddr=0010f6dc vaddr=40374000 size=0093ch (  2364) load
+    8832.8 I (99) esp_image: segment 3: paddr=00110020 vaddr=42000020 size=1e29ch (123548) map
+    8832.8 I (106) esp_image: segment 4: paddr=0012e2c4 vaddr=4037493c size=0fc94h ( 64660) load
+    8832.8 I (118) esp_image: segment 5: paddr=0013df60 vaddr=50000000 size=0002ch (    44) load
+    8882.9 I (121) esp_image: segment 6: paddr=0013df94 vaddr=600fe000 size=0006ch (   108) load
+    8883.0 I (129) boot: Loaded app from partition at offset 0x100000
+    8883.0 I (134) boot: Disabling RNG early entropy source...
+    8883.0 I (150) cpu_start: Multicore app
+    8883.0 I (158) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+    8883.0 I (159) cpu_start: Pro cpu start user code
+    8883.0 I (159) cpu_start: cpu freq: 160000000 Hz
+    8883.0 I (161) app_init: Application information:
+    8883.0 I (165) app_init: Project name:     testapp
+    8883.0 I (169) app_init: App version:      1163df5-dirty
+    8883.0 I (173) app_init: Compile time:     Dec 19 2026 05:48:01
+    8933.2 I (178) app_init: ELF file SHA256:  03198dadc...
+    8933.2 I (182) app_init: ESP-IDF:          v5.5.5
+    8933.2 I (186) efuse_init: Min chip rev:     v0.0
+    8933.2 I (190) efuse_init: Max chip rev:     v0.99 
+    8933.2 I (194) efuse_init: Chip rev:         v0.2
+    8933.2 I (198) heap_init: Initializing. RAM available for dynamic allocation:
+    8933.3 I (204) heap_init: At 3FC98F60 len 000507B0 (321 KiB): RAM
+    8933.3 I (209) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+    8933.3 I (214) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+    8933.3 I (220) heap_init: At 600FE06C len 00001F7C (7 KiB): RTCRAM
+    8983.4 I (226) spi_flash: detected chip: boya
+    8983.4 I (228) spi_flash: flash io: dio
+    8983.4 I (231) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+    8983.5 I (238) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+    8983.5 I (245) main_task: Started on CPU0
+    8983.5 I (275) main_task: Calling app_main()
+    9033.6 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a460 boot=1 rtc=1 reset=POWERON wake=0 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=279
+    9033.6 TESTAPP ready (i r s L c v t x u z)
+    9036.1 ## upload app_b_v2 len=254000 hdr_len=7471105 trial=True bad_sha=False flip=None truncate=None corrupt=[]
+    9036.2 ## send 'u'
+    9086.6 TESTAPP upload ready target=B baud=921600
+    9189.1 TESTAPP upload fail reason=size len=7471105 max=7471104
+    9191.6 ## upload result after 0.1 s: TESTAPP upload fail reason=size len=7471105 max=7471104
+    9491.7 ## send 'i'
+    9542.0 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a460 boot=1 rtc=1 reset=POWERON wake=0 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=807
+    9542.1 ## send 'v'
+    9592.3 TESTAPP verify slot=A ESP_OK len=254000
+    9642.7 TESTAPP verify slot=B ESP_OK len=254000
+    9642.8 ## send 'r'
+    9693.0 ESP-ROM:esp32s3-20210327
+    9693.0 Build:Mar 27 2021
+    9693.0 rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+    9693.0 Saved PC:0x4037adc0
+    9693.1 SPIWP:0xee
+    9693.1 mode:DIO, clock div:1
+    9693.1 load:0x3fce2820,len:0x640
+    9693.1 load:0x403c8700,len:0xc84
+    9693.1 load:0x403cb700,len:0x2924
+    9693.1 entry 0x403c8898
+    9743.3 I (42) boot: ESP-IDF v5.5.5 2nd stage bootloader
+    9743.3 I (42) boot: compile time Dec 19 2026 05:23:14
+    9743.3 I (42) boot: Multicore bootloader
+    9743.3 I (42) boot: chip revision: v0.2
+    9743.3 I (45) boot: efuse block revision: v1.4
+    9743.3 I (49) boot.esp32s3: Boot SPI Speed : 80MHz
+    9743.3 I (53) boot.esp32s3: SPI Mode       : QIO
+    9743.3 I (56) boot.esp32s3: SPI Flash Size : 16MB
+    9743.4 I (60) boot: Enabling RNG early entropy source...
+    9743.4 I (65) pldr: Picco A/B loader stage 2, built Dec 19 2026 05:23:16
+    9743.4 I (71) pldr: record seq=1 sector=0 active=A state=VALID fallback=B tries=0/3
+    9743.4 I (78) pldr: booting copy A at 0x100000
+    9793.6 I (81) esp_image: segment 0: paddr=00100020 vaddr=3c020020 size=0c684h ( 50820) map
+    9793.6 I (88) esp_image: segment 1: paddr=0010c6ac vaddr=3fc94600 size=03028h ( 12328) load
+    9793.6 I (96) esp_image: segment 2: paddr=0010f6dc vaddr=40374000 size=0093ch (  2364) load
+    9793.6 I (103) esp_image: segment 3: paddr=00110020 vaddr=42000020 size=1e29ch (123548) map
+    9793.6 I (111) esp_image: segment 4: paddr=0012e2c4 vaddr=4037493c size=0fc94h ( 64660) load
+    9793.6 I (122) esp_image: segment 5: paddr=0013df60 vaddr=50000000 size=0002ch (    44) load
+    9843.7 I (126) esp_image: segment 6: paddr=0013df94 vaddr=600fe000 size=0006ch (   108) load
+    9843.8 I (133) boot: Loaded app from partition at offset 0x100000
+    9843.8 I (138) boot: Disabling RNG early entropy source...
+    9843.8 I (155) cpu_start: Multicore app
+    9843.8 I (163) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+    9843.8 I (163) cpu_start: Pro cpu start user code
+    9843.8 I (164) cpu_start: cpu freq: 160000000 Hz
+    9843.8 I (165) app_init: Application information:
+    9843.8 I (169) app_init: Project name:     testapp
+    9843.8 I (173) app_init: App version:      1163df5-dirty
+    9843.8 I (177) app_init: Compile time:     Dec 19 2026 05:48:01
+    9894.0 I (182) app_init: ELF file SHA256:  03198dadc...
+    9894.0 I (187) app_init: ESP-IDF:          v5.5.5
+    9894.0 I (191) efuse_init: Min chip rev:     v0.0
+    9894.0 I (194) efuse_init: Max chip rev:     v0.99 
+    9894.0 I (198) efuse_init: Chip rev:         v0.2
+    9894.0 I (202) heap_init: Initializing. RAM available for dynamic allocation:
+    9894.0 I (209) heap_init: At 3FC98F60 len 000507B0 (321 KiB): RAM
+    9894.0 I (214) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+    9894.1 I (219) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+    9894.1 I (224) heap_init: At 600FE06C len 00001F7C (7 KiB): RTCRAM
+    9944.2 I (230) spi_flash: detected chip: boya
+    9944.2 I (233) spi_flash: flash io: dio
+    9944.2 I (236) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+    9944.2 I (242) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+    9944.2 I (249) main_task: Started on CPU0
+    9944.3 I (279) main_task: Calling app_main()
+    9994.4 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a460 boot=1 rtc=1 reset=SW wake=0 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=283
+    9994.4 TESTAPP ready (i r s L c v t x u z)

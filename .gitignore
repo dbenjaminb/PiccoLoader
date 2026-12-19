@@ -13,3 +13,4 @@ loader/stage2/sdkconfig.old
 # Boox's own firmware (bootloader, partition table, otadata), cut from a device
 # backup: not ours to redistribute. See boox/README.md / README.md §7.
 boox/*.bin
+__pycache__/

@@ -11,26 +11,51 @@
  *   c  crash (abort)            v  full verify of both slots (esp_image_verify)
  *   t  start a trial of the other slot (it must already hold an image)
  *   x  erase the boot-state sectors (back to "no record")
+ *   u  receive a new image for the OTHER slot over the UART (phase 4, tools/upload.py)
+ *   z  check that the write guard refuses everything outside the other slot
  *
- * Writing the other slot (phase 4) is not in here yet.
+ * Build options: -DAPP_VERSION=N (printed as ver=N), -DBIG_BLOB=file (embeds the
+ * file in rodata, to make a CrossPoint-sized image).
  */
 #include <stdio.h>
+#include <stdarg.h>
 #include <string.h>
 #include <inttypes.h>
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "esp_system.h"
 #include "esp_sleep.h"
+#include "esp_timer.h"
 #include "esp_flash.h"
 #include "esp_log.h"
 #include "esp_attr.h"
 #include "esp_image_format.h"
 #include "spi_flash_mmap.h"
 #include "driver/uart.h"
+#include "esp_rom_crc.h"
+#include "mbedtls/sha256.h"
 #include "boot_state.h"
 
 #define SLEEP_US         (5 * 1000 * 1000)
 #define LOOP_CYCLES      200
+#define CONSOLE_BAUD     115200
+#define UP_BAUD          921600
+#define UP_CHUNK         4096
+#define UP_BLOCK         0x10000u       /* erase unit */
+#define UP_TIMEOUT_MS    3000
+#define UP_FLAG_TRIAL    1u
+
+#ifndef APP_VERSION
+#define APP_VERSION 1
+#endif
+
+#if BIG_IMAGE
+extern const uint8_t s_big_start[] asm("_binary_bigblob_bin_start");
+extern const uint8_t s_big_end[]   asm("_binary_bigblob_bin_end");
+#define BIG_LEN ((uint32_t)(s_big_end - s_big_start))
+#else
+#define BIG_LEN ((uint32_t)0)
+#endif
 
 static const char *TAG = "testapp";
 static const char s_marker[] = "picco-testapp-rodata-marker";
@@ -103,9 +128,10 @@ static void print_info(void)
     int idx = bs_pick(&r[0], &r[1]);
     int slot = own_slot();
     esp_reset_reason_t rr = esp_reset_reason();
-    printf("TESTAPP app=%s variant=%s slot=%s addr=0x%" PRIx32 " boot=%" PRIu32 " rtc=%" PRIu32
-           " reset=%s wake=%d",
-           APP_NAME, CRASH_BEFORE_CONFIRM ? "crash" : "normal", slot_name(slot), own_flash_addr(),
+    printf("TESTAPP app=%s ver=%d big=%" PRIu32 " variant=%s slot=%s addr=0x%" PRIx32 " boot=%" PRIu32
+           " rtc=%" PRIu32 " reset=%s wake=%d",
+           APP_NAME, APP_VERSION, BIG_LEN, CRASH_BEFORE_CONFIRM ? "crash" : "normal", slot_name(slot),
+           own_flash_addr(),
            s_boot_count, s_rtc_boots, reset_name(rr), (int)esp_sleep_get_wakeup_cause());
     if (idx < 0) {
         printf(" state=none");
@@ -155,16 +181,9 @@ static void cmd_verify(void)
     }
 }
 
-/* Start a trial of the other slot (plan §5 step 4), without writing an image. */
-static void cmd_trial(void)
+/* Plan §5 step 4: write a TRIAL record for `other` (already verified as `md`). */
+static esp_err_t start_trial(int me, int other, const esp_image_metadata_t *md)
 {
-    int me = own_slot();
-    if (me == SLOT_NONE) { printf("TESTAPP not running from a slot\n"); return; }
-    int other = 1 - me;
-    esp_image_metadata_t md;
-    esp_err_t err = verify_slot(other, &md);
-    if (err != ESP_OK) { printf("TESTAPP slot %s does not verify: %s\n", slot_name(other), esp_err_to_name(err)); return; }
-
     boot_state_t r[2];
     read_records(r);
     int idx = bs_pick(&r[0], &r[1]);
@@ -177,13 +196,241 @@ static void cmd_trial(void)
     rec.fallback = me;
     rec.state = STATE_TRIAL;
     rec.max_tries = 3;
-    rec.len[other] = md.image_len;
-    memcpy(rec.sha256[other], md.image_digest, 32);
-    if (write_record(idx >= 0 ? 1 - idx : 0, &rec) == ESP_OK) {
+    rec.len[other] = md->image_len;
+    memcpy(rec.sha256[other], md->image_digest, 32);
+    return write_record(idx >= 0 ? 1 - idx : 0, &rec);
+}
+
+/* Start a trial of the other slot, without writing an image. */
+static void cmd_trial(void)
+{
+    int me = own_slot();
+    if (me == SLOT_NONE) { printf("TESTAPP not running from a slot\n"); return; }
+    int other = 1 - me;
+    esp_image_metadata_t md;
+    esp_err_t err = verify_slot(other, &md);
+    if (err != ESP_OK) { printf("TESTAPP slot %s does not verify: %s\n", slot_name(other), esp_err_to_name(err)); return; }
+    if (start_trial(me, other, &md) == ESP_OK) {
         printf("TESTAPP trial of slot=%s started, restarting\n", slot_name(other));
         fflush(stdout);
         esp_restart();
     }
+}
+
+/* ---- Phase 4: writing the other slot ------------------------------------
+ * Plan §1: the device may only ever write the copy it is NOT running from.
+ * Every erase and write of the updater goes through these two functions. */
+static bool in_other_slot(uint32_t addr, uint32_t len)
+{
+    int me = own_slot();
+    if (me == SLOT_NONE) return false;
+    uint32_t lo = bs_slot_addr(1 - me), hi = lo + SLOT_SIZE;
+    return len > 0 && addr >= lo && addr < hi && len <= hi - addr;
+}
+
+static esp_err_t guarded_erase(uint32_t addr, uint32_t len)
+{
+    if (!in_other_slot(addr, len) || addr % 0x1000 || len % 0x1000) {
+        printf("TESTAPP guard refused erase 0x%" PRIx32 "+0x%" PRIx32 "\n", addr, len);
+        return ESP_ERR_NOT_ALLOWED;
+    }
+    return esp_flash_erase_region(NULL, addr, len);
+}
+
+static esp_err_t guarded_write(uint32_t addr, const void *buf, uint32_t len)
+{
+    if (!in_other_slot(addr, len)) {
+        printf("TESTAPP guard refused write 0x%" PRIx32 "+0x%" PRIx32 "\n", addr, len);
+        return ESP_ERR_NOT_ALLOWED;
+    }
+    return esp_flash_write(NULL, buf, addr, len);
+}
+
+static uint8_t s_buf[UP_CHUNK];
+
+/* Try the guard on everything it must refuse. The data is all 0xFF, which
+ * cannot change flash even if the guard failed (writes only clear bits). */
+static void cmd_guard_test(void)
+{
+    int me = own_slot();
+    if (me == SLOT_NONE) { printf("TESTAPP not running from a slot\n"); return; }
+    uint32_t mine = bs_slot_addr(me), other = bs_slot_addr(1 - me);
+    const struct { const char *what; uint32_t addr, len; } bad[] = {
+        { "bootloader",        0x0,                          0x1000 },
+        { "nvs",               0x9000,                       0x1000 },
+        { "loader",            0xE0000,                      0x1000 },
+        { "boot_state",        BS_SECTOR_0,                  0x1000 },
+        { "running_start",     mine,                         0x1000 },
+        { "running_end",       mine + SLOT_SIZE - 0x1000,    0x1000 },
+        { "below_other",       other - 0x1000,               0x2000 },
+        { "past_other",        other + SLOT_SIZE - 0x1000,   0x2000 },
+        { "after_app",         0xF50000,                     0x1000 },
+        { "huge_len",          other,                        0xFFFFF000u },
+    };
+    memset(s_buf, 0xFF, sizeof(s_buf));
+    int fails = 0;
+    for (size_t i = 0; i < sizeof(bad) / sizeof(bad[0]); i++) {
+        uint32_t n = bad[i].len > sizeof(s_buf) ? sizeof(s_buf) : bad[i].len;
+        bool w = guarded_write(bad[i].addr, s_buf, bad[i].len > n ? bad[i].len : n) == ESP_ERR_NOT_ALLOWED;
+        bool e = guarded_erase(bad[i].addr, bad[i].len) == ESP_ERR_NOT_ALLOWED;
+        if (!w || !e) fails++;
+        printf("TESTAPP guard %s 0x%" PRIx32 "+0x%" PRIx32 " write=%s erase=%s\n", bad[i].what, bad[i].addr,
+               bad[i].len, w ? "refused" : "ALLOWED", e ? "refused" : "ALLOWED");
+    }
+    /* And it must allow the other slot's first and last sectors (no flash access). */
+    bool ok_lo = in_other_slot(other, 0x1000), ok_hi = in_other_slot(other + SLOT_SIZE - 0x1000, 0x1000);
+    if (!ok_lo || !ok_hi) fails++;
+    printf("TESTAPP guard other_slot first=%s last=%s\n", ok_lo ? "allowed" : "REFUSED", ok_hi ? "allowed" : "REFUSED");
+    printf("TESTAPP guard %s\n", fails ? "FAIL" : "ok");
+}
+
+static bool read_exact(void *dst, size_t n, int timeout_ms)
+{
+    uint8_t *p = dst;
+    size_t got = 0;
+    while (got < n) {
+        int r = uart_read_bytes(UART_NUM_0, p + got, n - got, pdMS_TO_TICKS(timeout_ms));
+        if (r <= 0) return false;
+        got += r;
+    }
+    return true;
+}
+
+static uint32_t now_ms(void)
+{
+    return (uint32_t)(esp_timer_get_time() / 1000);
+}
+
+/* Final line of an upload; then back to the console baud rate. */
+static void upload_end(const char *fmt, ...)
+{
+    va_list ap;
+    va_start(ap, fmt);
+    printf("TESTAPP upload ");
+    vprintf(fmt, ap);
+    printf("\n");
+    va_end(ap);
+    fflush(stdout);
+    uart_wait_tx_idle_polling(UART_NUM_0);
+    vTaskDelay(pdMS_TO_TICKS(100));          /* host switches back to 115200 */
+    uart_set_baudrate(UART_NUM_0, CONSOLE_BAUD);
+}
+
+/*
+ * Plan §5 steps 2-4, over the UART (tools/upload.py):
+ *   app  -> "TESTAPP upload ready target=B baud=921600"   (then switch baud)
+ *   host -> "PUP1" u32 len, u32 flags, u8 sha256[32]
+ *   app  -> erase the blocks the image needs, "TESTAPP upload go ..."
+ *   host -> per chunk: u32 offset, u32 n (<=4096), n bytes, u32 crc32(bytes)
+ *   app  -> 'K' written | 'R' bad crc, send again | 'E' giving up
+ *   app  -> reads the slot back: SHA-256 must match the header, and the
+ *           image must pass esp_image_verify (its own appended hash). Only
+ *           then, if flags has UP_FLAG_TRIAL, a TRIAL record and a restart.
+ */
+static void cmd_upload(void)
+{
+    int me = own_slot();
+    if (me == SLOT_NONE) { printf("TESTAPP not running from a slot\n"); return; }
+    int other = 1 - me;
+    uint32_t base = bs_slot_addr(other);
+
+    printf("TESTAPP upload ready target=%s baud=%d\n", slot_name(other), UP_BAUD);
+    fflush(stdout);
+    uart_wait_tx_idle_polling(UART_NUM_0);
+    uart_set_baudrate(UART_NUM_0, UP_BAUD);
+    uart_flush_input(UART_NUM_0);
+
+    struct __attribute__((packed)) { char magic[4]; uint32_t len, flags; uint8_t sha[32]; } hdr;
+    if (!read_exact(&hdr, sizeof(hdr), 5000)) { upload_end("fail reason=timeout stage=header"); return; }
+    if (memcmp(hdr.magic, "PUP1", 4) != 0) { upload_end("fail reason=proto stage=header"); return; }
+    if (hdr.len == 0 || hdr.len > SLOT_SIZE) {
+        upload_end("fail reason=size len=%" PRIu32 " max=%" PRIu32, hdr.len, (uint32_t)SLOT_SIZE);
+        return;
+    }
+
+    uint32_t t0 = now_ms();
+    uint32_t erase_len = (hdr.len + UP_BLOCK - 1) / UP_BLOCK * UP_BLOCK;
+    for (uint32_t off = 0; off < erase_len; off += UP_BLOCK) {
+        esp_err_t err = guarded_erase(base + off, UP_BLOCK);
+        if (err != ESP_OK) { upload_end("fail reason=erase off=0x%" PRIx32 " err=%s", off, esp_err_to_name(err)); return; }
+        vTaskDelay(1);                        /* let the idle task feed the watchdog */
+    }
+    uint32_t t_erase = now_ms() - t0;
+    printf("TESTAPP upload go erase_ms=%" PRIu32 " erased=0x%" PRIx32 "\n", t_erase, erase_len);
+    fflush(stdout);
+
+    t0 = now_ms();
+    uint32_t off = 0, retries = 0;
+    while (off < hdr.len) {
+        uint32_t ch[2], crc;
+        uint32_t want = hdr.len - off < UP_CHUNK ? hdr.len - off : UP_CHUNK;
+        if (!read_exact(ch, sizeof(ch), UP_TIMEOUT_MS)) {
+            upload_end("fail reason=timeout stage=data off=0x%" PRIx32, off);
+            return;
+        }
+        if (ch[0] != off || ch[1] != want) {
+            uart_write_bytes(UART_NUM_0, "E", 1);
+            upload_end("fail reason=proto off=0x%" PRIx32 " got_off=0x%" PRIx32 " got_n=%" PRIu32, off, ch[0], ch[1]);
+            return;
+        }
+        if (!read_exact(s_buf, want, UP_TIMEOUT_MS) || !read_exact(&crc, 4, UP_TIMEOUT_MS)) {
+            upload_end("fail reason=timeout stage=data off=0x%" PRIx32, off);
+            return;
+        }
+        if (esp_rom_crc32_le(0, s_buf, want) != crc) {
+            retries++;
+            uart_write_bytes(UART_NUM_0, "R", 1);
+            continue;
+        }
+        esp_err_t err = guarded_write(base + off, s_buf, want);
+        if (err != ESP_OK) {
+            uart_write_bytes(UART_NUM_0, "E", 1);
+            upload_end("fail reason=write off=0x%" PRIx32 " err=%s", off, esp_err_to_name(err));
+            return;
+        }
+        off += want;
+        uart_write_bytes(UART_NUM_0, "K", 1);
+    }
+    uint32_t t_xfer = now_ms() - t0;
+
+    /* Read back from flash, not from RAM. */
+    t0 = now_ms();
+    uint8_t sha[32];
+    mbedtls_sha256_context ctx;
+    mbedtls_sha256_init(&ctx);
+    mbedtls_sha256_starts(&ctx, 0);
+    for (uint32_t o = 0; o < hdr.len; o += UP_CHUNK) {
+        uint32_t n = hdr.len - o < UP_CHUNK ? hdr.len - o : UP_CHUNK;
+        esp_flash_read(NULL, s_buf, base + o, n);
+        mbedtls_sha256_update(&ctx, s_buf, n);
+        if ((o & 0xFFFF) == 0) vTaskDelay(1);
+    }
+    mbedtls_sha256_finish(&ctx, sha);
+    mbedtls_sha256_free(&ctx);
+    uint32_t t_sha = now_ms() - t0;
+    if (memcmp(sha, hdr.sha, 32) != 0) {
+        upload_end("fail reason=sha len=%" PRIu32 " retries=%" PRIu32, hdr.len, retries);
+        return;
+    }
+
+    t0 = now_ms();
+    esp_image_metadata_t md;
+    esp_err_t err = verify_slot(other, &md);
+    uint32_t t_verify = now_ms() - t0;
+    if (err != ESP_OK) {
+        upload_end("fail reason=image err=%s len=%" PRIu32, esp_err_to_name(err), hdr.len);
+        return;
+    }
+
+    char times[160];
+    snprintf(times, sizeof(times), "target=%s len=%" PRIu32 " retries=%" PRIu32 " erase_ms=%" PRIu32 " xfer_ms=%"
+             PRIu32 " sha_ms=%" PRIu32 " verify_ms=%" PRIu32, slot_name(other), hdr.len, retries, t_erase,
+             t_xfer, t_sha, t_verify);
+    if (!(hdr.flags & UP_FLAG_TRIAL)) { upload_end("ok %s trial=no", times); return; }
+    err = start_trial(me, other, &md);
+    if (err != ESP_OK) { upload_end("fail reason=record err=%s %s", esp_err_to_name(err), times); return; }
+    upload_end("ok %s trial=yes, restarting", times);
+    esp_restart();
 }
 
 static void cmd_erase_state(void)
@@ -224,7 +471,7 @@ void app_main(void)
      * GPIO and disconnects U0RXD. Route UART0 back to its pins, or the app is
      * mute and deaf on the dev board's USB-UART. Early boot logs are still lost. */
     uart_set_pin(UART_NUM_0, 43, 44, UART_PIN_NO_CHANGE, UART_PIN_NO_CHANGE);
-    uart_driver_install(UART_NUM_0, 256, 0, 0, NULL, 0);
+    uart_driver_install(UART_NUM_0, 2 * UP_CHUNK, 0, 0, NULL, 0);   /* room for an upload chunk */
     print_info();
     confirm_if_trial();
 
@@ -239,7 +486,7 @@ void app_main(void)
         }
     }
 
-    printf("TESTAPP ready (i r s L c v t x)\n");
+    printf("TESTAPP ready (i r s L c v t x u z)\n");
     for (;;) {
         int c = read_key(1000);
         switch (c) {
@@ -251,6 +498,8 @@ void app_main(void)
         case 'v': cmd_verify(); break;
         case 't': cmd_trial(); break;
         case 'x': cmd_erase_state(); break;
+        case 'u': cmd_upload(); break;
+        case 'z': cmd_guard_test(); break;
         default: break;
         }
     }

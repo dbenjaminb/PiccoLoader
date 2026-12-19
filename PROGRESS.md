@@ -22,12 +22,15 @@ Plan: `Picco AB Loader Plan.pdf` (draft 0.1). Section numbers below (§) refer t
 | loader/ (stage 1 + 2) | **Done**: `loader/build.sh dev` or `picco` → `out/loader.bin` / `out/loader-picco.bin` (61,504 bytes) |
 | §9 phase 0 (QEMU) | **Pass**: 9/9 scenarios (`tools/phase0.py`) |
 | §9 phase 1 (dev board) | **Pass**: 11/11 scenarios incl. 50 reboots and one deep-sleep wake (`TARGET=board tools/phase0.py`) |
-| §9 phases 2–7 | Not started |
+| §9 phase 2 (deep sleep) | **Pass**: 200/200 wakes with loader-picco, RTC counter 2..201, no other resets, app_main at 172 ms every wake. No-loader baseline still to measure |
+| §9 phase 4 (updates) | **Pass**: 9/9 (`tools/phase4.py`): guard, round_trip, bad_sha, bad_image, truncated, oversize, chunk_retry, big (5.25 MB), repeat_20 |
+| §9 phases 5–7 | Not started |
 
 ## Next steps
 
-1. Phase 2 (dev board): 200 deep-sleep cycles (`L` command in app_a), check RTC data and measure loader time with `loader-picco.bin` (no logging). Dev build adds ~86 ms (app_main at 282 ms vs 196 ms without loader), much of it log output at 115200.
-2. Phase 4: add "write the other slot" to the test app (over serial), then the update round-trip.
+1. Phase 2 baseline: app_a at 0xE0000 without the loader, ~20 deep-sleep wakes (`tools/phase2.py nolo-baseline --stop-after 20`), to get the loader's own cost (with loader-picco: 172 ms).
+2. Phase 5: power cuts during erase, write, verify, record write and trial boot (needs a switchable USB power supply or a relay on the board's 5 V).
+3. Phase 6: CrossPoint 2.1.0 image in copy A on the dev board.
 3. Phase 5: power-cut tests.
 4. Fold the plan corrections below into draft 0.2.
 5. Push to GitHub once this Pi has access (`git push -u origin main`). Copy the Picco backups off this Pi.
@@ -81,7 +84,9 @@ Plan: `Picco AB Loader Plan.pdf` (draft 0.1). Section numbers below (§) refer t
 - One project `test-apps/testapp` (not separate app_a/app_b dirs as §6 says): `-DAPP_NAME=A|B`, `-DCRASH_BEFORE_CONFIRM=1`.
 - Uses Picco partition table `test-apps/testapp/partitions_picco.csv`; the generated binary is byte-identical to Boox's.
 - `CONFIG_SPI_FLASH_DANGEROUS_WRITE_ALLOWED=y` (state sectors are inside the running partition).
-- App prints `TESTAPP app=… slot=… boot=… rtc=… reset=… wake=… state=… t_app_main_ms=…` each boot, confirms a TRIAL of its own slot (crash variant aborts instead), then takes commands: `i` info, `r` restart, `s` sleep 5 s, `L` 200-cycle sleep loop, `c` crash, `v` verify both slots, `t` trial the other slot, `x` erase state. Writing the other slot (phase 4) not done yet.
+- App prints `TESTAPP app=… slot=… boot=… rtc=… reset=… wake=… state=… t_app_main_ms=…` each boot, confirms a TRIAL of its own slot (crash variant aborts instead), then takes commands: `i` info, `r` restart, `s` sleep 5 s, `L` 200-cycle sleep loop, `c` crash, `v` verify both slots, `t` trial the other slot, `x` erase state, `u` receive an image for the other slot (921600 baud, 4 KB chunks with CRC and ack; reads back, checks SHA-256 and the image's own hash, then TRIAL + restart), `z` guard test (all writes outside the other slot must be refused; test data is 0xFF so a guard bug can't change flash). Status line also has `ver=N big=bytes`.
+- Variants (`tools/build-testapps.sh [names]`): app_a, app_b (v1), app_b_crash, app_b_v2, app_a_v3, app_b_big (v4, 5,000,000-byte random blob embedded, CrossPoint-sized).
+- `tools/phase2.py LABEL`: deep-sleep loop runner (logs docs/logs/phase2/). `tools/phase4.py [scenario]`: update scenarios (logs docs/logs/phase4/).
 - Its slot comes from `spi_flash_cache2phys()` of a rodata marker.
 - Boot-state struct: `common/boot_state/include/boot_state.h` (static_asserts: size 96, crc at 88, tries at 92). crc = zlib CRC-32 = `esp_rom_crc32_le(0, …)` (same convention as otatool; still to confirm on chip).
 - `tools/mkstate.py`: builds the 8 KB state area (`--active`, `--state`, `--tries-used`, `--sector`, `--seq`, `--empty`). Checks each image's appended SHA-256.
@@ -163,3 +168,6 @@ Matches the plan's assumptions.
 - 2026-12-19: Wrote common/boot_state, test-apps/testapp (3 variants), tools/. Sanity test passes: Boox bootloader starts app_a at 0xE0000 on the dev board (after fixing UART pins) and in QEMU; deep-sleep wake keeps RTC data. Dev board currently has app_a at 0xE0000.
 - 2026-12-19: Wrote the loader (stage 1 + stage 2, own image packer). Found and fixed: Boox needs DROM+IROM segments; elf2image too big; SKIP_VALIDATE → RTC writes; esp_image_verify + no-verify load → RAM XOR corruption; no-verify load skips magic check. Phase 0 (QEMU) 9/9 and phase 1 (dev board) 11/11 pass, incl. 50 reboots. Picco variant builds (stage 2 14 KB).
 - 2026-12-19: Wrote README.md (plan summary, status, departures). git init + first commit. Not committed on purpose: backup/, out/, boox/*.bin (Boox's firmware). Repo-local git identity: dbenjaminb with the GitHub noreply address (the account blocks pushes that expose a private email).
+- 2026-12-19: Phase 2 run started (loader-picco, 200 cycles). Wrote phase-4 updater in the test app (guarded erase/write, upload protocol, guard test), versioned + 5 MB variants, tools/phase4.py.
+- 2026-12-19: Phase 2 PASS: 200/200 deep-sleep wakes with loader-picco (docs/logs/phase2/picco-loader-200.log); app_main at 172 ms on every wake.
+- 2026-12-19: Phase 4 PASS 9/9 (docs/logs/phase4/). Numbers: 5.25 MB image transfer 121 s at 921600 baud; erase 1.7 s (mostly blank) to 12.3 s (full 5 MB); read-back SHA 1.6 s; esp_image_verify 0.5 s; loader's trial-boot SHA-256 of 5.25 MB ~0.4 s (SHA ok at 484 ms vs 78 ms normal boot). First full run: `big` failed on a host-script bug (re-expected a line already consumed; device behaved correctly, log kept as big-run1-script-bug.log), fixed and re-run PASS. Also fixed: host must not send for 300 ms after an upload (app returns to 115200 100 ms after its last line).

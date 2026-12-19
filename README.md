@@ -231,7 +231,7 @@ loss before step 5 uses up a try, and after three tries the loader returns to th
 | [`common/boot_state/`](common/boot_state) | The boot-state record (`boot_state.h`), shared by the loader and the apps |
 | [`test-apps/testapp/`](test-apps/testapp) | One ESP-IDF test app, built as `app_a`, `app_b` and `app_b_crash` (crashes before confirming) |
 | [`tools/`](tools) | Build, image, QEMU and test tooling (below) |
-| [`docs/logs/`](docs/logs) | Serial logs of the test runs (phase0 = QEMU, phase1 = dev board) |
+| [`docs/logs/`](docs/logs) | Serial logs of the test runs (phase0 = QEMU; phase1, phase2, phase4 = dev board) |
 | [`boox/`](boox) | Where to put Boox's bootloader, partition table and otadata cut from your own backup (binaries not included) |
 | [`PROGRESS.md`](PROGRESS.md) | Working log: device facts, findings, status, next steps |
 | `Picco AB Loader Plan.pdf` | The original design plan (draft 0.1) |
@@ -246,11 +246,15 @@ loss before step 5 uses up a try, and after three tries the loader returns to th
 | `tools/mkflash.sh` | Merges a 16 MB image: Boox boot area + loader + state + A + B (`--no-loader`, `--idf-bootloader`) |
 | `tools/qemu-run.sh` | Runs a merged image in Espressif's QEMU, like `idf.py qemu` |
 | `tools/phase0.py` | Scenario runner: QEMU by default; `TARGET=board` flashes the dev board and runs over serial |
+| `tools/phase2.py` | Deep-sleep loop on the dev board: counts wakes, checks RTC data, reports wake timing |
+| `tools/phase4.py` | Update scenarios on the dev board, plus the host side of the test app's upload protocol |
 | `tools/serlog.py` | Resets the dev board and prints its serial output; can send keys |
 
 The test app prints one machine-readable `TESTAPP …` line per boot and takes one-letter commands
 over serial: `i` info, `r` restart, `s` deep sleep 5 s, `L` 200-cycle sleep loop, `c` crash,
-`v` verify both slots, `t` start a trial of the other slot, `x` erase the boot state.
+`v` verify both slots, `t` start a trial of the other slot, `x` erase the boot state, `u` receive an
+image for the other slot, `z` test the write guard. Variants: `app_a`, `app_b`, `app_b_crash`,
+`app_b_v2`, `app_a_v3`, and `app_b_big` (5.25 MB).
 
 ## 7. Tool setup
 
@@ -335,17 +339,28 @@ Each phase must pass before the next one starts. Serial logs of every run go in 
 |-------|-------|-----------|-------------|--------|
 | 0. Emulator | QEMU | `tools/phase0.py` | A boots; switching the record boots B; a corrupted B falls back to A; trials, rollback and no-record cases behave | **Pass** (9/9) |
 | 1. Handoff | N16R8 | `TARGET=board tools/phase0.py` | Same on real hardware behind Boox's bootloader; 50 reboots in a row | **Pass** (11/11) |
-| 2. Deep sleep | N16R8 | app_a sleeps 5 s on a timer, 200 cycles; measure loader time | No failed wakes; RTC data survives; loader adds well under 100 ms on quick-check boots | One wake passes; 200 cycles to do |
+| 2. Deep sleep | N16R8 | `tools/phase2.py`: app_a sleeps 5 s on a timer, 200 cycles; measure loader time | No failed wakes; RTC data survives; loader adds well under 100 ms on quick-check boots | **Pass** (200/200, `app_main` at 172 ms every wake); no-loader baseline to do |
 | 3. Rollback | N16R8 | Trial of a B that crashes before confirming | After 3 tries the loader writes a VALID record for A and boots it | **Pass** (`trial_b_crash_rollback`) |
-| 4. Updates | N16R8 | app_a writes B over serial or from SD, verifies, starts a trial; B confirms | B becomes VALID; a second update returns to A | Trial/confirm pass; writing B from the app to do |
+| 4. Updates | N16R8 | `tools/phase4.py`: app_a receives B over serial, verifies, starts a trial; B confirms | B becomes VALID; a second update returns to A | **Pass** (9/9, incl. a 5.25 MB image and 20 updates in a row) |
 | 5. Power cuts | N16R8 | Pull USB power during erase, write, verify, state write and trial boot; ≥ 20 cuts per point | Always boots a working copy; never needs USB recovery | To do |
 | 6. Real image | N16R8 | `crosspoint-2.1.0-picco.bin` in copy A | CrossPoint's start-up log appears | To do |
 | 7. Picco | Picco | Install as in 8.2; read, sleep and wake 50 times; SD update, Wi-Fi update, then a deliberately broken build | Everything works as before; the broken build rolls back on its own | To do |
 
+Phase 4 scenarios: `guard` (every write outside the other slot is refused), `round_trip` (A→B→A with
+new versions), `bad_sha`, `bad_image`, `truncated` and `oversize` (refused, nothing changes),
+`chunk_retry` (corrupted chunks are re-sent), `big` (a 5.25 MB image, CrossPoint-sized) and `repeat_20`.
+The updater in the test app (`u` command, `guarded_erase`/`guarded_write`) is the reference for
+CrossPoint's: it erases only the blocks the image needs, writes in 4 KB chunks, reads the slot back
+and checks the SHA-256 and the image's own hash before it writes the TRIAL record.
+
+For the 5.25 MB image: transfer 121 s at 921600 baud; erase 1.7 s (mostly blank) to 12.3 s (full);
+read-back SHA-256 1.6 s; image check 0.5 s; and the loader's full SHA-256 on the trial boot about
+0.4 s. Normal boots and deep-sleep wakes skip that check.
+
 Measured on the dev board (dev build, with logging): stage 2 starts the chosen copy 78 ms after
-reset, and the test app's `app_main` runs at 282 ms (196 ms without the loader). A full SHA-256 of
-the 236 KB test app takes about 45 ms; expect about 1 s for CrossPoint's 5 MB image, which happens
-only on trial boots and fallbacks.
+reset, and the test app's `app_main` runs at 282 ms (196 ms without the loader). A full SHA-256 takes about 45 ms for the 236 KB test app and about 0.4 s for a 5.25 MB image; it
+runs only on trial boots and fallbacks. With the silent Picco build, deep-sleep wakes reach
+`app_main` at 172 ms.
 
 ## Departures from the plan, and things learned
 
