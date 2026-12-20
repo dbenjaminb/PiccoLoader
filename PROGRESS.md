@@ -19,9 +19,9 @@ Read this file, then `docs/plan-draft-0.2.md` (the current plan) and `README.md`
 . ~/esp/esp-idf-v5.5.5/export.sh
 loader/build.sh dev && loader/build.sh picco        # out/loader.bin, out/loader-picco.bin
 tools/build-testapps.sh                             # 6 variants; also generates out/blob/bigblob.bin
-python3 tools/phase0.py                             # QEMU, 9 scenarios, no hardware needed
+python3 tools/phase0.py                             # QEMU, 10 scenarios, no hardware needed
 PY=$(ls ~/.espressif/python_env/*/bin/python)       # has pyserial
-TARGET=board $PY tools/phase0.py                    # dev board: phase 1 (11 scenarios)
+TARGET=board $PY tools/phase0.py                    # dev board: phase 1 (12 scenarios)
 $PY tools/phase2.py LABEL [--stop-after N]          # dev board: deep-sleep loop (needs a configuration flashed first)
 $PY tools/phase4.py [scenario ...]                  # dev board: update scenarios (9)
 $PY tools/phase5.py [-n N] [point ...]              # dev board: power cuts (13 points, 190 cuts, ~45 min)
@@ -59,8 +59,8 @@ The board tools refuse to flash unless `/dev/ttyACM0` is the dev board's CH343 (
 | tools: mkstate.py, mkflash.sh, qemu-run.sh, serlog.py, build-testapps.sh, phase0.py, phase2.py, phase4.py, phase5.py, usbpower.py, setup-usb-power.sh | Done |
 | Sanity: Boox bootloader starts app_a at 0xE0000 (no loader) | **Pass** on dev board and in QEMU; deep-sleep wake + RTC data OK on dev board |
 | loader/ (stage 1 + 2) | **Done**: `loader/build.sh dev` or `picco` → `out/loader.bin` / `out/loader-picco.bin` (61,504 bytes) |
-| §9 phase 0 (QEMU) | **Pass**: 9/9 scenarios (`tools/phase0.py`) |
-| §9 phase 1 (dev board) | **Pass**: 11/11 scenarios incl. 50 reboots and one deep-sleep wake (`TARGET=board tools/phase0.py`) |
+| §9 phase 0 (QEMU) | **Pass**: 10/10 scenarios (`tools/phase0.py`) |
+| §9 phase 1 (dev board) | **Pass**: 12/12 scenarios incl. 50 reboots and one deep-sleep wake (`TARGET=board tools/phase0.py`) |
 | §9 phase 2 (deep sleep) | **Pass**: 200/200 wakes with loader-picco, RTC counter 2..201, no other resets, app_main at 172 ms every wake. Baseline: the loader makes wakes *faster* (173 vs 202 ms for 254 KB; 173 vs 975 ms for 5.25 MB) |
 | §9 phase 3 (rollback) | **Pass**: covered by phase 0/1 `trial_b_crash_rollback` (3 tries, then VALID record for A) |
 | §9 phase 4 (updates) | **Pass**: 9/9 (`tools/phase4.py`): guard, round_trip, bad_sha, bad_image, truncated, oversize, chunk_retry, big (5.25 MB), repeat_20 |
@@ -76,19 +76,17 @@ Status 2026-12-20 ~08:00. Phase 6 is on hold (needs an SD module for the dev boa
 ### Current state
 
 - **Fork:** changes 1–9 done, reviewed and merged into `develop` (PR #4: 1–5; PR #5: 6–9, merge commit bf5a72db). Working branch `picco-ota` = 7ec4656d (version `2.1.0-ab.1`). CI (`ci.yml`) builds the Picco + host tests + clang-format + cppcheck on every push/PR; Actions → CI (build) → Run workflow → boards: all builds every board. Release workflows build all 10 boards. No local `develop` (deleted; use `origin/develop`).
-- **First release:** `2.1.0-ab.1` (normal, latest, titled "(experimental)"), tag on 7ec4656d. Compile Release run 50629773434 was running at 08:00; when done, check that `crosspoint-2.1.0-ab.1-picco.bin` is attached and carries `CROSSPOINT-AB-V1:picco;`.
-- **Loader fix (this repo), uncommitted:** TRIAL rollback now goes through `fall_back()` (full check before VALID + boot); new scenario `trial_b_rollback_bad_a`; phase 0 QEMU 10/10. Dev-board re-run (phase 1, 2, 4, 5) started 07:34 via the scratchpad script `rerun-phases.sh` (phase 2 log label `picco-loader-200-fix`).
+- **First release:** `2.1.0-ab.1` (normal, latest, titled "(experimental)"), tag on 7ec4656d. Assets checked 2026-12-20: `crosspoint-2.1.0-ab.1-picco.bin` 5,367,984 B, marker present, hash valid.
+- **Loader fix (this repo), committed 2026-12-20:** TRIAL rollback now goes through `fall_back()` (full check before VALID + boot); new scenario `trial_b_rollback_bad_a`. Re-tested: phase 0 10/10, phase 1 12/12, phase 2 200 wakes, phase 4 9/9, phase 5 190/190.
 - **This repo's docs:** README and plan 0.2 §5 status, items 7–9, §8.2 install file (`crosspoint-2.1.0-ab.1-picco.bin`), phase 6 row, risks rows updated 2026-12-20.
 
 ### To do, in order
 
-1. **Finish the loader fix:** check the dev-board results; re-run `python3 tools/phase0.py trial_b_rollback_bad_a` in QEMU (its log is currently from the deliberate old-loader run; don't run it while a board tool uses `out/state.bin`); update phase counts in README/plan (phase 0 10/10, phase 1 12/12); commit loader fix + `tools/phase0.py` + logs.
-2. **Check the release assets** (above).
-3. **Fork docs tidy-up** (draft for the user's review, then its own `docs:` commit on `picco-ota`).
-4. **Back up `backup/`** somewhere other than this Pi (private: NVS may hold Wi-Fi credentials). Needs the user to pick a place. Before phase 7.
-5. **Phase 6** (dev board): needs a passive 3.3 V microSD breakout (Adafruit 4682 suggested; 1-bit SDMMC wiring in the 2026-12-19 log) and the board's native-USB port cabled. Install `crosspoint-2.1.0-ab.1-picco.bin` as copy A.
-6. **Phase 7** (Picco): install as plan §8.2 step 4; read, sleep/wake ×50, SD update, Wi-Fi update (needs a published `2.1.0-ab.2`), deliberately broken build; wake time with and without the loader.
-7. Later: loader-aware USB upload (CrossPoint's USB upload/web flasher write at 0xE0000 and remove the loader). Optional: re-run `sudo tools/setup-usb-power.sh` in a real terminal so `uhubctl` works without `-S`. Declined for now (user): moving CI actions off Node 20 (warning only).
+1. (done 2026-12-20) Loader fix committed; release assets checked; fork docs tidy-up pushed (8111dac2 on `picco-ota`).
+2. **Back up `backup/`** somewhere other than this Pi (private: NVS may hold Wi-Fi credentials). Needs the user to pick a place. Before phase 7.
+3. **Phase 6a** (in progress 2026-12-20; native USB = /dev/ttyACM1) (decided 2026-12-20, user): dev board without SD: release image as copy A behind the dev loader (logs on UART0); CrossPoint's log is on the board's native USB port (`ARDUINO_USB_CDC_ON_BOOT=1`), so that port needs a second cable to the Pi. Check: hand-over, CrossPoint start-up log, a deep-sleep wake. If it passes, go to phase 7 without the full phase 6 (confirm, SD and Wi-Fi updates then first tested on the Picco). Full **phase 6** (optional now): needs a passive 3.3 V microSD breakout (Adafruit 4682 suggested; 1-bit SDMMC wiring in the 2026-12-19 log) and the board's native-USB port cabled. Install `crosspoint-2.1.0-ab.1-picco.bin` as copy A.
+4. **Phase 7** (Picco): install as plan §8.2 step 4; read, sleep/wake ×50, SD update, Wi-Fi update (needs a published `2.1.0-ab.2`), deliberately broken build; wake time with and without the loader.
+5. Later: loader-aware USB upload (CrossPoint's USB upload/web flasher write at 0xE0000 and remove the loader). Optional: re-run `sudo tools/setup-usb-power.sh` in a real terminal so `uhubctl` works without `-S`. Declined for now (user): moving CI actions off Node 20 (warning only).
 
 **Rules carried from earlier sessions:** fork commits need the user's approval and pushes an explicit instruction; no co-author line in fork commits; firmware changes go through the fork's firmware-handoff (checks, four reviews, follow-up, user's acceptance; two reviews accepted for small UI changes); don't edit the fork's working tree while a review is running on it. Skipped for now (user): a build-time image size check.
 
@@ -407,3 +405,13 @@ Matches the plan's assumptions.
 - 2026-12-20: PR #5 checks all passed; merged with a merge commit (bf5a72db); tagged 7ec4656d is in develop.
 - 2026-12-20: Loader fix (user-approved): TRIAL branch with all tries used now logs the rollback and calls fall_back(idx, &rec, rec.fallback), so the fallback is full_check()ed before VALID is written and it is booted; halts (ROM download mode reachable) if it does not verify. New phase 0 scenario trial_b_rollback_bad_a (A with a corrupted body, app_b_crash on trial): expects the rollback, 'slot A: image does not verify', 'nothing to boot: fallback copy does not verify either'. Loaders rebuilt (dev + picco, 0 warnings). Phase 0 QEMU: 10/10 PASS (+2 board-only skips). Against the old loader the new scenario FAILS (old loader wrote VALID for the damaged A and booted it), so it tests the fix. Uncommitted. Dev-board re-run started ~07:35 (scratchpad rerun-phases.sh): phase 1, phase 2 (loader-picco, 200 wakes, label picco-loader-200-fix), phase 4, phase 5.
 - 2026-12-20: Housekeeping (user-approved): deleted the fork's stale local develop (was 45c61c92); README and plan 0.2 updated (status banner, §5 status 1-9 done + release, items 7-9, §8.2 step 4 and phase 6 row use crosspoint-2.1.0-ab.1-picco.bin, risks rows Update source/Version scheme implemented); PROGRESS Next steps rewritten. Fork docs tidy-up being drafted for review.
+- 2026-12-20: Fork docs tidy-up drafted in the fork's working tree (uncommitted, for the user's review; diff out/handoff-change3/docs-tidy.diff): README Picco section shortened (banner updated, 5-bullet summary instead of the topic-numbered 1-10 list and decisions, PROGRESS link dropped, status table: changes 1-9 + release rows); reference page: intro says it holds the one numbered list, PROGRESS link dropped, status 2026-12-20, code table heading (Today = 7afd5445, lines as of 2.1.0-ab.1), main.cpp lines 964/605, the two recovery rows merged (main.cpp:782; RecoveryBoot not called from src/), step 3 'done' + LCP secret note + rewrap, stale step-5 sentence removed, install section = link + warning.
+- 2026-12-20: User approved; committed and pushed the fork docs tidy-up: 8111dac2 'docs: tidy the Picco A/B pages' on picco-ota (develop is at bf5a72db; merge by PR when wanted).
+- 2026-12-20: Release 2.1.0-ab.1 Compile Release run 50629773434 SUCCESS (10 boards + publish); 10 .bin + LICENSE attached. Picco asset crosspoint-2.1.0-ab.1-picco.bin 5,367,984 B, sha256 368d94bd...682d7d: marker CROSSPOINT-AB-V1:picco; once, version string 2.1.0-ab.1 (plain), fork releases/latest URL present, esptool image-info checksum + appended SHA-256 valid, ESP-IDF v5.5.5, 7 segments. (Smaller than the local dev build, 5,413,024 B: release env.)
+- 2026-12-20: User decided: skip the full phase 6 for now; do phase 6a (dev board, no SD: does the release image boot behind the loader, start-up log, deep-sleep wake) after the current run, then phase 7 if it passes. Risk discussed: no brick possible (ROM download mode, eFuses untouched, backups); main risk is a crash loop on the Picco making esptool's USB reset harder.
+- 2026-12-20: Only the CH343 (COM) shows on the Pi; the board's native USB has never enumerated since boot (user thought 2 cables were connected; probably charge-only or not into the Pi). User will try another cable after the test run. Phase 6a needs it (CrossPoint logs on native USB).
+- 2026-12-20: Re-run with the loader fix: phase 1 12/12 PASS (incl. trial_b_rollback_bad_a, reboots_50, deep_sleep). Phase 2 (loader-picco, 200 wakes, docs/logs/phase2/picco-loader-200-fix.log) PASS: RTC 2..201, no other resets, 0 crash lines, app_main 173 ms every wake (same as before). Phase 4 started 07:56.
+- 2026-12-20 07:57: User leaving for a few hours. Stopped the session-owned run during phase 4 (phases 1 and 2 already passed) and restarted the rest detached (setsid nohup, parent init): out/rerun-2026-12-20/run.sh -> run.log; phase 4, phase 5, QEMU trial_b_rollback_bad_a; writes DONE or FAILED. Expected end ~09:10. Nothing is committed automatically.
+- 2026-12-20 08:59: Detached re-run finished (out/rerun-2026-12-20/DONE, rc=0, ended 08:42): phase 4 9/9 PASS, phase 5 190/190 cuts PASS, QEMU trial_b_rollback_bad_a PASS with the fixed loader (log now from the fixed loader). Loader fix fully re-tested; still uncommitted. Native USB still not enumerated (only the CH343 on lsusb).
+- 2026-12-20 09:00: Native USB now enumerates with the new cable: 303a:1001 Espressif USB JTAG/serial, serial EC:D6:1B:D1:93:CC, /dev/ttyACM1 (CH343 still /dev/ttyACM0). Phase 6a unblocked. Note: phase 5 needs this second cable unplugged (board must be powered through one cable only).
+- 2026-12-20: Phase counts updated (README, plan 0.2, PROGRESS: phase 0 10/10, phase 1 12/12); committed the loader fix + tools/phase0.py + logs. Starting phase 6a.

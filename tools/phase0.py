@@ -45,6 +45,7 @@ def make_images():
     a, b = f"{OUT}/app_a.bin", f"{OUT}/app_b.bin"
     corrupt(b, f"{OUT}/app_b_badhdr.bin", 0)                        # magic byte: quick check fails
     corrupt(b, f"{OUT}/app_b_badsha.bin", os.path.getsize(b) // 2)  # body: only SHA-256 notices
+    corrupt(a, f"{OUT}/app_a_badsha.bin", os.path.getsize(a) // 2)
     return a, b
 
 
@@ -94,6 +95,15 @@ SCENARIOS = {
         ("expect", r"tries=3/3"),
         ("expect", r"trial of B used all 3 tries, rolling back to A"),
         ("expect", r"TESTAPP app=A .*state=VALID seq=2 active=A"),
+    ]),
+    "trial_b_rollback_bad_a": (f"--active B --state trial {A} --img-b out/app_b_crash.bin",
+                               "--a out/app_a_badsha.bin --b out/app_b_crash.bin", [
+        # Rollback checks the fallback in full: a damaged A is not booted or made VALID.
+        ("expect", r"tries=2/3"), ("expect", r"crashing before confirm"),
+        ("expect", r"trial of B used all 3 tries, rolling back to A"),
+        ("expect", r"falling back to copy A"),
+        ("expect", r"slot A: image does not verify"),
+        ("expect", r"nothing to boot: fallback copy does not verify either"),
     ]),
     "trial_b_wrong_image": (f"--active B --state trial {A} --img-b out/app_b_crash.bin", "", [
         # Record names app_b_crash's hash, slot holds app_b: not the image that was meant.

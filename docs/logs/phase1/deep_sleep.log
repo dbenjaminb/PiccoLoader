@@ -16,7 +16,7 @@ I (44) boot.esp32s3: Boot SPI Speed : 80MHz
 I (48) boot.esp32s3: SPI Mode       : QIO
 I (52) boot.esp32s3: SPI Flash Size : 16MB
 I (56) boot: Enabling RNG early entropy source...
-I (60) pldr: Picco A/B loader stage 2, built Dec 19 2026 05:23:16
+I (60) pldr: Picco A/B loader stage 2, built Dec 20 2026 07:33:17
 I (66) pldr: record seq=1 sector=0 active=A state=VALID fallback=B tries=0/3
 I (73) pldr: booting copy A at 0x100000
 I (76) esp_image: segment 0: paddr=00100020 vaddr=3c020020 size=0c734h ( 50996) map
@@ -34,7 +34,7 @@ I (159) cpu_start: Pro cpu start user code
 I (159) cpu_start: cpu freq: 160000000 Hz
 I (161) app_init: Application information:
 I (165) app_init: Project name:     testapp
-I (169) app_init: App version:      f6135ca-dirty
+I (168) app_init: App version:      f6135ca-dirty
 I (173) app_init: Compile time:     Dec 19 2026 08:23:10
 I (178) app_init: ELF file SHA256:  92d39874c...
 I (182) app_init: ESP-IDF:          v5.5.5
@@ -74,7 +74,7 @@ I (46) boot.esp32s3: Boot SPI Speed : 80MHz
 I (50) boot.esp32s3: SPI Mode       : QIO
 I (54) boot.esp32s3: SPI Flash Size : 16MB
 I (58) boot: Enabling RNG early entropy source...
-I (62) pldr: Picco A/B loader stage 2, built Dec 19 2026 05:23:16
+I (62) pldr: Picco A/B loader stage 2, built Dec 20 2026 07:33:17
 I (68) pldr: record seq=1 sector=0 active=A state=VALID fallback=B tries=0/3
 I (75) pldr: booting copy A at 0x100000
 I (78) esp_image: segment 0: paddr=00100020 vaddr=3c020020 size=0c734h ( 50996) map

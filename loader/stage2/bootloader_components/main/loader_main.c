@@ -279,15 +279,11 @@ void __attribute__((noreturn)) call_start_cpu0(void)
 
     if (rec.state == STATE_TRIAL) {
         if (used >= rec.max_tries) {
-            /* The new copy never confirmed: go back for good. */
+            /* The new copy never confirmed: go back for good, but only to a
+             * fallback that fully verifies (the load itself does not hash). */
             ESP_LOGW(TAG, "trial of %s used all %u tries, rolling back to %s",
                      slot_name(rec.active), rec.max_tries, slot_name(rec.fallback));
-            boot_state_t n = rec;
-            n.seq = rec.seq + 1;
-            n.active = rec.fallback;
-            n.state = STATE_VALID;
-            write_record(1 - idx, &n);
-            boot(rec.fallback);
+            fall_back(idx, &rec, rec.fallback);
         }
         /* Count this try before anything can crash. */
         use_one_try(idx, rec.tries);

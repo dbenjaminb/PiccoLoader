@@ -1,0 +1,2614 @@
+      50.1 ESP-ROM:esp32s3-20210327
+      50.3 Build:Mar 27 2021
+      50.3 rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+      50.3 SPIWP:0xee
+      50.3 mode:DIO, clock div:1
+      50.4 load:0x3fce2820,len:0x640
+      50.4 load:0x403c8700,len:0xc84
+      50.4 load:0x403cb700,len:0x2924
+      50.4 entry 0x403c8898
+     200.7 H)��Jj���}хͭ� Calling app_main()
+     200.7 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=1 reset=POWERON wake=0 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=172
+    1653.5 TESTAPP ready (i r s L c v t x u z P)
+    1903.9 TESTAPP sleeping 5 s (loop_left=200)
+    6866.8 ESP-ROM:esp32s3-20210327
+    6866.9 Build:Mar 27 2021
+    6867.0 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+    6867.0 pro cpu reset by JTAG
+    6867.0 SPIWP:0xee
+    6867.0 mode:DIO, clock div:1
+    6917.2 load:0x3fce2820,len:0x640
+    6917.3 load:0x403c8700,len:0xc84
+    6917.3 load:0x403cb700,len:0x2924
+    6917.3 entry 0x403c8898
+    7067.7 H)��Jj���}хͭ� Calling app_main()
+    7067.8 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=2 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+    7368.6 TESTAPP sleeping 5 s (loop_left=199)
+   12332.6 ESP-ROM:esp32s3-20210327
+   12382.9 Build:Mar 27 2021
+   12383.0 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+   12383.0 pro cpu reset by JTAG
+   12383.0 SPIWP:0xee
+   12383.1 mode:DIO, clock div:1
+   12383.1 load:0x3fce2820,len:0x640
+   12383.1 load:0x403c8700,len:0xc84
+   12383.1 load:0x403cb700,len:0x2924
+   12383.1 entry 0x403c8898
+   12533.6 H)��Jj���}хͭ� Calling app_main()
+   12533.7 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=3 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+   12834.5 TESTAPP sleeping 5 s (loop_left=198)
+   17798.6 ESP-ROM:esp32s3-20210327
+   17848.8 Build:Mar 27 2021
+   17848.9 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+   17848.9 pro cpu reset by JTAG
+   17848.9 SPIWP:0xee
+   17848.9 mode:DIO, clock div:1
+   17848.9 load:0x3fce2820,len:0x640
+   17849.0 load:0x403c8700,len:0xc84
+   17849.0 load:0x403cb700,len:0x2924
+   17849.0 entry 0x403c8898
+   17999.4 H)��Jj���}хͭ� Calling app_main()
+   17999.5 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=4 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+   18300.3 TESTAPP sleeping 5 s (loop_left=197)
+   23268.5 ESP-ROM:esp32s3-20210327
+   23318.9 Build:Mar 27 2021
+   23319.1 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+   23319.1 pro cpu reset by JTAG
+   23319.2 SPIWP:0xee
+   23319.2 mode:DIO, clock div:1
+   23319.3 load:0x3fce2820,len:0x640
+   23319.3 load:0x403c8700,len:0xc84
+   23319.3 load:0x403cb700,len:0x2924
+   23319.4 entry 0x403c8898
+   23470.1 H)��Jj���}хͭ� Calling app_main()
+   23470.3 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=5 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+   23771.5 TESTAPP sleeping 5 s (loop_left=196)
+   28738.7 ESP-ROM:esp32s3-20210327
+   28788.9 Build:Mar 27 2021
+   28789.0 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+   28789.0 pro cpu reset by JTAG
+   28789.0 SPIWP:0xee
+   28789.0 mode:DIO, clock div:1
+   28789.1 load:0x3fce2820,len:0x640
+   28789.1 load:0x403c8700,len:0xc84
+   28789.1 load:0x403cb700,len:0x2924
+   28789.1 entry 0x403c8898
+   28939.5 H)��Jj���}хͭ� Calling app_main()
+   28939.7 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=6 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+   29240.8 TESTAPP sleeping 5 s (loop_left=195)
+   34211.3 ESP-ROM:esp32s3-20210327
+   34261.6 Build:Mar 27 2021
+   34261.7 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+   34261.7 pro cpu reset by JTAG
+   34261.7 SPIWP:0xee
+   34261.8 mode:DIO, clock div:1
+   34261.8 load:0x3fce2820,len:0x640
+   34261.8 load:0x403c8700,len:0xc84
+   34261.8 load:0x403cb700,len:0x2924
+   34261.9 entry 0x403c8898
+   34412.3 H)��Jj���}хͭ� Calling app_main()
+   34412.4 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=7 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+   34713.2 TESTAPP sleeping 5 s (loop_left=194)
+   39678.7 ESP-ROM:esp32s3-20210327
+   39729.1 Build:Mar 27 2021
+   39729.3 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+   39729.3 pro cpu reset by JTAG
+   39729.4 SPIWP:0xee
+   39729.4 mode:DIO, clock div:1
+   39729.5 load:0x3fce2820,len:0x640
+   39729.5 load:0x403c8700,len:0xc84
+   39729.6 load:0x403cb700,len:0x2924
+   39729.6 entry 0x403c8898
+   39880.2 H)��Jj���}хͭ� Calling app_main()
+   39880.4 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=8 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+   40181.8 TESTAPP sleeping 5 s (loop_left=193)
+   45153.4 ESP-ROM:esp32s3-20210327
+   45203.7 Build:Mar 27 2021
+   45203.9 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+   45203.9 pro cpu reset by JTAG
+   45204.0 SPIWP:0xee
+   45204.1 mode:DIO, clock div:1
+   45204.1 load:0x3fce2820,len:0x640
+   45204.2 load:0x403c8700,len:0xc84
+   45204.2 load:0x403cb700,len:0x2924
+   45204.2 entry 0x403c8898
+   45354.9 H)��Jj���}хͭ� Calling app_main()
+   45355.1 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=9 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+   45656.6 TESTAPP sleeping 5 s (loop_left=192)
+   50625.3 ESP-ROM:esp32s3-20210327
+   50675.6 Build:Mar 27 2021
+   50675.8 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+   50675.8 pro cpu reset by JTAG
+   50675.8 SPIWP:0xee
+   50675.8 mode:DIO, clock div:1
+   50675.8 load:0x3fce2820,len:0x640
+   50675.9 load:0x403c8700,len:0xc84
+   50675.9 load:0x403cb700,len:0x2924
+   50675.9 entry 0x403c8898
+   50826.5 H)��Jj���}хͭ� Calling app_main()
+   50826.7 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=10 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+   51127.6 TESTAPP sleeping 5 s (loop_left=191)
+   56091.7 ESP-ROM:esp32s3-20210327
+   56141.9 Build:Mar 27 2021
+   56141.9 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+   56142.0 pro cpu reset by JTAG
+   56142.0 SPIWP:0xee
+   56142.0 mode:DIO, clock div:1
+   56142.0 load:0x3fce2820,len:0x640
+   56142.0 load:0x403c8700,len:0xc84
+   56142.0 load:0x403cb700,len:0x2924
+   56142.1 entry 0x403c8898
+   56292.4 H)��Jj���}хͭ� Calling app_main()
+   56292.5 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=11 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+   56593.2 TESTAPP sleeping 5 s (loop_left=190)
+   61560.3 ESP-ROM:esp32s3-20210327
+   61610.5 Build:Mar 27 2021
+   61610.6 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+   61610.6 pro cpu reset by JTAG
+   61610.6 SPIWP:0xee
+   61610.6 mode:DIO, clock div:1
+   61610.7 load:0x3fce2820,len:0x640
+   61610.7 load:0x403c8700,len:0xc84
+   61610.7 load:0x403cb700,len:0x2924
+   61610.7 entry 0x403c8898
+   61761.1 H)��Jj���}хͭ� Calling app_main()
+   61761.3 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=12 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+   62062.0 TESTAPP sleeping 5 s (loop_left=189)
+   67076.7 ESP-ROM:esp32s3-20210327
+   67076.9 Build:Mar 27 2021
+   67076.9 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+   67077.0 pro cpu reset by JTAG
+   67077.0 SPIWP:0xee
+   67077.1 mode:DIO, clock div:1
+   67077.1 load:0x3fce2820,len:0x640
+   67077.2 load:0x403c8700,len:0xc84
+   67077.2 load:0x403cb700,len:0x2924
+   67077.3 entry 0x403c8898
+   67228.0 H)��Jj���}хͭ� Calling app_main()
+   67228.3 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=13 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+   67529.6 TESTAPP sleeping 5 s (loop_left=188)
+   72543.9 ESP-ROM:esp32s3-20210327
+   72544.1 Build:Mar 27 2021
+   72544.1 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+   72544.2 pro cpu reset by JTAG
+   72544.2 SPIWP:0xee
+   72544.3 mode:DIO, clock div:1
+   72544.3 load:0x3fce2820,len:0x640
+   72544.3 load:0x403c8700,len:0xc84
+   72544.3 load:0x403cb700,len:0x2924
+   72544.4 entry 0x403c8898
+   72694.9 H)��Jj���}хͭ� Calling app_main()
+   72695.1 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=14 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+   72996.2 TESTAPP sleeping 5 s (loop_left=187)
+   78010.2 ESP-ROM:esp32s3-20210327
+   78010.3 Build:Mar 27 2021
+   78010.3 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+   78010.3 pro cpu reset by JTAG
+   78010.3 SPIWP:0xee
+   78010.4 mode:DIO, clock div:1
+   78010.4 load:0x3fce2820,len:0x640
+   78010.4 load:0x403c8700,len:0xc84
+   78010.4 load:0x403cb700,len:0x2924
+   78010.4 entry 0x403c8898
+   78160.8 H)��Jj���}хͭ� Calling app_main()
+   78160.9 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=15 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+   78461.7 TESTAPP sleeping 5 s (loop_left=186)
+   83476.4 ESP-ROM:esp32s3-20210327
+   83476.5 Build:Mar 27 2021
+   83476.5 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+   83476.5 pro cpu reset by JTAG
+   83476.5 SPIWP:0xee
+   83476.6 mode:DIO, clock div:1
+   83476.6 load:0x3fce2820,len:0x640
+   83476.6 load:0x403c8700,len:0xc84
+   83476.6 load:0x403cb700,len:0x2924
+   83476.6 entry 0x403c8898
+   83627.0 H)��Jj���}хͭ� Calling app_main()
+   83677.3 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=16 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+   83928.0 TESTAPP sleeping 5 s (loop_left=185)
+   88948.4 ESP-ROM:esp32s3-20210327
+   88948.6 Build:Mar 27 2021
+   88948.6 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+   88948.7 pro cpu reset by JTAG
+   88948.7 SPIWP:0xee
+   88948.8 mode:DIO, clock div:1
+   88948.8 load:0x3fce2820,len:0x640
+   88948.9 load:0x403c8700,len:0xc84
+   88948.9 load:0x403cb700,len:0x2924
+   88948.9 entry 0x403c8898
+   89099.6 H)��Jj���}хͭ� Calling app_main()
+   89099.8 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=17 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+   89401.1 TESTAPP sleeping 5 s (loop_left=184)
+   94417.9 ESP-ROM:esp32s3-20210327
+   94418.0 Build:Mar 27 2021
+   94418.0 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+   94418.1 pro cpu reset by JTAG
+   94418.1 SPIWP:0xee
+   94418.1 mode:DIO, clock div:1
+   94418.1 load:0x3fce2820,len:0x640
+   94418.1 load:0x403c8700,len:0xc84
+   94418.2 load:0x403cb700,len:0x2924
+   94418.2 entry 0x403c8898
+   94568.7 H)��Jj���}хͭ� Calling app_main()
+   94618.9 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=18 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+   94869.7 TESTAPP sleeping 5 s (loop_left=183)
+   99888.1 ESP-ROM:esp32s3-20210327
+   99888.2 Build:Mar 27 2021
+   99888.3 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+   99888.4 pro cpu reset by JTAG
+   99888.4 SPIWP:0xee
+   99888.5 mode:DIO, clock div:1
+   99888.5 load:0x3fce2820,len:0x640
+   99888.5 load:0x403c8700,len:0xc84
+   99888.6 load:0x403cb700,len:0x2924
+   99888.6 entry 0x403c8898
+  100039.2 H)��Jj���}хͭ� Calling app_main()
+  100089.6 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=19 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  100340.9 TESTAPP sleeping 5 s (loop_left=182)
+  105361.7 ESP-ROM:esp32s3-20210327
+  105361.8 Build:Mar 27 2021
+  105363.8 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  105363.8 pro cpu reset by JTAG
+  105363.9 SPIWP:0xee
+  105364.0 mode:DIO, clock div:1
+  105364.0 load:0x3fce2820,len:0x640
+  105364.1 load:0x403c8700,len:0xc84
+  105364.2 load:0x403cb700,len:0x2924
+  105364.2 entry 0x403c8898
+  105514.8 H)��Jj���}хͭ� Calling app_main()
+  105565.2 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=20 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  105816.5 TESTAPP sleeping 5 s (loop_left=181)
+  110837.1 ESP-ROM:esp32s3-20210327
+  110837.3 Build:Mar 27 2021
+  110837.3 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  110837.3 pro cpu reset by JTAG
+  110837.4 SPIWP:0xee
+  110837.4 mode:DIO, clock div:1
+  110837.4 load:0x3fce2820,len:0x640
+  110837.4 load:0x403c8700,len:0xc84
+  110837.5 load:0x403cb700,len:0x2924
+  110837.5 entry 0x403c8898
+  110987.8 H)��Jj���}хͭ� Calling app_main()
+  111038.1 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=21 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  111288.8 TESTAPP sleeping 5 s (loop_left=180)
+  116303.4 ESP-ROM:esp32s3-20210327
+  116303.5 Build:Mar 27 2021
+  116303.5 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  116303.5 pro cpu reset by JTAG
+  116303.6 SPIWP:0xee
+  116303.6 mode:DIO, clock div:1
+  116303.6 load:0x3fce2820,len:0x640
+  116303.6 load:0x403c8700,len:0xc84
+  116303.7 load:0x403cb700,len:0x2924
+  116303.7 entry 0x403c8898
+  116504.2 H)��Jj���}хͭ� Calling app_main()
+  116504.3 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=22 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  116755.0 TESTAPP sleeping 5 s (loop_left=179)
+  121770.7 ESP-ROM:esp32s3-20210327
+  121770.9 Build:Mar 27 2021
+  121770.9 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  121770.9 pro cpu reset by JTAG
+  121771.0 SPIWP:0xee
+  121771.0 mode:DIO, clock div:1
+  121821.2 load:0x3fce2820,len:0x640
+  121821.3 load:0x403c8700,len:0xc84
+  121821.3 load:0x403cb700,len:0x2924
+  121821.3 entry 0x403c8898
+  121971.7 H)��Jj���}хͭ� Calling app_main()
+  121971.8 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=23 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  122272.5 TESTAPP sleeping 5 s (loop_left=178)
+  127237.7 ESP-ROM:esp32s3-20210327
+  127237.8 Build:Mar 27 2021
+  127237.9 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  127238.0 pro cpu reset by JTAG
+  127238.0 SPIWP:0xee
+  127238.1 mode:DIO, clock div:1
+  127288.3 load:0x3fce2820,len:0x640
+  127288.5 load:0x403c8700,len:0xc84
+  127288.5 load:0x403cb700,len:0x2924
+  127288.6 entry 0x403c8898
+  127439.5 H)��Jj���}хͭ� Calling app_main()
+  127439.7 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=24 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  127741.0 TESTAPP sleeping 5 s (loop_left=177)
+  132703.6 ESP-ROM:esp32s3-20210327
+  132753.8 Build:Mar 27 2021
+  132753.9 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  132753.9 pro cpu reset by JTAG
+  132753.9 SPIWP:0xee
+  132753.9 mode:DIO, clock div:1
+  132754.0 load:0x3fce2820,len:0x640
+  132754.0 load:0x403c8700,len:0xc84
+  132754.0 load:0x403cb700,len:0x2924
+  132754.0 entry 0x403c8898
+  132904.3 H)��Jj���}хͭ� Calling app_main()
+  132904.4 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=25 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  133204.9 TESTAPP sleeping 5 s (loop_left=176)
+  138169.6 ESP-ROM:esp32s3-20210327
+  138220.0 Build:Mar 27 2021
+  138220.2 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  138220.2 pro cpu reset by JTAG
+  138220.3 SPIWP:0xee
+  138220.4 mode:DIO, clock div:1
+  138220.4 load:0x3fce2820,len:0x640
+  138220.5 load:0x403c8700,len:0xc84
+  138220.5 load:0x403cb700,len:0x2924
+  138220.5 entry 0x403c8898
+  138371.1 H)��Jj���}хͭ� Calling app_main()
+  138371.3 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=26 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  138672.4 TESTAPP sleeping 5 s (loop_left=175)
+  143638.1 ESP-ROM:esp32s3-20210327
+  143688.3 Build:Mar 27 2021
+  143688.3 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  143688.4 pro cpu reset by JTAG
+  143688.4 SPIWP:0xee
+  143688.4 mode:DIO, clock div:1
+  143688.4 load:0x3fce2820,len:0x640
+  143688.4 load:0x403c8700,len:0xc84
+  143688.5 load:0x403cb700,len:0x2924
+  143688.5 entry 0x403c8898
+  143838.8 H)��Jj���}хͭ� Calling app_main()
+  143838.9 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=27 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  144139.7 TESTAPP sleeping 5 s (loop_left=174)
+  149105.5 ESP-ROM:esp32s3-20210327
+  149155.9 Build:Mar 27 2021
+  149156.1 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  149156.2 pro cpu reset by JTAG
+  149156.2 SPIWP:0xee
+  149156.2 mode:DIO, clock div:1
+  149156.3 load:0x3fce2820,len:0x640
+  149156.3 load:0x403c8700,len:0xc84
+  149156.3 load:0x403cb700,len:0x2924
+  149156.3 entry 0x403c8898
+  149306.9 H)��Jj���}хͭ� Calling app_main()
+  149307.1 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=28 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  149608.1 TESTAPP sleeping 5 s (loop_left=173)
+  154572.0 ESP-ROM:esp32s3-20210327
+  154622.4 Build:Mar 27 2021
+  154622.5 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  154622.5 pro cpu reset by JTAG
+  154622.6 SPIWP:0xee
+  154622.7 mode:DIO, clock div:1
+  154622.7 load:0x3fce2820,len:0x640
+  154622.8 load:0x403c8700,len:0xc84
+  154622.9 load:0x403cb700,len:0x2924
+  154622.9 entry 0x403c8898
+  154773.7 H)��Jj���}хͭ� Calling app_main()
+  154773.8 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=29 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  155074.8 TESTAPP sleeping 5 s (loop_left=172)
+  160040.1 ESP-ROM:esp32s3-20210327
+  160090.5 Build:Mar 27 2021
+  160090.6 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  160090.7 pro cpu reset by JTAG
+  160090.7 SPIWP:0xee
+  160090.8 mode:DIO, clock div:1
+  160090.9 load:0x3fce2820,len:0x640
+  160090.9 load:0x403c8700,len:0xc84
+  160091.0 load:0x403cb700,len:0x2924
+  160091.0 entry 0x403c8898
+  160241.6 H)��Jj���}хͭ� Calling app_main()
+  160241.8 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=30 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  160542.7 TESTAPP sleeping 5 s (loop_left=171)
+  165508.3 ESP-ROM:esp32s3-20210327
+  165558.6 Build:Mar 27 2021
+  165558.8 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  165558.8 pro cpu reset by JTAG
+  165558.9 SPIWP:0xee
+  165559.0 mode:DIO, clock div:1
+  165559.0 load:0x3fce2820,len:0x640
+  165559.1 load:0x403c8700,len:0xc84
+  165559.1 load:0x403cb700,len:0x2924
+  165559.2 entry 0x403c8898
+  165709.7 H)��Jj���}хͭ� Calling app_main()
+  165709.9 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=31 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  166010.8 TESTAPP sleeping 5 s (loop_left=170)
+  170976.2 ESP-ROM:esp32s3-20210327
+  171026.6 Build:Mar 27 2021
+  171026.8 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  171026.9 pro cpu reset by JTAG
+  171026.9 SPIWP:0xee
+  171027.0 mode:DIO, clock div:1
+  171027.1 load:0x3fce2820,len:0x640
+  171027.1 load:0x403c8700,len:0xc84
+  171027.2 load:0x403cb700,len:0x2924
+  171027.2 entry 0x403c8898
+  171177.7 H)��Jj���}хͭ� Calling app_main()
+  171177.9 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=32 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  171478.8 TESTAPP sleeping 5 s (loop_left=169)
+  176443.9 ESP-ROM:esp32s3-20210327
+  176494.3 Build:Mar 27 2021
+  176494.3 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  176494.4 pro cpu reset by JTAG
+  176494.5 SPIWP:0xee
+  176494.6 mode:DIO, clock div:1
+  176494.6 load:0x3fce2820,len:0x640
+  176494.7 load:0x403c8700,len:0xc84
+  176494.7 load:0x403cb700,len:0x2924
+  176494.8 entry 0x403c8898
+  176645.2 H)��Jj���}хͭ� Calling app_main()
+  176645.4 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=33 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  176946.5 TESTAPP sleeping 5 s (loop_left=168)
+  181962.3 ESP-ROM:esp32s3-20210327
+  181962.5 Build:Mar 27 2021
+  181962.5 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  181962.6 pro cpu reset by JTAG
+  181962.7 SPIWP:0xee
+  181962.7 mode:DIO, clock div:1
+  181962.8 load:0x3fce2820,len:0x640
+  181962.8 load:0x403c8700,len:0xc84
+  181962.9 load:0x403cb700,len:0x2924
+  181962.9 entry 0x403c8898
+  182113.4 H)��Jj���}хͭ� Calling app_main()
+  182113.6 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=34 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  182414.6 TESTAPP sleeping 5 s (loop_left=167)
+  187429.6 ESP-ROM:esp32s3-20210327
+  187429.8 Build:Mar 27 2021
+  187429.9 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  187430.0 pro cpu reset by JTAG
+  187430.0 SPIWP:0xee
+  187430.1 mode:DIO, clock div:1
+  187430.1 load:0x3fce2820,len:0x640
+  187430.2 load:0x403c8700,len:0xc84
+  187430.2 load:0x403cb700,len:0x2924
+  187430.3 entry 0x403c8898
+  187580.8 H)��Jj���}хͭ� Calling app_main()
+  187580.9 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=35 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  187881.8 TESTAPP sleeping 5 s (loop_left=166)
+  192896.8 ESP-ROM:esp32s3-20210327
+  192897.0 Build:Mar 27 2021
+  192897.1 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  192897.1 pro cpu reset by JTAG
+  192897.2 SPIWP:0xee
+  192897.3 mode:DIO, clock div:1
+  192897.3 load:0x3fce2820,len:0x640
+  192897.4 load:0x403c8700,len:0xc84
+  192897.4 load:0x403cb700,len:0x2924
+  192897.5 entry 0x403c8898
+  193048.0 H)��Jj���}хͭ� Calling app_main()
+  193048.2 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=36 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  193349.1 TESTAPP sleeping 5 s (loop_left=165)
+  198364.5 ESP-ROM:esp32s3-20210327
+  198364.7 Build:Mar 27 2021
+  198364.7 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  198364.7 pro cpu reset by JTAG
+  198364.7 SPIWP:0xee
+  198364.7 mode:DIO, clock div:1
+  198364.8 load:0x3fce2820,len:0x640
+  198364.8 load:0x403c8700,len:0xc84
+  198364.8 load:0x403cb700,len:0x2924
+  198364.8 entry 0x403c8898
+  198515.1 H)��Jj���}хͭ� Calling app_main()
+  198565.3 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=37 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  198815.9 TESTAPP sleeping 5 s (loop_left=164)
+  203831.0 ESP-ROM:esp32s3-20210327
+  203831.1 Build:Mar 27 2021
+  203831.1 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  203831.1 pro cpu reset by JTAG
+  203831.1 SPIWP:0xee
+  203831.2 mode:DIO, clock div:1
+  203831.2 load:0x3fce2820,len:0x640
+  203831.2 load:0x403c8700,len:0xc84
+  203831.2 load:0x403cb700,len:0x2924
+  203831.3 entry 0x403c8898
+  204031.8 H)��Jj���}хͭ� Calling app_main()
+  204031.9 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=38 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  204282.6 TESTAPP sleeping 5 s (loop_left=163)
+  209297.8 ESP-ROM:esp32s3-20210327
+  209297.9 Build:Mar 27 2021
+  209297.9 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  209298.0 pro cpu reset by JTAG
+  209298.0 SPIWP:0xee
+  209298.0 mode:DIO, clock div:1
+  209348.1 load:0x3fce2820,len:0x640
+  209348.2 load:0x403c8700,len:0xc84
+  209348.3 load:0x403cb700,len:0x2924
+  209348.3 entry 0x403c8898
+  209498.8 H)��Jj���}хͭ� Calling app_main()
+  209499.0 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=39 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  209803.0 TESTAPP sleeping 5 s (loop_left=162)
+  214769.0 ESP-ROM:esp32s3-20210327
+  214769.1 Build:Mar 27 2021
+  214769.2 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  214769.2 pro cpu reset by JTAG
+  214769.2 SPIWP:0xee
+  214769.2 mode:DIO, clock div:1
+  214819.4 load:0x3fce2820,len:0x640
+  214819.5 load:0x403c8700,len:0xc84
+  214819.5 load:0x403cb700,len:0x2924
+  214819.5 entry 0x403c8898
+  214970.0 H)��Jj���}хͭ� Calling app_main()
+  214970.1 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=40 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  215270.8 TESTAPP sleeping 5 s (loop_left=161)
+  220233.2 ESP-ROM:esp32s3-20210327
+  220283.5 Build:Mar 27 2021
+  220283.6 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  220283.7 pro cpu reset by JTAG
+  220283.8 SPIWP:0xee
+  220283.8 mode:DIO, clock div:1
+  220283.9 load:0x3fce2820,len:0x640
+  220283.9 load:0x403c8700,len:0xc84
+  220284.0 load:0x403cb700,len:0x2924
+  220284.1 entry 0x403c8898
+  220434.6 H)��Jj���}хͭ� Calling app_main()
+  220434.7 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=41 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  220735.8 TESTAPP sleeping 5 s (loop_left=160)
+  225751.1 ESP-ROM:esp32s3-20210327
+  225751.3 Build:Mar 27 2021
+  225751.3 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  225751.4 pro cpu reset by JTAG
+  225751.4 SPIWP:0xee
+  225751.5 mode:DIO, clock div:1
+  225751.6 load:0x3fce2820,len:0x640
+  225751.6 load:0x403c8700,len:0xc84
+  225751.7 load:0x403cb700,len:0x2924
+  225751.7 entry 0x403c8898
+  225902.2 H)��Jj���}хͭ� Calling app_main()
+  225902.4 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=42 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  226203.4 TESTAPP sleeping 5 s (loop_left=159)
+  231218.0 ESP-ROM:esp32s3-20210327
+  231218.2 Build:Mar 27 2021
+  231218.3 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  231218.4 pro cpu reset by JTAG
+  231218.4 SPIWP:0xee
+  231218.5 mode:DIO, clock div:1
+  231218.5 load:0x3fce2820,len:0x640
+  231218.6 load:0x403c8700,len:0xc84
+  231218.6 load:0x403cb700,len:0x2924
+  231218.7 entry 0x403c8898
+  231369.2 H)��Jj���}хͭ� Calling app_main()
+  231369.3 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=43 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  231670.2 TESTAPP sleeping 5 s (loop_left=158)
+  236685.8 ESP-ROM:esp32s3-20210327
+  236686.0 Build:Mar 27 2021
+  236686.1 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  236686.2 pro cpu reset by JTAG
+  236686.2 SPIWP:0xee
+  236686.3 mode:DIO, clock div:1
+  236686.3 load:0x3fce2820,len:0x640
+  236686.4 load:0x403c8700,len:0xc84
+  236686.4 load:0x403cb700,len:0x2924
+  236686.5 entry 0x403c8898
+  236837.2 H)��Jj���}хͭ� Calling app_main()
+  236837.4 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=44 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  237138.3 TESTAPP sleeping 5 s (loop_left=157)
+  242153.2 ESP-ROM:esp32s3-20210327
+  242153.4 Build:Mar 27 2021
+  242153.4 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  242153.6 pro cpu reset by JTAG
+  242153.6 SPIWP:0xee
+  242153.7 mode:DIO, clock div:1
+  242153.7 load:0x3fce2820,len:0x640
+  242153.8 load:0x403c8700,len:0xc84
+  242153.8 load:0x403cb700,len:0x2924
+  242153.9 entry 0x403c8898
+  242304.4 H)��Jj���}хͭ� Calling app_main()
+  242304.5 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=45 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  242605.5 TESTAPP sleeping 5 s (loop_left=156)
+  247620.6 ESP-ROM:esp32s3-20210327
+  247620.8 Build:Mar 27 2021
+  247620.9 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  247621.0 pro cpu reset by JTAG
+  247621.0 SPIWP:0xee
+  247621.1 mode:DIO, clock div:1
+  247621.2 load:0x3fce2820,len:0x640
+  247621.2 load:0x403c8700,len:0xc84
+  247621.3 load:0x403cb700,len:0x2924
+  247621.3 entry 0x403c8898
+  247771.8 H)��Jj���}хͭ� Calling app_main()
+  247772.0 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=46 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  248072.9 TESTAPP sleeping 5 s (loop_left=155)
+  253087.4 ESP-ROM:esp32s3-20210327
+  253087.6 Build:Mar 27 2021
+  253087.7 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  253087.8 pro cpu reset by JTAG
+  253087.8 SPIWP:0xee
+  253087.9 mode:DIO, clock div:1
+  253088.0 load:0x3fce2820,len:0x640
+  253089.5 load:0x403c8700,len:0xc84
+  253089.6 load:0x403cb700,len:0x2924
+  253089.6 entry 0x403c8898
+  253240.1 H)��Jj���}хͭ� Calling app_main()
+  253290.4 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=47 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  253541.2 TESTAPP sleeping 5 s (loop_left=154)
+  258555.0 ESP-ROM:esp32s3-20210327
+  258555.2 Build:Mar 27 2021
+  258555.3 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  258555.3 pro cpu reset by JTAG
+  258555.4 SPIWP:0xee
+  258555.5 mode:DIO, clock div:1
+  258555.5 load:0x3fce2820,len:0x640
+  258555.6 load:0x403c8700,len:0xc84
+  258555.6 load:0x403cb700,len:0x2924
+  258555.7 entry 0x403c8898
+  258756.3 H)��Jj���}хͭ� Calling app_main()
+  258756.4 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=48 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  259007.4 TESTAPP sleeping 5 s (loop_left=153)
+  264021.8 ESP-ROM:esp32s3-20210327
+  264022.0 Build:Mar 27 2021
+  264022.0 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  264022.1 pro cpu reset by JTAG
+  264022.2 SPIWP:0xee
+  264022.2 mode:DIO, clock div:1
+  264072.5 load:0x3fce2820,len:0x640
+  264072.6 load:0x403c8700,len:0xc84
+  264072.7 load:0x403cb700,len:0x2924
+  264072.7 entry 0x403c8898
+  264223.2 H)��Jj���}хͭ� Calling app_main()
+  264223.4 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=49 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  264524.3 TESTAPP sleeping 5 s (loop_left=152)
+  269488.7 ESP-ROM:esp32s3-20210327
+  269539.0 Build:Mar 27 2021
+  269539.1 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  269539.2 pro cpu reset by JTAG
+  269539.2 SPIWP:0xee
+  269539.3 mode:DIO, clock div:1
+  269539.4 load:0x3fce2820,len:0x640
+  269539.4 load:0x403c8700,len:0xc84
+  269539.5 load:0x403cb700,len:0x2924
+  269539.5 entry 0x403c8898
+  269690.0 H)��Jj���}хͭ� Calling app_main()
+  269690.1 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=50 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  269990.9 TESTAPP sleeping 5 s (loop_left=151)
+  274955.3 ESP-ROM:esp32s3-20210327
+  275005.7 Build:Mar 27 2021
+  275005.8 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  275005.9 pro cpu reset by JTAG
+  275006.0 SPIWP:0xee
+  275006.0 mode:DIO, clock div:1
+  275006.1 load:0x3fce2820,len:0x640
+  275006.2 load:0x403c8700,len:0xc84
+  275006.2 load:0x403cb700,len:0x2924
+  275006.3 entry 0x403c8898
+  275156.9 H)��Jj���}хͭ� Calling app_main()
+  275157.0 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=51 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  275457.9 TESTAPP sleeping 5 s (loop_left=150)
+  280472.6 ESP-ROM:esp32s3-20210327
+  280472.8 Build:Mar 27 2021
+  280472.8 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  280472.9 pro cpu reset by JTAG
+  280473.0 SPIWP:0xee
+  280473.0 mode:DIO, clock div:1
+  280473.1 load:0x3fce2820,len:0x640
+  280473.1 load:0x403c8700,len:0xc84
+  280473.2 load:0x403cb700,len:0x2924
+  280473.2 entry 0x403c8898
+  280623.7 H)��Jj���}хͭ� Calling app_main()
+  280623.8 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=52 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  280924.9 TESTAPP sleeping 5 s (loop_left=149)
+  285939.9 ESP-ROM:esp32s3-20210327
+  285940.1 Build:Mar 27 2021
+  285940.2 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  285940.3 pro cpu reset by JTAG
+  285940.3 SPIWP:0xee
+  285940.4 mode:DIO, clock div:1
+  285940.4 load:0x3fce2820,len:0x640
+  285940.5 load:0x403c8700,len:0xc84
+  285940.5 load:0x403cb700,len:0x2924
+  285940.6 entry 0x403c8898
+  286091.1 H)��Jj���}хͭ� Calling app_main()
+  286091.3 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=53 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  286392.4 TESTAPP sleeping 5 s (loop_left=148)
+  291407.8 ESP-ROM:esp32s3-20210327
+  291408.0 Build:Mar 27 2021
+  291408.1 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  291408.2 pro cpu reset by JTAG
+  291408.2 SPIWP:0xee
+  291408.3 mode:DIO, clock div:1
+  291408.3 load:0x3fce2820,len:0x640
+  291408.4 load:0x403c8700,len:0xc84
+  291408.5 load:0x403cb700,len:0x2924
+  291408.5 entry 0x403c8898
+  291559.0 H)��Jj���}хͭ� Calling app_main()
+  291609.3 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=54 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  291860.0 TESTAPP sleeping 5 s (loop_left=147)
+  296875.2 ESP-ROM:esp32s3-20210327
+  296875.4 Build:Mar 27 2021
+  296875.5 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  296875.5 pro cpu reset by JTAG
+  296875.6 SPIWP:0xee
+  296875.7 mode:DIO, clock div:1
+  296875.7 load:0x3fce2820,len:0x640
+  296875.8 load:0x403c8700,len:0xc84
+  296875.8 load:0x403cb700,len:0x2924
+  296875.9 entry 0x403c8898
+  297026.4 H)��Jj���}хͭ� Calling app_main()
+  297076.8 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=55 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  297327.7 TESTAPP sleeping 5 s (loop_left=146)
+  302342.7 ESP-ROM:esp32s3-20210327
+  302342.9 Build:Mar 27 2021
+  302342.9 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  302343.0 pro cpu reset by JTAG
+  302343.1 SPIWP:0xee
+  302343.2 mode:DIO, clock div:1
+  302343.2 load:0x3fce2820,len:0x640
+  302343.3 load:0x403c8700,len:0xc84
+  302343.3 load:0x403cb700,len:0x2924
+  302343.4 entry 0x403c8898
+  302544.1 H)��Jj���}хͭ� Calling app_main()
+  302544.3 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=56 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  302795.1 TESTAPP sleeping 5 s (loop_left=145)
+  307809.8 ESP-ROM:esp32s3-20210327
+  307810.0 Build:Mar 27 2021
+  307810.1 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  307810.2 pro cpu reset by JTAG
+  307810.3 SPIWP:0xee
+  307810.3 mode:DIO, clock div:1
+  307860.5 load:0x3fce2820,len:0x640
+  307860.6 load:0x403c8700,len:0xc84
+  307860.7 load:0x403cb700,len:0x2924
+  307860.8 entry 0x403c8898
+  308011.3 H)��Jj���}хͭ� Calling app_main()
+  308011.4 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=57 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  308312.6 TESTAPP sleeping 5 s (loop_left=144)
+  313276.8 ESP-ROM:esp32s3-20210327
+  313327.2 Build:Mar 27 2021
+  313327.3 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  313327.3 pro cpu reset by JTAG
+  313327.4 SPIWP:0xee
+  313327.4 mode:DIO, clock div:1
+  313327.5 load:0x3fce2820,len:0x640
+  313327.5 load:0x403c8700,len:0xc84
+  313327.6 load:0x403cb700,len:0x2924
+  313327.6 entry 0x403c8898
+  313478.1 H)��Jj���}хͭ� Calling app_main()
+  313478.2 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=58 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  313779.1 TESTAPP sleeping 5 s (loop_left=143)
+  318744.3 ESP-ROM:esp32s3-20210327
+  318744.5 Build:Mar 27 2021
+  318744.6 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  318744.7 pro cpu reset by JTAG
+  318744.7 SPIWP:0xee
+  318744.8 mode:DIO, clock div:1
+  318795.0 load:0x3fce2820,len:0x640
+  318795.1 load:0x403c8700,len:0xc84
+  318795.2 load:0x403cb700,len:0x2924
+  318795.2 entry 0x403c8898
+  318945.9 H)��Jj���}хͭ� Calling app_main()
+  318946.1 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=59 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  319247.2 TESTAPP sleeping 5 s (loop_left=142)
+  324211.7 ESP-ROM:esp32s3-20210327
+  324262.1 Build:Mar 27 2021
+  324262.2 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  324262.2 pro cpu reset by JTAG
+  324262.3 SPIWP:0xee
+  324262.3 mode:DIO, clock div:1
+  324262.4 load:0x3fce2820,len:0x640
+  324262.4 load:0x403c8700,len:0xc84
+  324262.5 load:0x403cb700,len:0x2924
+  324262.6 entry 0x403c8898
+  324413.0 H)��Jj���}хͭ� Calling app_main()
+  324413.1 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=60 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  324714.0 TESTAPP sleeping 5 s (loop_left=141)
+  329678.7 ESP-ROM:esp32s3-20210327
+  329729.0 Build:Mar 27 2021
+  329729.2 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  329729.2 pro cpu reset by JTAG
+  329729.3 SPIWP:0xee
+  329729.3 mode:DIO, clock div:1
+  329729.4 load:0x3fce2820,len:0x640
+  329729.5 load:0x403c8700,len:0xc84
+  329729.5 load:0x403cb700,len:0x2924
+  329729.6 entry 0x403c8898
+  329881.6 H)��Jj���}хͭ� Calling app_main()
+  329881.8 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=61 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  330182.7 TESTAPP sleeping 5 s (loop_left=140)
+  335198.0 ESP-ROM:esp32s3-20210327
+  335198.2 Build:Mar 27 2021
+  335198.3 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  335198.3 pro cpu reset by JTAG
+  335198.4 SPIWP:0xee
+  335198.4 mode:DIO, clock div:1
+  335198.5 load:0x3fce2820,len:0x640
+  335198.5 load:0x403c8700,len:0xc84
+  335198.6 load:0x403cb700,len:0x2924
+  335198.6 entry 0x403c8898
+  335349.1 H)��Jj���}хͭ� Calling app_main()
+  335349.2 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=62 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  335650.1 TESTAPP sleeping 5 s (loop_left=139)
+  340664.5 ESP-ROM:esp32s3-20210327
+  340664.7 Build:Mar 27 2021
+  340664.7 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  340664.8 pro cpu reset by JTAG
+  340664.8 SPIWP:0xee
+  340664.9 mode:DIO, clock div:1
+  340665.0 load:0x3fce2820,len:0x640
+  340665.0 load:0x403c8700,len:0xc84
+  340665.1 load:0x403cb700,len:0x2924
+  340665.1 entry 0x403c8898
+  340815.7 H)��Jj���}хͭ� Calling app_main()
+  340815.9 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=63 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  341117.1 TESTAPP sleeping 5 s (loop_left=138)
+  346131.5 ESP-ROM:esp32s3-20210327
+  346131.7 Build:Mar 27 2021
+  346131.8 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  346131.9 pro cpu reset by JTAG
+  346131.9 SPIWP:0xee
+  346132.0 mode:DIO, clock div:1
+  346132.1 load:0x3fce2820,len:0x640
+  346132.1 load:0x403c8700,len:0xc84
+  346132.2 load:0x403cb700,len:0x2924
+  346132.3 entry 0x403c8898
+  346282.8 H)��Jj���}хͭ� Calling app_main()
+  346333.2 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=64 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  346584.0 TESTAPP sleeping 5 s (loop_left=137)
+  351598.3 ESP-ROM:esp32s3-20210327
+  351598.5 Build:Mar 27 2021
+  351598.6 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  351598.7 pro cpu reset by JTAG
+  351598.8 SPIWP:0xee
+  351598.8 mode:DIO, clock div:1
+  351598.9 load:0x3fce2820,len:0x640
+  351598.9 load:0x403c8700,len:0xc84
+  351599.0 load:0x403cb700,len:0x2924
+  351599.0 entry 0x403c8898
+  351749.5 H)��Jj���}хͭ� Calling app_main()
+  351799.8 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=65 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  352050.5 TESTAPP sleeping 5 s (loop_left=136)
+  357065.1 ESP-ROM:esp32s3-20210327
+  357065.3 Build:Mar 27 2021
+  357065.3 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  357065.4 pro cpu reset by JTAG
+  357065.5 SPIWP:0xee
+  357065.5 mode:DIO, clock div:1
+  357065.6 load:0x3fce2820,len:0x640
+  357065.6 load:0x403c8700,len:0xc84
+  357065.6 load:0x403cb700,len:0x2924
+  357065.7 entry 0x403c8898
+  357266.3 H)��Jj���}хͭ� Calling app_main()
+  357266.5 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=66 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  357517.2 TESTAPP sleeping 5 s (loop_left=135)
+  362531.6 ESP-ROM:esp32s3-20210327
+  362531.8 Build:Mar 27 2021
+  362531.9 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  362533.5 pro cpu reset by JTAG
+  362533.6 SPIWP:0xee
+  362533.6 mode:DIO, clock div:1
+  362583.8 load:0x3fce2820,len:0x640
+  362583.9 load:0x403c8700,len:0xc84
+  362584.0 load:0x403cb700,len:0x2924
+  362584.2 entry 0x403c8898
+  362734.7 H)��Jj���}хͭ� Calling app_main()
+  362734.8 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=67 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  362985.7 TESTAPP sleeping 5 s (loop_left=134)
+  367999.9 ESP-ROM:esp32s3-20210327
+  368000.1 Build:Mar 27 2021
+  368000.2 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  368000.3 pro cpu reset by JTAG
+  368000.3 SPIWP:0xee
+  368000.4 mode:DIO, clock div:1
+  368050.6 load:0x3fce2820,len:0x640
+  368050.7 load:0x403c8700,len:0xc84
+  368050.8 load:0x403cb700,len:0x2924
+  368050.9 entry 0x403c8898
+  368201.4 H)��Jj���}хͭ� Calling app_main()
+  368201.5 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=68 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  368502.5 TESTAPP sleeping 5 s (loop_left=133)
+  373466.6 ESP-ROM:esp32s3-20210327
+  373519.1 Build:Mar 27 2021
+  373519.2 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  373519.3 pro cpu reset by JTAG
+  373519.4 SPIWP:0xee
+  373519.4 mode:DIO, clock div:1
+  373519.5 load:0x3fce2820,len:0x640
+  373519.5 load:0x403c8700,len:0xc84
+  373519.6 load:0x403cb700,len:0x2924
+  373519.7 entry 0x403c8898
+  373670.1 H)��Jj���}хͭ� Calling app_main()
+  373670.3 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=69 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  373971.1 TESTAPP sleeping 5 s (loop_left=132)
+  378935.8 ESP-ROM:esp32s3-20210327
+  378986.2 Build:Mar 27 2021
+  378986.3 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  378986.3 pro cpu reset by JTAG
+  378986.4 SPIWP:0xee
+  378986.4 mode:DIO, clock div:1
+  378986.4 load:0x3fce2820,len:0x640
+  378986.4 load:0x403c8700,len:0xc84
+  378986.5 load:0x403cb700,len:0x2924
+  378986.5 entry 0x403c8898
+  379140.1 H)��Jj���}хͭ� Calling app_main()
+  379140.4 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=70 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  379441.6 TESTAPP sleeping 5 s (loop_left=131)
+  384404.0 ESP-ROM:esp32s3-20210327
+  384454.2 Build:Mar 27 2021
+  384454.2 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  384454.2 pro cpu reset by JTAG
+  384454.3 SPIWP:0xee
+  384454.3 mode:DIO, clock div:1
+  384454.3 load:0x3fce2820,len:0x640
+  384454.3 load:0x403c8700,len:0xc84
+  384454.3 load:0x403cb700,len:0x2924
+  384454.3 entry 0x403c8898
+  384604.7 H)��Jj���}хͭ� Calling app_main()
+  384604.8 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=71 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  384905.4 TESTAPP sleeping 5 s (loop_left=130)
+  389917.8 ESP-ROM:esp32s3-20210327
+  389918.0 Build:Mar 27 2021
+  389918.1 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  389918.1 pro cpu reset by JTAG
+  389918.2 SPIWP:0xee
+  389918.3 mode:DIO, clock div:1
+  389918.3 load:0x3fce2820,len:0x640
+  389918.4 load:0x403c8700,len:0xc84
+  389918.4 load:0x403cb700,len:0x2924
+  389918.5 entry 0x403c8898
+  390069.0 H)��Jj���}хͭ� Calling app_main()
+  390069.2 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=72 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  390370.4 TESTAPP sleeping 5 s (loop_left=129)
+  395386.6 ESP-ROM:esp32s3-20210327
+  395386.8 Build:Mar 27 2021
+  395386.9 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  395386.9 pro cpu reset by JTAG
+  395387.0 SPIWP:0xee
+  395387.0 mode:DIO, clock div:1
+  395387.1 load:0x3fce2820,len:0x640
+  395387.1 load:0x403c8700,len:0xc84
+  395387.2 load:0x403cb700,len:0x2924
+  395387.2 entry 0x403c8898
+  395537.7 H)��Jj���}хͭ� Calling app_main()
+  395537.9 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=73 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  395838.8 TESTAPP sleeping 5 s (loop_left=128)
+  400853.6 ESP-ROM:esp32s3-20210327
+  400853.8 Build:Mar 27 2021
+  400853.9 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  400854.0 pro cpu reset by JTAG
+  400854.0 SPIWP:0xee
+  400854.1 mode:DIO, clock div:1
+  400854.1 load:0x3fce2820,len:0x640
+  400854.2 load:0x403c8700,len:0xc84
+  400854.2 load:0x403cb700,len:0x2924
+  400854.3 entry 0x403c8898
+  401004.8 H)��Jj���}хͭ� Calling app_main()
+  401005.0 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=74 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  401306.0 TESTAPP sleeping 5 s (loop_left=127)
+  406317.9 ESP-ROM:esp32s3-20210327
+  406318.1 Build:Mar 27 2021
+  406318.1 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  406318.1 pro cpu reset by JTAG
+  406318.2 SPIWP:0xee
+  406318.2 mode:DIO, clock div:1
+  406318.2 load:0x3fce2820,len:0x640
+  406318.2 load:0x403c8700,len:0xc84
+  406318.3 load:0x403cb700,len:0x2924
+  406318.3 entry 0x403c8898
+  406518.6 H)��Jj���}хͭ� Calling app_main()
+  406518.7 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=75 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  406819.2 TESTAPP sleeping 5 s (loop_left=126)
+  411782.7 ESP-ROM:esp32s3-20210327
+  411833.1 Build:Mar 27 2021
+  411833.2 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  411833.3 pro cpu reset by JTAG
+  411833.4 SPIWP:0xee
+  411833.4 mode:DIO, clock div:1
+  411833.5 load:0x3fce2820,len:0x640
+  411833.6 load:0x403c8700,len:0xc84
+  411833.6 load:0x403cb700,len:0x2924
+  411833.7 entry 0x403c8898
+  411984.2 H)��Jj���}хͭ� Calling app_main()
+  411984.3 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=76 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  412285.4 TESTAPP sleeping 5 s (loop_left=125)
+  417250.3 ESP-ROM:esp32s3-20210327
+  417300.7 Build:Mar 27 2021
+  417300.9 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  417301.0 pro cpu reset by JTAG
+  417301.0 SPIWP:0xee
+  417301.1 mode:DIO, clock div:1
+  417301.2 load:0x3fce2820,len:0x640
+  417301.2 load:0x403c8700,len:0xc84
+  417301.3 load:0x403cb700,len:0x2924
+  417301.3 entry 0x403c8898
+  417451.8 H)��Jj���}хͭ� Calling app_main()
+  417452.0 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=77 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  417753.0 TESTAPP sleeping 5 s (loop_left=124)
+  422718.9 ESP-ROM:esp32s3-20210327
+  422769.2 Build:Mar 27 2021
+  422769.4 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  422769.5 pro cpu reset by JTAG
+  422769.5 SPIWP:0xee
+  422769.6 mode:DIO, clock div:1
+  422769.6 load:0x3fce2820,len:0x640
+  422769.7 load:0x403c8700,len:0xc84
+  422769.7 load:0x403cb700,len:0x2924
+  422769.8 entry 0x403c8898
+  422920.4 H)��Jj���}хͭ� Calling app_main()
+  422920.6 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=78 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  423221.5 TESTAPP sleeping 5 s (loop_left=123)
+  428187.2 ESP-ROM:esp32s3-20210327
+  428237.5 Build:Mar 27 2021
+  428237.6 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  428237.7 pro cpu reset by JTAG
+  428237.8 SPIWP:0xee
+  428237.9 mode:DIO, clock div:1
+  428237.9 load:0x3fce2820,len:0x640
+  428238.0 load:0x403c8700,len:0xc84
+  428238.0 load:0x403cb700,len:0x2924
+  428238.1 entry 0x403c8898
+  428388.6 H)��Jj���}хͭ� Calling app_main()
+  428388.8 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=79 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  428689.7 TESTAPP sleeping 5 s (loop_left=122)
+  433654.2 ESP-ROM:esp32s3-20210327
+  433704.5 Build:Mar 27 2021
+  433704.7 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  433704.7 pro cpu reset by JTAG
+  433704.8 SPIWP:0xee
+  433704.8 mode:DIO, clock div:1
+  433704.9 load:0x3fce2820,len:0x640
+  433704.9 load:0x403c8700,len:0xc84
+  433705.0 load:0x403cb700,len:0x2924
+  433705.0 entry 0x403c8898
+  433855.5 H)��Jj���}хͭ� Calling app_main()
+  433855.6 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=80 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  434156.5 TESTAPP sleeping 5 s (loop_left=121)
+  439170.5 ESP-ROM:esp32s3-20210327
+  439170.7 Build:Mar 27 2021
+  439170.8 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  439170.9 pro cpu reset by JTAG
+  439170.9 SPIWP:0xee
+  439171.0 mode:DIO, clock div:1
+  439171.0 load:0x3fce2820,len:0x640
+  439171.1 load:0x403c8700,len:0xc84
+  439171.1 load:0x403cb700,len:0x2924
+  439171.2 entry 0x403c8898
+  439321.8 H)��Jj���}хͭ� Calling app_main()
+  439322.0 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=81 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  439623.0 TESTAPP sleeping 5 s (loop_left=120)
+  444637.3 ESP-ROM:esp32s3-20210327
+  444637.5 Build:Mar 27 2021
+  444637.6 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  444637.7 pro cpu reset by JTAG
+  444637.8 SPIWP:0xee
+  444637.8 mode:DIO, clock div:1
+  444637.9 load:0x3fce2820,len:0x640
+  444638.0 load:0x403c8700,len:0xc84
+  444638.0 load:0x403cb700,len:0x2924
+  444638.1 entry 0x403c8898
+  444788.6 H)��Jj���}хͭ� Calling app_main()
+  444788.8 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=82 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  445089.9 TESTAPP sleeping 5 s (loop_left=119)
+  450105.1 ESP-ROM:esp32s3-20210327
+  450105.3 Build:Mar 27 2021
+  450105.4 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  450105.5 pro cpu reset by JTAG
+  450105.5 SPIWP:0xee
+  450105.6 mode:DIO, clock div:1
+  450105.6 load:0x3fce2820,len:0x640
+  450105.7 load:0x403c8700,len:0xc84
+  450105.7 load:0x403cb700,len:0x2924
+  450105.8 entry 0x403c8898
+  450256.3 H)��Jj���}хͭ� Calling app_main()
+  450306.6 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=83 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  450557.5 TESTAPP sleeping 5 s (loop_left=118)
+  455572.3 ESP-ROM:esp32s3-20210327
+  455572.5 Build:Mar 27 2021
+  455572.6 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  455572.7 pro cpu reset by JTAG
+  455572.7 SPIWP:0xee
+  455572.8 mode:DIO, clock div:1
+  455572.8 load:0x3fce2820,len:0x640
+  455572.9 load:0x403c8700,len:0xc84
+  455572.9 load:0x403cb700,len:0x2924
+  455573.0 entry 0x403c8898
+  455723.4 H)��Jj���}хͭ� Calling app_main()
+  455773.8 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=84 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  456024.6 TESTAPP sleeping 5 s (loop_left=117)
+  461039.0 ESP-ROM:esp32s3-20210327
+  461039.2 Build:Mar 27 2021
+  461039.2 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  461039.3 pro cpu reset by JTAG
+  461039.4 SPIWP:0xee
+  461039.4 mode:DIO, clock div:1
+  461039.5 load:0x3fce2820,len:0x640
+  461039.5 load:0x403c8700,len:0xc84
+  461039.6 load:0x403cb700,len:0x2924
+  461039.7 entry 0x403c8898
+  461190.1 H)��Jj���}хͭ� Calling app_main()
+  461240.4 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=85 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  461491.4 TESTAPP sleeping 5 s (loop_left=116)
+  466505.9 ESP-ROM:esp32s3-20210327
+  466506.1 Build:Mar 27 2021
+  466506.2 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  466506.2 pro cpu reset by JTAG
+  466506.3 SPIWP:0xee
+  466506.4 mode:DIO, clock div:1
+  466506.4 load:0x3fce2820,len:0x640
+  466506.5 load:0x403c8700,len:0xc84
+  466506.5 load:0x403cb700,len:0x2924
+  466506.6 entry 0x403c8898
+  466657.2 H)��Jj���}хͭ� Calling app_main()
+  466707.5 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=86 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  466958.4 TESTAPP sleeping 5 s (loop_left=115)
+  471973.6 ESP-ROM:esp32s3-20210327
+  471973.8 Build:Mar 27 2021
+  471973.9 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  471973.9 pro cpu reset by JTAG
+  471974.0 SPIWP:0xee
+  471974.0 mode:DIO, clock div:1
+  471974.1 load:0x3fce2820,len:0x640
+  471974.1 load:0x403c8700,len:0xc84
+  471974.2 load:0x403cb700,len:0x2924
+  471974.2 entry 0x403c8898
+  472175.0 H)��Jj���}хͭ� Calling app_main()
+  472175.3 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=87 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  472426.2 TESTAPP sleeping 5 s (loop_left=114)
+  477442.4 ESP-ROM:esp32s3-20210327
+  477442.8 Build:Mar 27 2021
+  477442.9 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  477442.9 pro cpu reset by JTAG
+  477443.0 SPIWP:0xee
+  477443.1 mode:DIO, clock div:1
+  477493.4 load:0x3fce2820,len:0x640
+  477493.5 load:0x403c8700,len:0xc84
+  477493.6 load:0x403cb700,len:0x2924
+  477493.7 entry 0x403c8898
+  477644.3 H)��Jj���}хͭ� Calling app_main()
+  477644.4 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=88 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  477945.5 TESTAPP sleeping 5 s (loop_left=113)
+  482908.6 ESP-ROM:esp32s3-20210327
+  482958.8 Build:Mar 27 2021
+  482958.8 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  482958.9 pro cpu reset by JTAG
+  482958.9 SPIWP:0xee
+  482958.9 mode:DIO, clock div:1
+  482958.9 load:0x3fce2820,len:0x640
+  482959.0 load:0x403c8700,len:0xc84
+  482959.0 load:0x403cb700,len:0x2924
+  482959.0 entry 0x403c8898
+  483109.2 H)��Jj���}хͭ� Calling app_main()
+  483109.3 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=89 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  483409.9 TESTAPP sleeping 5 s (loop_left=112)
+  488372.3 ESP-ROM:esp32s3-20210327
+  488422.7 Build:Mar 27 2021
+  488422.8 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  488422.9 pro cpu reset by JTAG
+  488422.9 SPIWP:0xee
+  488422.9 mode:DIO, clock div:1
+  488422.9 load:0x3fce2820,len:0x640
+  488422.9 load:0x403c8700,len:0xc84
+  488423.0 load:0x403cb700,len:0x2924
+  488423.0 entry 0x403c8898
+  488573.4 H)��Jj���}хͭ� Calling app_main()
+  488573.5 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=90 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  488874.2 TESTAPP sleeping 5 s (loop_left=111)
+  493883.7 ESP-ROM:esp32s3-20210327
+  493883.9 Build:Mar 27 2021
+  493884.0 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  493884.1 pro cpu reset by JTAG
+  493884.2 SPIWP:0xee
+  493884.2 mode:DIO, clock div:1
+  493884.3 load:0x3fce2820,len:0x640
+  493884.3 load:0x403c8700,len:0xc84
+  493884.4 load:0x403cb700,len:0x2924
+  493884.4 entry 0x403c8898
+  494034.9 H)��Jj���}хͭ� Calling app_main()
+  494035.1 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=91 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  494335.9 TESTAPP sleeping 5 s (loop_left=110)
+  499350.6 ESP-ROM:esp32s3-20210327
+  499350.8 Build:Mar 27 2021
+  499350.9 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  499350.9 pro cpu reset by JTAG
+  499351.0 SPIWP:0xee
+  499351.1 mode:DIO, clock div:1
+  499351.1 load:0x3fce2820,len:0x640
+  499351.2 load:0x403c8700,len:0xc84
+  499351.2 load:0x403cb700,len:0x2924
+  499351.3 entry 0x403c8898
+  499501.8 H)��Jj���}хͭ� Calling app_main()
+  499552.1 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=92 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  499802.9 TESTAPP sleeping 5 s (loop_left=109)
+  504817.4 ESP-ROM:esp32s3-20210327
+  504817.6 Build:Mar 27 2021
+  504817.7 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  504817.8 pro cpu reset by JTAG
+  504817.8 SPIWP:0xee
+  504817.9 mode:DIO, clock div:1
+  504818.0 load:0x3fce2820,len:0x640
+  504818.0 load:0x403c8700,len:0xc84
+  504818.1 load:0x403cb700,len:0x2924
+  504818.1 entry 0x403c8898
+  504968.7 H)��Jj���}хͭ� Calling app_main()
+  505019.1 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=93 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  505269.9 TESTAPP sleeping 5 s (loop_left=108)
+  510285.2 ESP-ROM:esp32s3-20210327
+  510285.4 Build:Mar 27 2021
+  510285.4 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  510285.5 pro cpu reset by JTAG
+  510285.6 SPIWP:0xee
+  510285.6 mode:DIO, clock div:1
+  510335.8 load:0x3fce2820,len:0x640
+  510335.9 load:0x403c8700,len:0xc84
+  510336.0 load:0x403cb700,len:0x2924
+  510336.0 entry 0x403c8898
+  510486.5 H)��Jj���}хͭ� Calling app_main()
+  510486.7 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=94 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  510787.6 TESTAPP sleeping 5 s (loop_left=107)
+  515752.4 ESP-ROM:esp32s3-20210327
+  515802.8 Build:Mar 27 2021
+  515803.0 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  515803.1 pro cpu reset by JTAG
+  515803.1 SPIWP:0xee
+  515803.2 mode:DIO, clock div:1
+  515803.3 load:0x3fce2820,len:0x640
+  515803.3 load:0x403c8700,len:0xc84
+  515803.4 load:0x403cb700,len:0x2924
+  515803.4 entry 0x403c8898
+  515953.9 H)��Jj���}хͭ� Calling app_main()
+  515954.1 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=95 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  516255.1 TESTAPP sleeping 5 s (loop_left=106)
+  521218.8 ESP-ROM:esp32s3-20210327
+  521269.2 Build:Mar 27 2021
+  521269.3 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  521269.3 pro cpu reset by JTAG
+  521269.4 SPIWP:0xee
+  521269.4 mode:DIO, clock div:1
+  521269.5 load:0x3fce2820,len:0x640
+  521269.5 load:0x403c8700,len:0xc84
+  521269.6 load:0x403cb700,len:0x2924
+  521269.6 entry 0x403c8898
+  521420.1 H)��Jj���}хͭ� Calling app_main()
+  521420.3 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=96 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  521721.3 TESTAPP sleeping 5 s (loop_left=105)
+  526686.6 ESP-ROM:esp32s3-20210327
+  526737.0 Build:Mar 27 2021
+  526737.1 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  526737.2 pro cpu reset by JTAG
+  526737.3 SPIWP:0xee
+  526737.3 mode:DIO, clock div:1
+  526737.4 load:0x3fce2820,len:0x640
+  526737.4 load:0x403c8700,len:0xc84
+  526737.5 load:0x403cb700,len:0x2924
+  526737.5 entry 0x403c8898
+  526888.0 H)��Jj���}хͭ� Calling app_main()
+  526888.2 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=97 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  527189.1 TESTAPP sleeping 5 s (loop_left=104)
+  532203.3 ESP-ROM:esp32s3-20210327
+  532203.5 Build:Mar 27 2021
+  532203.6 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  532203.6 pro cpu reset by JTAG
+  532203.7 SPIWP:0xee
+  532203.7 mode:DIO, clock div:1
+  532203.8 load:0x3fce2820,len:0x640
+  532203.9 load:0x403c8700,len:0xc84
+  532203.9 load:0x403cb700,len:0x2924
+  532204.0 entry 0x403c8898
+  532354.6 H)��Jj���}хͭ� Calling app_main()
+  532354.8 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=98 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  532655.8 TESTAPP sleeping 5 s (loop_left=103)
+  537670.9 ESP-ROM:esp32s3-20210327
+  537671.1 Build:Mar 27 2021
+  537671.2 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  537671.2 pro cpu reset by JTAG
+  537671.3 SPIWP:0xee
+  537671.4 mode:DIO, clock div:1
+  537671.4 load:0x3fce2820,len:0x640
+  537671.5 load:0x403c8700,len:0xc84
+  537671.5 load:0x403cb700,len:0x2924
+  537671.6 entry 0x403c8898
+  537822.1 H)��Jj���}хͭ� Calling app_main()
+  537822.3 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=99 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  538123.2 TESTAPP sleeping 5 s (loop_left=102)
+  543136.1 ESP-ROM:esp32s3-20210327
+  543136.2 Build:Mar 27 2021
+  543136.2 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  543136.2 pro cpu reset by JTAG
+  543136.2 SPIWP:0xee
+  543136.3 mode:DIO, clock div:1
+  543136.3 load:0x3fce2820,len:0x640
+  543136.3 load:0x403c8700,len:0xc84
+  543136.3 load:0x403cb700,len:0x2924
+  543136.3 entry 0x403c8898
+  543286.6 H)��Jj���}хͭ� Calling app_main()
+  543336.8 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=100 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  543587.3 TESTAPP sleeping 5 s (loop_left=101)
+  548599.8 ESP-ROM:esp32s3-20210327
+  548602.2 Build:Mar 27 2021
+  548602.3 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  548602.4 pro cpu reset by JTAG
+  548602.4 SPIWP:0xee
+  548602.5 mode:DIO, clock div:1
+  548652.7 load:0x3fce2820,len:0x640
+  548652.8 load:0x403c8700,len:0xc84
+  548652.9 load:0x403cb700,len:0x2924
+  548653.0 entry 0x403c8898
+  548803.5 H)��Jj���}хͭ� Calling app_main()
+  548803.7 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=101 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  549054.6 TESTAPP sleeping 5 s (loop_left=100)
+  554069.2 ESP-ROM:esp32s3-20210327
+  554069.4 Build:Mar 27 2021
+  554069.4 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  554069.5 pro cpu reset by JTAG
+  554069.5 SPIWP:0xee
+  554069.6 mode:DIO, clock div:1
+  554119.8 load:0x3fce2820,len:0x640
+  554119.9 load:0x403c8700,len:0xc84
+  554120.0 load:0x403cb700,len:0x2924
+  554120.1 entry 0x403c8898
+  554270.5 H)��Jj���}хͭ� Calling app_main()
+  554270.7 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=102 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  554571.5 TESTAPP sleeping 5 s (loop_left=99)
+  559536.0 ESP-ROM:esp32s3-20210327
+  559586.4 Build:Mar 27 2021
+  559586.5 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  559586.6 pro cpu reset by JTAG
+  559586.6 SPIWP:0xee
+  559586.7 mode:DIO, clock div:1
+  559586.7 load:0x3fce2820,len:0x640
+  559586.8 load:0x403c8700,len:0xc84
+  559586.8 load:0x403cb700,len:0x2924
+  559586.9 entry 0x403c8898
+  559737.4 H)��Jj���}хͭ� Calling app_main()
+  559737.6 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=103 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  560038.5 TESTAPP sleeping 5 s (loop_left=98)
+  565003.2 ESP-ROM:esp32s3-20210327
+  565053.6 Build:Mar 27 2021
+  565053.8 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  565053.8 pro cpu reset by JTAG
+  565053.9 SPIWP:0xee
+  565053.9 mode:DIO, clock div:1
+  565054.0 load:0x3fce2820,len:0x640
+  565054.0 load:0x403c8700,len:0xc84
+  565054.1 load:0x403cb700,len:0x2924
+  565054.1 entry 0x403c8898
+  565204.6 H)��Jj���}хͭ� Calling app_main()
+  565204.7 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=104 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  565505.6 TESTAPP sleeping 5 s (loop_left=97)
+  570519.7 ESP-ROM:esp32s3-20210327
+  570519.9 Build:Mar 27 2021
+  570520.1 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  570520.1 pro cpu reset by JTAG
+  570520.2 SPIWP:0xee
+  570520.3 mode:DIO, clock div:1
+  570520.3 load:0x3fce2820,len:0x640
+  570520.4 load:0x403c8700,len:0xc84
+  570520.4 load:0x403cb700,len:0x2924
+  570520.5 entry 0x403c8898
+  570671.0 H)��Jj���}хͭ� Calling app_main()
+  570671.1 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=105 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  570972.1 TESTAPP sleeping 5 s (loop_left=96)
+  575986.8 ESP-ROM:esp32s3-20210327
+  575987.0 Build:Mar 27 2021
+  575987.1 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  575987.2 pro cpu reset by JTAG
+  575987.2 SPIWP:0xee
+  575987.3 mode:DIO, clock div:1
+  575987.3 load:0x3fce2820,len:0x640
+  575987.4 load:0x403c8700,len:0xc84
+  575987.5 load:0x403cb700,len:0x2924
+  575987.5 entry 0x403c8898
+  576138.0 H)��Jj���}хͭ� Calling app_main()
+  576138.2 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=106 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  576439.0 TESTAPP sleeping 5 s (loop_left=95)
+  581455.3 ESP-ROM:esp32s3-20210327
+  581455.6 Build:Mar 27 2021
+  581455.6 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  581455.7 pro cpu reset by JTAG
+  581455.8 SPIWP:0xee
+  581455.8 mode:DIO, clock div:1
+  581455.9 load:0x3fce2820,len:0x640
+  581456.0 load:0x403c8700,len:0xc84
+  581456.0 load:0x403cb700,len:0x2924
+  581456.1 entry 0x403c8898
+  581606.9 H)��Jj���}хͭ� Calling app_main()
+  581607.1 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=107 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  581908.1 TESTAPP sleeping 5 s (loop_left=94)
+  586928.6 ESP-ROM:esp32s3-20210327
+  586928.8 Build:Mar 27 2021
+  586930.2 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  586930.3 pro cpu reset by JTAG
+  586930.4 SPIWP:0xee
+  586930.5 mode:DIO, clock div:1
+  586930.6 load:0x3fce2820,len:0x640
+  586930.6 load:0x403c8700,len:0xc84
+  586930.7 load:0x403cb700,len:0x2924
+  586930.8 entry 0x403c8898
+  587081.4 H)��Jj���}хͭ� Calling app_main()
+  587081.6 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=108 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  587382.9 TESTAPP sleeping 5 s (loop_left=93)
+  592401.4 ESP-ROM:esp32s3-20210327
+  592401.6 Build:Mar 27 2021
+  592401.7 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  592401.7 pro cpu reset by JTAG
+  592401.8 SPIWP:0xee
+  592401.8 mode:DIO, clock div:1
+  592401.8 load:0x3fce2820,len:0x640
+  592401.9 load:0x403c8700,len:0xc84
+  592401.9 load:0x403cb700,len:0x2924
+  592402.0 entry 0x403c8898
+  592552.5 H)��Jj���}хͭ� Calling app_main()
+  592552.7 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=109 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  592853.9 TESTAPP sleeping 5 s (loop_left=92)
+  597870.5 ESP-ROM:esp32s3-20210327
+  597870.6 Build:Mar 27 2021
+  597870.7 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  597870.7 pro cpu reset by JTAG
+  597870.7 SPIWP:0xee
+  597870.7 mode:DIO, clock div:1
+  597870.8 load:0x3fce2820,len:0x640
+  597870.8 load:0x403c8700,len:0xc84
+  597870.8 load:0x403cb700,len:0x2924
+  597870.8 entry 0x403c8898
+  598021.2 H)��Jj���}хͭ� Calling app_main()
+  598071.4 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=110 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  598322.5 TESTAPP sleeping 5 s (loop_left=91)
+  603341.1 ESP-ROM:esp32s3-20210327
+  603341.4 Build:Mar 27 2021
+  603341.5 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  603341.5 pro cpu reset by JTAG
+  603341.6 SPIWP:0xee
+  603341.6 mode:DIO, clock div:1
+  603341.7 load:0x3fce2820,len:0x640
+  603341.7 load:0x403c8700,len:0xc84
+  603341.8 load:0x403cb700,len:0x2924
+  603341.8 entry 0x403c8898
+  603492.5 H)��Jj���}хͭ� Calling app_main()
+  603542.8 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=111 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  603794.0 TESTAPP sleeping 5 s (loop_left=90)
+  608803.6 ESP-ROM:esp32s3-20210327
+  608803.7 Build:Mar 27 2021
+  608803.7 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  608803.8 pro cpu reset by JTAG
+  608803.8 SPIWP:0xee
+  608803.8 mode:DIO, clock div:1
+  608853.9 load:0x3fce2820,len:0x640
+  608854.0 load:0x403c8700,len:0xc84
+  608854.1 load:0x403cb700,len:0x2924
+  608854.1 entry 0x403c8898
+  609004.5 H)��Jj���}хͭ� Calling app_main()
+  609004.7 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=112 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  609305.7 TESTAPP sleeping 5 s (loop_left=89)
+  614271.4 ESP-ROM:esp32s3-20210327
+  614271.6 Build:Mar 27 2021
+  614271.7 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  614271.8 pro cpu reset by JTAG
+  614271.9 SPIWP:0xee
+  614271.9 mode:DIO, clock div:1
+  614322.2 load:0x3fce2820,len:0x640
+  614322.3 load:0x403c8700,len:0xc84
+  614322.3 load:0x403cb700,len:0x2924
+  614322.4 entry 0x403c8898
+  614472.9 H)��Jj���}хͭ� Calling app_main()
+  614473.1 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=113 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  614774.0 TESTAPP sleeping 5 s (loop_left=88)
+  619738.9 ESP-ROM:esp32s3-20210327
+  619789.3 Build:Mar 27 2021
+  619789.5 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  619789.5 pro cpu reset by JTAG
+  619789.6 SPIWP:0xee
+  619789.7 mode:DIO, clock div:1
+  619789.7 load:0x3fce2820,len:0x640
+  619789.8 load:0x403c8700,len:0xc84
+  619789.9 load:0x403cb700,len:0x2924
+  619789.9 entry 0x403c8898
+  619940.5 H)��Jj���}хͭ� Calling app_main()
+  619940.8 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=114 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  620241.7 TESTAPP sleeping 5 s (loop_left=87)
+  625207.0 ESP-ROM:esp32s3-20210327
+  625257.3 Build:Mar 27 2021
+  625257.4 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  625257.5 pro cpu reset by JTAG
+  625257.6 SPIWP:0xee
+  625257.6 mode:DIO, clock div:1
+  625257.7 load:0x3fce2820,len:0x640
+  625257.7 load:0x403c8700,len:0xc84
+  625257.8 load:0x403cb700,len:0x2924
+  625257.8 entry 0x403c8898
+  625408.3 H)��Jj���}хͭ� Calling app_main()
+  625408.5 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=115 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  625709.6 TESTAPP sleeping 5 s (loop_left=86)
+  630674.8 ESP-ROM:esp32s3-20210327
+  630725.1 Build:Mar 27 2021
+  630725.3 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  630725.3 pro cpu reset by JTAG
+  630725.4 SPIWP:0xee
+  630725.4 mode:DIO, clock div:1
+  630725.5 load:0x3fce2820,len:0x640
+  630725.5 load:0x403c8700,len:0xc84
+  630725.6 load:0x403cb700,len:0x2924
+  630725.7 entry 0x403c8898
+  630876.2 H)��Jj���}хͭ� Calling app_main()
+  630876.5 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=116 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  631177.4 TESTAPP sleeping 5 s (loop_left=85)
+  636187.3 ESP-ROM:esp32s3-20210327
+  636187.4 Build:Mar 27 2021
+  636187.4 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  636187.4 pro cpu reset by JTAG
+  636187.4 SPIWP:0xee
+  636187.4 mode:DIO, clock div:1
+  636187.5 load:0x3fce2820,len:0x640
+  636187.5 load:0x403c8700,len:0xc84
+  636187.5 load:0x403cb700,len:0x2924
+  636187.5 entry 0x403c8898
+  636337.8 H)��Jj���}хͭ� Calling app_main()
+  636337.8 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=117 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  636638.6 TESTAPP sleeping 5 s (loop_left=84)
+  641653.2 ESP-ROM:esp32s3-20210327
+  641653.5 Build:Mar 27 2021
+  641653.6 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  641653.6 pro cpu reset by JTAG
+  641653.7 SPIWP:0xee
+  641653.8 mode:DIO, clock div:1
+  641653.8 load:0x3fce2820,len:0x640
+  641653.9 load:0x403c8700,len:0xc84
+  641653.9 load:0x403cb700,len:0x2924
+  641654.0 entry 0x403c8898
+  641804.7 H)��Jj���}хͭ� Calling app_main()
+  641804.9 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=118 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  642106.0 TESTAPP sleeping 5 s (loop_left=83)
+  647121.2 ESP-ROM:esp32s3-20210327
+  647121.9 Build:Mar 27 2021
+  647122.0 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  647122.1 pro cpu reset by JTAG
+  647122.1 SPIWP:0xee
+  647122.2 mode:DIO, clock div:1
+  647122.2 load:0x3fce2820,len:0x640
+  647122.3 load:0x403c8700,len:0xc84
+  647122.3 load:0x403cb700,len:0x2924
+  647122.4 entry 0x403c8898
+  647272.9 H)��Jj���}хͭ� Calling app_main()
+  647323.2 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=119 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  647574.2 TESTAPP sleeping 5 s (loop_left=82)
+  652589.7 ESP-ROM:esp32s3-20210327
+  652589.9 Build:Mar 27 2021
+  652590.0 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  652590.1 pro cpu reset by JTAG
+  652590.2 SPIWP:0xee
+  652590.2 mode:DIO, clock div:1
+  652590.3 load:0x3fce2820,len:0x640
+  652590.3 load:0x403c8700,len:0xc84
+  652590.4 load:0x403cb700,len:0x2924
+  652590.5 entry 0x403c8898
+  652741.0 H)��Jj���}хͭ� Calling app_main()
+  652791.3 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=120 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  653042.2 TESTAPP sleeping 5 s (loop_left=81)
+  658057.6 ESP-ROM:esp32s3-20210327
+  658057.7 Build:Mar 27 2021
+  658057.7 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  658057.7 pro cpu reset by JTAG
+  658057.8 SPIWP:0xee
+  658057.8 mode:DIO, clock div:1
+  658057.8 load:0x3fce2820,len:0x640
+  658057.8 load:0x403c8700,len:0xc84
+  658057.8 load:0x403cb700,len:0x2924
+  658057.9 entry 0x403c8898
+  658258.3 H)��Jj���}хͭ� Calling app_main()
+  658258.4 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=121 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  658508.9 TESTAPP sleeping 5 s (loop_left=80)
+  663518.2 ESP-ROM:esp32s3-20210327
+  663518.4 Build:Mar 27 2021
+  663518.5 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  663518.5 pro cpu reset by JTAG
+  663518.6 SPIWP:0xee
+  663518.7 mode:DIO, clock div:1
+  663568.9 load:0x3fce2820,len:0x640
+  663569.0 load:0x403c8700,len:0xc84
+  663569.1 load:0x403cb700,len:0x2924
+  663569.1 entry 0x403c8898
+  663719.6 H)��Jj���}хͭ� Calling app_main()
+  663719.7 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=122 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  664020.8 TESTAPP sleeping 5 s (loop_left=79)
+  668984.6 ESP-ROM:esp32s3-20210327
+  669034.9 Build:Mar 27 2021
+  669035.1 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  669035.1 pro cpu reset by JTAG
+  669035.2 SPIWP:0xee
+  669035.2 mode:DIO, clock div:1
+  669035.3 load:0x3fce2820,len:0x640
+  669035.3 load:0x403c8700,len:0xc84
+  669035.4 load:0x403cb700,len:0x2924
+  669035.4 entry 0x403c8898
+  669185.9 H)��Jj���}хͭ� Calling app_main()
+  669186.0 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=123 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  669486.9 TESTAPP sleeping 5 s (loop_left=78)
+  674450.9 ESP-ROM:esp32s3-20210327
+  674501.3 Build:Mar 27 2021
+  674501.4 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  674501.5 pro cpu reset by JTAG
+  674501.5 SPIWP:0xee
+  674501.6 mode:DIO, clock div:1
+  674501.6 load:0x3fce2820,len:0x640
+  674501.7 load:0x403c8700,len:0xc84
+  674501.7 load:0x403cb700,len:0x2924
+  674501.8 entry 0x403c8898
+  674652.3 H)��Jj���}хͭ� Calling app_main()
+  674652.4 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=124 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  674953.3 TESTAPP sleeping 5 s (loop_left=77)
+  679967.7 ESP-ROM:esp32s3-20210327
+  679967.9 Build:Mar 27 2021
+  679969.5 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  679969.6 pro cpu reset by JTAG
+  679969.7 SPIWP:0xee
+  679969.8 mode:DIO, clock div:1
+  679969.8 load:0x3fce2820,len:0x640
+  679969.9 load:0x403c8700,len:0xc84
+  679969.9 load:0x403cb700,len:0x2924
+  679970.0 entry 0x403c8898
+  680120.6 H)��Jj���}хͭ� Calling app_main()
+  680120.7 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=125 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  680421.6 TESTAPP sleeping 5 s (loop_left=76)
+  685434.3 ESP-ROM:esp32s3-20210327
+  685434.4 Build:Mar 27 2021
+  685434.4 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  685434.4 pro cpu reset by JTAG
+  685434.5 SPIWP:0xee
+  685434.5 mode:DIO, clock div:1
+  685434.5 load:0x3fce2820,len:0x640
+  685434.6 load:0x403c8700,len:0xc84
+  685434.6 load:0x403cb700,len:0x2924
+  685434.6 entry 0x403c8898
+  685584.9 H)��Jj���}хͭ� Calling app_main()
+  685584.9 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=126 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  685885.4 TESTAPP sleeping 5 s (loop_left=75)
+  690899.3 ESP-ROM:esp32s3-20210327
+  690899.5 Build:Mar 27 2021
+  690899.6 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  690899.7 pro cpu reset by JTAG
+  690899.8 SPIWP:0xee
+  690899.8 mode:DIO, clock div:1
+  690899.8 load:0x3fce2820,len:0x640
+  690899.9 load:0x403c8700,len:0xc84
+  690899.9 load:0x403cb700,len:0x2924
+  690900.0 entry 0x403c8898
+  691050.6 H)��Jj���}хͭ� Calling app_main()
+  691100.9 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=127 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  691352.0 TESTAPP sleeping 5 s (loop_left=74)
+  696370.1 ESP-ROM:esp32s3-20210327
+  696370.2 Build:Mar 27 2021
+  696370.3 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  696370.3 pro cpu reset by JTAG
+  696370.4 SPIWP:0xee
+  696370.4 mode:DIO, clock div:1
+  696370.5 load:0x3fce2820,len:0x640
+  696370.5 load:0x403c8700,len:0xc84
+  696370.6 load:0x403cb700,len:0x2924
+  696370.6 entry 0x403c8898
+  696521.3 H)��Jj���}хͭ� Calling app_main()
+  696571.6 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=128 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  696822.6 TESTAPP sleeping 5 s (loop_left=73)
+  701841.0 ESP-ROM:esp32s3-20210327
+  701841.1 Build:Mar 27 2021
+  701841.1 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  701841.1 pro cpu reset by JTAG
+  701841.2 SPIWP:0xee
+  701841.2 mode:DIO, clock div:1
+  701841.2 load:0x3fce2820,len:0x640
+  701841.2 load:0x403c8700,len:0xc84
+  701841.3 load:0x403cb700,len:0x2924
+  701841.3 entry 0x403c8898
+  701991.6 H)��Jj���}хͭ� Calling app_main()
+  702041.9 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=129 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  702292.5 TESTAPP sleeping 5 s (loop_left=72)
+  707306.0 ESP-ROM:esp32s3-20210327
+  707306.2 Build:Mar 27 2021
+  707306.3 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  707306.3 pro cpu reset by JTAG
+  707306.4 SPIWP:0xee
+  707306.4 mode:DIO, clock div:1
+  707356.7 load:0x3fce2820,len:0x640
+  707356.9 load:0x403c8700,len:0xc84
+  707356.9 load:0x403cb700,len:0x2924
+  707357.0 entry 0x403c8898
+  707507.5 H)��Jj���}хͭ� Calling app_main()
+  707507.7 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=130 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  707808.9 TESTAPP sleeping 5 s (loop_left=71)
+  712778.6 ESP-ROM:esp32s3-20210327
+  712778.7 Build:Mar 27 2021
+  712778.8 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  712778.8 pro cpu reset by JTAG
+  712778.8 SPIWP:0xee
+  712778.8 mode:DIO, clock div:1
+  712829.0 load:0x3fce2820,len:0x640
+  712829.1 load:0x403c8700,len:0xc84
+  712829.1 load:0x403cb700,len:0x2924
+  712829.1 entry 0x403c8898
+  712979.6 H)��Jj���}хͭ� Calling app_main()
+  712979.7 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=131 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  713280.6 TESTAPP sleeping 5 s (loop_left=70)
+  718244.9 ESP-ROM:esp32s3-20210327
+  718245.1 Build:Mar 27 2021
+  718245.1 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  718245.2 pro cpu reset by JTAG
+  718245.3 SPIWP:0xee
+  718245.3 mode:DIO, clock div:1
+  718295.6 load:0x3fce2820,len:0x640
+  718295.8 load:0x403c8700,len:0xc84
+  718295.8 load:0x403cb700,len:0x2924
+  718295.9 entry 0x403c8898
+  718446.6 H)��Jj���}хͭ� Calling app_main()
+  718446.8 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=132 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  718748.1 TESTAPP sleeping 5 s (loop_left=69)
+  723714.1 ESP-ROM:esp32s3-20210327
+  723714.2 Build:Mar 27 2021
+  723714.3 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  723714.3 pro cpu reset by JTAG
+  723714.3 SPIWP:0xee
+  723714.3 mode:DIO, clock div:1
+  723764.5 load:0x3fce2820,len:0x640
+  723764.5 load:0x403c8700,len:0xc84
+  723764.5 load:0x403cb700,len:0x2924
+  723764.6 entry 0x403c8898
+  723914.9 H)��Jj���}хͭ� Calling app_main()
+  723914.9 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=133 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  724215.5 TESTAPP sleeping 5 s (loop_left=68)
+  729177.3 ESP-ROM:esp32s3-20210327
+  729227.6 Build:Mar 27 2021
+  729227.7 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  729227.8 pro cpu reset by JTAG
+  729227.9 SPIWP:0xee
+  729227.9 mode:DIO, clock div:1
+  729228.0 load:0x3fce2820,len:0x640
+  729228.1 load:0x403c8700,len:0xc84
+  729228.1 load:0x403cb700,len:0x2924
+  729228.2 entry 0x403c8898
+  729378.7 H)��Jj���}хͭ� Calling app_main()
+  729378.8 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=134 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  729679.7 TESTAPP sleeping 5 s (loop_left=67)
+  734644.5 ESP-ROM:esp32s3-20210327
+  734694.9 Build:Mar 27 2021
+  734695.0 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  734695.1 pro cpu reset by JTAG
+  734695.1 SPIWP:0xee
+  734695.2 mode:DIO, clock div:1
+  734695.2 load:0x3fce2820,len:0x640
+  734695.3 load:0x403c8700,len:0xc84
+  734695.3 load:0x403cb700,len:0x2924
+  734695.4 entry 0x403c8898
+  734845.9 H)��Jj���}хͭ� Calling app_main()
+  734846.0 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=135 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  735147.0 TESTAPP sleeping 5 s (loop_left=66)
+  740112.3 ESP-ROM:esp32s3-20210327
+  740162.6 Build:Mar 27 2021
+  740162.7 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  740162.8 pro cpu reset by JTAG
+  740162.9 SPIWP:0xee
+  740162.9 mode:DIO, clock div:1
+  740163.0 load:0x3fce2820,len:0x640
+  740163.0 load:0x403c8700,len:0xc84
+  740163.0 load:0x403cb700,len:0x2924
+  740163.1 entry 0x403c8898
+  740313.6 H)��Jj���}хͭ� Calling app_main()
+  740313.8 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=136 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  740614.8 TESTAPP sleeping 5 s (loop_left=65)
+  745629.7 ESP-ROM:esp32s3-20210327
+  745629.9 Build:Mar 27 2021
+  745629.9 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  745630.0 pro cpu reset by JTAG
+  745630.1 SPIWP:0xee
+  745630.1 mode:DIO, clock div:1
+  745630.2 load:0x3fce2820,len:0x640
+  745630.2 load:0x403c8700,len:0xc84
+  745630.3 load:0x403cb700,len:0x2924
+  745630.3 entry 0x403c8898
+  745780.8 H)��Jj���}хͭ� Calling app_main()
+  745781.0 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=137 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  746082.0 TESTAPP sleeping 5 s (loop_left=64)
+  751097.3 ESP-ROM:esp32s3-20210327
+  751097.5 Build:Mar 27 2021
+  751097.6 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  751097.6 pro cpu reset by JTAG
+  751097.7 SPIWP:0xee
+  751097.8 mode:DIO, clock div:1
+  751097.8 load:0x3fce2820,len:0x640
+  751097.9 load:0x403c8700,len:0xc84
+  751097.9 load:0x403cb700,len:0x2924
+  751098.0 entry 0x403c8898
+  751248.6 H)��Jj���}хͭ� Calling app_main()
+  751248.8 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=138 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  751550.1 TESTAPP sleeping 5 s (loop_left=63)
+  756559.1 ESP-ROM:esp32s3-20210327
+  756559.4 Build:Mar 27 2021
+  756559.4 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  756559.5 pro cpu reset by JTAG
+  756559.6 SPIWP:0xee
+  756559.6 mode:DIO, clock div:1
+  756559.7 load:0x3fce2820,len:0x640
+  756559.8 load:0x403c8700,len:0xc84
+  756559.8 load:0x403cb700,len:0x2924
+  756559.9 entry 0x403c8898
+  756710.4 H)��Jj���}хͭ� Calling app_main()
+  756760.7 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=139 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  757011.6 TESTAPP sleeping 5 s (loop_left=62)
+  762025.5 ESP-ROM:esp32s3-20210327
+  762025.7 Build:Mar 27 2021
+  762025.8 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  762025.8 pro cpu reset by JTAG
+  762025.9 SPIWP:0xee
+  762025.9 mode:DIO, clock div:1
+  762026.0 load:0x3fce2820,len:0x640
+  762026.1 load:0x403c8700,len:0xc84
+  762026.1 load:0x403cb700,len:0x2924
+  762026.2 entry 0x403c8898
+  762227.0 H)��Jj���}хͭ� Calling app_main()
+  762227.2 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=140 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  762478.0 TESTAPP sleeping 5 s (loop_left=61)
+  767492.7 ESP-ROM:esp32s3-20210327
+  767492.9 Build:Mar 27 2021
+  767493.0 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  767493.0 pro cpu reset by JTAG
+  767493.1 SPIWP:0xee
+  767493.2 mode:DIO, clock div:1
+  767543.4 load:0x3fce2820,len:0x640
+  767543.6 load:0x403c8700,len:0xc84
+  767543.7 load:0x403cb700,len:0x2924
+  767543.7 entry 0x403c8898
+  767694.3 H)��Jj���}хͭ� Calling app_main()
+  767694.4 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=141 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  767995.4 TESTAPP sleeping 5 s (loop_left=60)
+  772960.9 ESP-ROM:esp32s3-20210327
+  772961.0 Build:Mar 27 2021
+  772961.1 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  772961.2 pro cpu reset by JTAG
+  772961.2 SPIWP:0xee
+  772961.3 mode:DIO, clock div:1
+  773011.5 load:0x3fce2820,len:0x640
+  773011.7 load:0x403c8700,len:0xc84
+  773011.8 load:0x403cb700,len:0x2924
+  773011.8 entry 0x403c8898
+  773162.5 H)��Jj���}хͭ� Calling app_main()
+  773162.7 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=142 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  773463.6 TESTAPP sleeping 5 s (loop_left=59)
+  778429.1 ESP-ROM:esp32s3-20210327
+  778479.4 Build:Mar 27 2021
+  778479.5 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  778479.6 pro cpu reset by JTAG
+  778479.7 SPIWP:0xee
+  778479.7 mode:DIO, clock div:1
+  778479.8 load:0x3fce2820,len:0x640
+  778479.8 load:0x403c8700,len:0xc84
+  778479.9 load:0x403cb700,len:0x2924
+  778479.9 entry 0x403c8898
+  778630.5 H)��Jj���}хͭ� Calling app_main()
+  778630.6 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=143 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  778931.6 TESTAPP sleeping 5 s (loop_left=58)
+  783896.8 ESP-ROM:esp32s3-20210327
+  783947.2 Build:Mar 27 2021
+  783947.3 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  783947.4 pro cpu reset by JTAG
+  783947.4 SPIWP:0xee
+  783947.5 mode:DIO, clock div:1
+  783947.5 load:0x3fce2820,len:0x640
+  783947.6 load:0x403c8700,len:0xc84
+  783947.6 load:0x403cb700,len:0x2924
+  783947.7 entry 0x403c8898
+  784098.2 H)��Jj���}хͭ� Calling app_main()
+  784098.5 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=144 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  784399.7 TESTAPP sleeping 5 s (loop_left=57)
+  789364.4 ESP-ROM:esp32s3-20210327
+  789414.8 Build:Mar 27 2021
+  789414.9 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  789415.0 pro cpu reset by JTAG
+  789415.0 SPIWP:0xee
+  789415.1 mode:DIO, clock div:1
+  789415.1 load:0x3fce2820,len:0x640
+  789415.2 load:0x403c8700,len:0xc84
+  789415.3 load:0x403cb700,len:0x2924
+  789415.3 entry 0x403c8898
+  789565.8 H)��Jj���}хͭ� Calling app_main()
+  789565.9 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=145 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  789866.8 TESTAPP sleeping 5 s (loop_left=56)
+  794882.5 ESP-ROM:esp32s3-20210327
+  794882.8 Build:Mar 27 2021
+  794882.9 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  794883.0 pro cpu reset by JTAG
+  794883.1 SPIWP:0xee
+  794883.1 mode:DIO, clock div:1
+  794883.2 load:0x3fce2820,len:0x640
+  794883.3 load:0x403c8700,len:0xc84
+  794883.3 load:0x403cb700,len:0x2924
+  794883.4 entry 0x403c8898
+  795033.8 H)��Jj���}хͭ� Calling app_main()
+  795034.0 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=146 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  795334.9 TESTAPP sleeping 5 s (loop_left=55)
+  800347.8 ESP-ROM:esp32s3-20210327
+  800347.9 Build:Mar 27 2021
+  800348.0 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  800348.0 pro cpu reset by JTAG
+  800348.1 SPIWP:0xee
+  800348.1 mode:DIO, clock div:1
+  800348.1 load:0x3fce2820,len:0x640
+  800348.1 load:0x403c8700,len:0xc84
+  800348.1 load:0x403cb700,len:0x2924
+  800348.2 entry 0x403c8898
+  800498.5 H)��Jj���}хͭ� Calling app_main()
+  800498.6 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=147 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  800799.2 TESTAPP sleeping 5 s (loop_left=54)
+  805814.3 ESP-ROM:esp32s3-20210327
+  805814.5 Build:Mar 27 2021
+  805814.6 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  805814.6 pro cpu reset by JTAG
+  805814.7 SPIWP:0xee
+  805814.7 mode:DIO, clock div:1
+  805814.8 load:0x3fce2820,len:0x640
+  805814.8 load:0x403c8700,len:0xc84
+  805814.8 load:0x403cb700,len:0x2924
+  805814.9 entry 0x403c8898
+  805965.4 H)��Jj���}хͭ� Calling app_main()
+  805965.7 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=148 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  806266.9 TESTAPP sleeping 5 s (loop_left=53)
+  811285.0 ESP-ROM:esp32s3-20210327
+  811285.1 Build:Mar 27 2021
+  811285.1 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  811285.2 pro cpu reset by JTAG
+  811285.2 SPIWP:0xee
+  811285.2 mode:DIO, clock div:1
+  811285.2 load:0x3fce2820,len:0x640
+  811285.2 load:0x403c8700,len:0xc84
+  811285.3 load:0x403cb700,len:0x2924
+  811285.3 entry 0x403c8898
+  811435.8 H)��Jj���}хͭ� Calling app_main()
+  811486.0 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=149 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  811736.7 TESTAPP sleeping 5 s (loop_left=52)
+  816749.7 ESP-ROM:esp32s3-20210327
+  816749.8 Build:Mar 27 2021
+  816749.8 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  816749.9 pro cpu reset by JTAG
+  816749.9 SPIWP:0xee
+  816749.9 mode:DIO, clock div:1
+  816749.9 load:0x3fce2820,len:0x640
+  816749.9 load:0x403c8700,len:0xc84
+  816750.0 load:0x403cb700,len:0x2924
+  816750.0 entry 0x403c8898
+  816950.4 H)��Jj���}хͭ� Calling app_main()
+  816950.5 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=150 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  817201.1 TESTAPP sleeping 5 s (loop_left=51)
+  822215.5 ESP-ROM:esp32s3-20210327
+  822215.8 Build:Mar 27 2021
+  822215.8 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  822215.9 pro cpu reset by JTAG
+  822216.0 SPIWP:0xee
+  822216.0 mode:DIO, clock div:1
+  822266.3 load:0x3fce2820,len:0x640
+  822266.5 load:0x403c8700,len:0xc84
+  822266.5 load:0x403cb700,len:0x2924
+  822266.6 entry 0x403c8898
+  822417.3 H)��Jj���}хͭ� Calling app_main()
+  822417.5 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=151 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  822718.8 TESTAPP sleeping 5 s (loop_left=50)
+  827685.2 ESP-ROM:esp32s3-20210327
+  827735.5 Build:Mar 27 2021
+  827735.6 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  827735.6 pro cpu reset by JTAG
+  827735.6 SPIWP:0xee
+  827735.7 mode:DIO, clock div:1
+  827735.7 load:0x3fce2820,len:0x640
+  827735.7 load:0x403c8700,len:0xc84
+  827735.7 load:0x403cb700,len:0x2924
+  827735.8 entry 0x403c8898
+  827886.1 H)��Jj���}хͭ� Calling app_main()
+  827886.3 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=152 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  828187.1 TESTAPP sleeping 5 s (loop_left=49)
+  833153.0 ESP-ROM:esp32s3-20210327
+  833203.3 Build:Mar 27 2021
+  833203.5 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  833203.6 pro cpu reset by JTAG
+  833203.6 SPIWP:0xee
+  833203.7 mode:DIO, clock div:1
+  833203.7 load:0x3fce2820,len:0x640
+  833203.8 load:0x403c8700,len:0xc84
+  833203.9 load:0x403cb700,len:0x2924
+  833203.9 entry 0x403c8898
+  833354.5 H)��Jj���}хͭ� Calling app_main()
+  833354.7 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=153 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  833655.7 TESTAPP sleeping 5 s (loop_left=48)
+  838620.9 ESP-ROM:esp32s3-20210327
+  838671.2 Build:Mar 27 2021
+  838671.4 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  838671.5 pro cpu reset by JTAG
+  838671.5 SPIWP:0xee
+  838671.6 mode:DIO, clock div:1
+  838671.6 load:0x3fce2820,len:0x640
+  838671.7 load:0x403c8700,len:0xc84
+  838671.7 load:0x403cb700,len:0x2924
+  838671.8 entry 0x403c8898
+  838822.5 H)��Jj���}хͭ� Calling app_main()
+  838822.7 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=154 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  839124.1 TESTAPP sleeping 5 s (loop_left=47)
+  844137.6 ESP-ROM:esp32s3-20210327
+  844137.7 Build:Mar 27 2021
+  844137.7 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  844137.7 pro cpu reset by JTAG
+  844137.7 SPIWP:0xee
+  844137.8 mode:DIO, clock div:1
+  844137.8 load:0x3fce2820,len:0x640
+  844137.8 load:0x403c8700,len:0xc84
+  844137.8 load:0x403cb700,len:0x2924
+  844137.8 entry 0x403c8898
+  844288.2 H)��Jj���}хͭ� Calling app_main()
+  844288.3 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=155 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  844588.8 TESTAPP sleeping 5 s (loop_left=46)
+  849602.0 ESP-ROM:esp32s3-20210327
+  849602.2 Build:Mar 27 2021
+  849602.3 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  849602.4 pro cpu reset by JTAG
+  849602.4 SPIWP:0xee
+  849602.5 mode:DIO, clock div:1
+  849602.6 load:0x3fce2820,len:0x640
+  849602.6 load:0x403c8700,len:0xc84
+  849602.7 load:0x403cb700,len:0x2924
+  849602.7 entry 0x403c8898
+  849753.2 H)��Jj���}хͭ� Calling app_main()
+  849753.4 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=156 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  850054.4 TESTAPP sleeping 5 s (loop_left=45)
+  855071.1 ESP-ROM:esp32s3-20210327
+  855071.3 Build:Mar 27 2021
+  855071.4 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  855071.5 pro cpu reset by JTAG
+  855071.5 SPIWP:0xee
+  855071.6 mode:DIO, clock div:1
+  855071.6 load:0x3fce2820,len:0x640
+  855071.7 load:0x403c8700,len:0xc84
+  855071.7 load:0x403cb700,len:0x2924
+  855071.8 entry 0x403c8898
+  855222.4 H)��Jj���}хͭ� Calling app_main()
+  855272.8 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=157 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  855523.6 TESTAPP sleeping 5 s (loop_left=44)
+  860539.6 ESP-ROM:esp32s3-20210327
+  860539.8 Build:Mar 27 2021
+  860539.9 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  860540.0 pro cpu reset by JTAG
+  860540.1 SPIWP:0xee
+  860540.2 mode:DIO, clock div:1
+  860540.2 load:0x3fce2820,len:0x640
+  860540.3 load:0x403c8700,len:0xc84
+  860540.4 load:0x403cb700,len:0x2924
+  860540.4 entry 0x403c8898
+  860690.9 H)��Jj���}хͭ� Calling app_main()
+  860741.3 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=158 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  860992.3 TESTAPP sleeping 5 s (loop_left=43)
+  866008.2 ESP-ROM:esp32s3-20210327
+  866008.4 Build:Mar 27 2021
+  866008.5 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  866008.6 pro cpu reset by JTAG
+  866008.6 SPIWP:0xee
+  866008.7 mode:DIO, clock div:1
+  866008.7 load:0x3fce2820,len:0x640
+  866008.8 load:0x403c8700,len:0xc84
+  866008.9 load:0x403cb700,len:0x2924
+  866008.9 entry 0x403c8898
+  866209.6 H)��Jj���}хͭ� Calling app_main()
+  866209.8 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=159 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  866460.8 TESTAPP sleeping 5 s (loop_left=42)
+  871476.8 ESP-ROM:esp32s3-20210327
+  871476.9 Build:Mar 27 2021
+  871477.0 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  871477.0 pro cpu reset by JTAG
+  871477.1 SPIWP:0xee
+  871477.1 mode:DIO, clock div:1
+  871527.4 load:0x3fce2820,len:0x640
+  871527.5 load:0x403c8700,len:0xc84
+  871527.6 load:0x403cb700,len:0x2924
+  871527.7 entry 0x403c8898
+  871678.3 H)��Jj���}хͭ� Calling app_main()
+  871678.4 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=160 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  871979.7 TESTAPP sleeping 5 s (loop_left=41)
+  876946.6 ESP-ROM:esp32s3-20210327
+  876946.8 Build:Mar 27 2021
+  876946.8 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  876946.9 pro cpu reset by JTAG
+  876947.0 SPIWP:0xee
+  876947.0 mode:DIO, clock div:1
+  876997.2 load:0x3fce2820,len:0x640
+  876997.4 load:0x403c8700,len:0xc84
+  876997.4 load:0x403cb700,len:0x2924
+  876997.5 entry 0x403c8898
+  877148.1 H)��Jj���}хͭ� Calling app_main()
+  877148.3 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=161 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  877449.6 TESTAPP sleeping 5 s (loop_left=40)
+  882418.8 ESP-ROM:esp32s3-20210327
+  882418.9 Build:Mar 27 2021
+  882419.0 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  882419.1 pro cpu reset by JTAG
+  882419.1 SPIWP:0xee
+  882419.2 mode:DIO, clock div:1
+  882419.2 load:0x3fce2820,len:0x640
+  882419.2 load:0x403c8700,len:0xc84
+  882419.3 load:0x403cb700,len:0x2924
+  882419.3 entry 0x403c8898
+  882620.1 H)��Jj���}хͭ� Calling app_main()
+  882620.3 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=162 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  882871.3 TESTAPP sleeping 5 s (loop_left=39)
+  887888.8 ESP-ROM:esp32s3-20210327
+  887888.9 Build:Mar 27 2021
+  887889.0 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  887889.0 pro cpu reset by JTAG
+  887889.0 SPIWP:0xee
+  887889.0 mode:DIO, clock div:1
+  887939.1 load:0x3fce2820,len:0x640
+  887939.2 load:0x403c8700,len:0xc84
+  887939.2 load:0x403cb700,len:0x2924
+  887939.3 entry 0x403c8898
+  888089.6 H)��Jj���}хͭ� Calling app_main()
+  888089.7 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=163 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  888390.6 TESTAPP sleeping 5 s (loop_left=38)
+  893358.3 ESP-ROM:esp32s3-20210327
+  893358.4 Build:Mar 27 2021
+  893358.4 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  893358.4 pro cpu reset by JTAG
+  893358.5 SPIWP:0xee
+  893358.5 mode:DIO, clock div:1
+  893408.6 load:0x3fce2820,len:0x640
+  893408.7 load:0x403c8700,len:0xc84
+  893408.7 load:0x403cb700,len:0x2924
+  893408.8 entry 0x403c8898
+  893559.1 H)��Jj���}хͭ� Calling app_main()
+  893559.3 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=164 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  893860.0 TESTAPP sleeping 5 s (loop_left=37)
+  898824.2 ESP-ROM:esp32s3-20210327
+  898874.7 Build:Mar 27 2021
+  898875.0 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  898875.0 pro cpu reset by JTAG
+  898875.1 SPIWP:0xee
+  898875.1 mode:DIO, clock div:1
+  898875.1 load:0x3fce2820,len:0x640
+  898875.1 load:0x403c8700,len:0xc84
+  898875.1 load:0x403cb700,len:0x2924
+  898875.2 entry 0x403c8898
+  899025.7 H)��Jj���}хͭ� Calling app_main()
+  899025.9 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=165 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  899326.8 TESTAPP sleeping 5 s (loop_left=36)
+  904291.6 ESP-ROM:esp32s3-20210327
+  904341.9 Build:Mar 27 2021
+  904342.1 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  904342.1 pro cpu reset by JTAG
+  904342.2 SPIWP:0xee
+  904342.2 mode:DIO, clock div:1
+  904342.3 load:0x3fce2820,len:0x640
+  904342.3 load:0x403c8700,len:0xc84
+  904342.3 load:0x403cb700,len:0x2924
+  904342.4 entry 0x403c8898
+  904492.9 H)��Jj���}хͭ� Calling app_main()
+  904493.1 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=166 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  904794.3 TESTAPP sleeping 5 s (loop_left=35)
+  909763.1 ESP-ROM:esp32s3-20210327
+  909813.5 Build:Mar 27 2021
+  909813.6 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  909813.7 pro cpu reset by JTAG
+  909813.7 SPIWP:0xee
+  909813.8 mode:DIO, clock div:1
+  909813.8 load:0x3fce2820,len:0x640
+  909813.8 load:0x403c8700,len:0xc84
+  909813.9 load:0x403cb700,len:0x2924
+  909813.9 entry 0x403c8898
+  909964.6 H)��Jj���}хͭ� Calling app_main()
+  909964.8 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=167 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  910266.0 TESTAPP sleeping 5 s (loop_left=34)
+  915229.0 ESP-ROM:esp32s3-20210327
+  915279.2 Build:Mar 27 2021
+  915279.2 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  915279.3 pro cpu reset by JTAG
+  915279.3 SPIWP:0xee
+  915279.3 mode:DIO, clock div:1
+  915279.3 load:0x3fce2820,len:0x640
+  915279.3 load:0x403c8700,len:0xc84
+  915279.3 load:0x403cb700,len:0x2924
+  915279.4 entry 0x403c8898
+  915429.7 H)��Jj���}хͭ� Calling app_main()
+  915429.8 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=168 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  915730.4 TESTAPP sleeping 5 s (loop_left=33)
+  920744.7 ESP-ROM:esp32s3-20210327
+  920744.9 Build:Mar 27 2021
+  920745.0 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  920745.0 pro cpu reset by JTAG
+  920745.1 SPIWP:0xee
+  920745.1 mode:DIO, clock div:1
+  920745.2 load:0x3fce2820,len:0x640
+  920745.2 load:0x403c8700,len:0xc84
+  920745.3 load:0x403cb700,len:0x2924
+  920745.3 entry 0x403c8898
+  920895.8 H)��Jj���}хͭ� Calling app_main()
+  920896.0 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=169 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  921196.9 TESTAPP sleeping 5 s (loop_left=32)
+  926211.9 ESP-ROM:esp32s3-20210327
+  926212.2 Build:Mar 27 2021
+  926212.3 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  926212.3 pro cpu reset by JTAG
+  926212.4 SPIWP:0xee
+  926212.4 mode:DIO, clock div:1
+  926212.5 load:0x3fce2820,len:0x640
+  926212.5 load:0x403c8700,len:0xc84
+  926212.6 load:0x403cb700,len:0x2924
+  926212.7 entry 0x403c8898
+  926363.1 H)��Jj���}хͭ� Calling app_main()
+  926363.3 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=170 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  926664.4 TESTAPP sleeping 5 s (loop_left=31)
+  931680.2 ESP-ROM:esp32s3-20210327
+  931680.5 Build:Mar 27 2021
+  931680.6 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  931680.7 pro cpu reset by JTAG
+  931680.8 SPIWP:0xee
+  931680.8 mode:DIO, clock div:1
+  931680.9 load:0x3fce2820,len:0x640
+  931681.0 load:0x403c8700,len:0xc84
+  931681.1 load:0x403cb700,len:0x2924
+  931681.1 entry 0x403c8898
+  931831.6 H)��Jj���}хͭ� Calling app_main()
+  931831.8 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=171 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  932132.7 TESTAPP sleeping 5 s (loop_left=30)
+  937147.9 ESP-ROM:esp32s3-20210327
+  937148.1 Build:Mar 27 2021
+  937148.2 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  937148.3 pro cpu reset by JTAG
+  937148.3 SPIWP:0xee
+  937148.4 mode:DIO, clock div:1
+  937148.4 load:0x3fce2820,len:0x640
+  937148.5 load:0x403c8700,len:0xc84
+  937148.5 load:0x403cb700,len:0x2924
+  937148.6 entry 0x403c8898
+  937299.1 H)��Jj���}хͭ� Calling app_main()
+  937349.5 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=172 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  937600.4 TESTAPP sleeping 5 s (loop_left=29)
+  942615.6 ESP-ROM:esp32s3-20210327
+  942615.8 Build:Mar 27 2021
+  942615.9 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  942615.9 pro cpu reset by JTAG
+  942616.0 SPIWP:0xee
+  942617.3 mode:DIO, clock div:1
+  942617.4 load:0x3fce2820,len:0x640
+  942617.4 load:0x403c8700,len:0xc84
+  942617.5 load:0x403cb700,len:0x2924
+  942617.5 entry 0x403c8898
+  942768.0 H)��Jj���}хͭ� Calling app_main()
+  942818.3 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=173 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  943069.2 TESTAPP sleeping 5 s (loop_left=28)
+  948083.6 ESP-ROM:esp32s3-20210327
+  948083.8 Build:Mar 27 2021
+  948083.9 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  948083.9 pro cpu reset by JTAG
+  948085.7 SPIWP:0xee
+  948085.8 mode:DIO, clock div:1
+  948085.8 load:0x3fce2820,len:0x640
+  948085.9 load:0x403c8700,len:0xc84
+  948085.9 load:0x403cb700,len:0x2924
+  948086.0 entry 0x403c8898
+  948236.5 H)��Jj���}хͭ� Calling app_main()
+  948286.8 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=174 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  948537.7 TESTAPP sleeping 5 s (loop_left=27)
+  953552.7 ESP-ROM:esp32s3-20210327
+  953552.8 Build:Mar 27 2021
+  953552.9 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  953553.0 pro cpu reset by JTAG
+  953553.0 SPIWP:0xee
+  953553.1 mode:DIO, clock div:1
+  953553.1 load:0x3fce2820,len:0x640
+  953553.2 load:0x403c8700,len:0xc84
+  953553.3 load:0x403cb700,len:0x2924
+  953553.3 entry 0x403c8898
+  953754.1 H)��Jj���}хͭ� Calling app_main()
+  953754.3 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=175 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  954005.1 TESTAPP sleeping 5 s (loop_left=26)
+  959019.7 ESP-ROM:esp32s3-20210327
+  959019.9 Build:Mar 27 2021
+  959021.4 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  959021.5 pro cpu reset by JTAG
+  959021.5 SPIWP:0xee
+  959021.6 mode:DIO, clock div:1
+  959071.8 load:0x3fce2820,len:0x640
+  959071.9 load:0x403c8700,len:0xc84
+  959071.9 load:0x403cb700,len:0x2924
+  959072.0 entry 0x403c8898
+  959222.5 H)��Jj���}хͭ� Calling app_main()
+  959222.6 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=176 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  959523.5 TESTAPP sleeping 5 s (loop_left=25)
+  964488.2 ESP-ROM:esp32s3-20210327
+  964488.4 Build:Mar 27 2021
+  964488.5 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  964488.6 pro cpu reset by JTAG
+  964488.7 SPIWP:0xee
+  964488.7 mode:DIO, clock div:1
+  964539.0 load:0x3fce2820,len:0x640
+  964539.1 load:0x403c8700,len:0xc84
+  964539.1 load:0x403cb700,len:0x2924
+  964539.2 entry 0x403c8898
+  964689.9 H)��Jj���}хͭ� Calling app_main()
+  964690.1 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=177 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  964991.0 TESTAPP sleeping 5 s (loop_left=24)
+  969953.5 ESP-ROM:esp32s3-20210327
+  970003.6 Build:Mar 27 2021
+  970003.7 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  970003.7 pro cpu reset by JTAG
+  970003.7 SPIWP:0xee
+  970003.8 mode:DIO, clock div:1
+  970003.8 load:0x3fce2820,len:0x640
+  970003.8 load:0x403c8700,len:0xc84
+  970003.8 load:0x403cb700,len:0x2924
+  970003.8 entry 0x403c8898
+  970154.2 H)��Jj���}хͭ� Calling app_main()
+  970154.3 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=178 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  970454.9 TESTAPP sleeping 5 s (loop_left=23)
+  975422.5 ESP-ROM:esp32s3-20210327
+  975472.9 Build:Mar 27 2021
+  975473.1 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  975473.2 pro cpu reset by JTAG
+  975473.3 SPIWP:0xee
+  975473.3 mode:DIO, clock div:1
+  975473.4 load:0x3fce2820,len:0x640
+  975473.4 load:0x403c8700,len:0xc84
+  975473.5 load:0x403cb700,len:0x2924
+  975473.5 entry 0x403c8898
+  975624.2 H)��Jj���}хͭ� Calling app_main()
+  975624.4 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=179 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  975925.7 TESTAPP sleeping 5 s (loop_left=22)
+  980889.1 ESP-ROM:esp32s3-20210327
+  980939.3 Build:Mar 27 2021
+  980939.4 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  980939.4 pro cpu reset by JTAG
+  980939.4 SPIWP:0xee
+  980939.4 mode:DIO, clock div:1
+  980939.5 load:0x3fce2820,len:0x640
+  980939.5 load:0x403c8700,len:0xc84
+  980939.5 load:0x403cb700,len:0x2924
+  980939.5 entry 0x403c8898
+  981089.8 H)��Jj���}хͭ� Calling app_main()
+  981089.9 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=180 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  981390.4 TESTAPP sleeping 5 s (loop_left=21)
+  986400.6 ESP-ROM:esp32s3-20210327
+  986400.7 Build:Mar 27 2021
+  986400.7 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  986400.8 pro cpu reset by JTAG
+  986400.8 SPIWP:0xee
+  986400.8 mode:DIO, clock div:1
+  986400.8 load:0x3fce2820,len:0x640
+  986400.8 load:0x403c8700,len:0xc84
+  986400.8 load:0x403cb700,len:0x2924
+  986400.9 entry 0x403c8898
+  986551.1 H)��Jj���}хͭ� Calling app_main()
+  986551.2 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=181 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  986851.8 TESTAPP sleeping 5 s (loop_left=20)
+  991864.3 ESP-ROM:esp32s3-20210327
+  991864.5 Build:Mar 27 2021
+  991864.6 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  991864.7 pro cpu reset by JTAG
+  991864.7 SPIWP:0xee
+  991864.8 mode:DIO, clock div:1
+  991864.9 load:0x3fce2820,len:0x640
+  991864.9 load:0x403c8700,len:0xc84
+  991865.0 load:0x403cb700,len:0x2924
+  991865.0 entry 0x403c8898
+  992015.5 H)��Jj���}хͭ� Calling app_main()
+  992015.7 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=182 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  992316.6 TESTAPP sleeping 5 s (loop_left=19)
+  997331.3 ESP-ROM:esp32s3-20210327
+  997331.5 Build:Mar 27 2021
+  997331.6 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  997331.7 pro cpu reset by JTAG
+  997331.7 SPIWP:0xee
+  997331.8 mode:DIO, clock div:1
+  997331.9 load:0x3fce2820,len:0x640
+  997331.9 load:0x403c8700,len:0xc84
+  997332.0 load:0x403cb700,len:0x2924
+  997332.1 entry 0x403c8898
+  997482.6 H)��Jj���}хͭ� Calling app_main()
+  997482.7 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=183 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+  997784.0 TESTAPP sleeping 5 s (loop_left=18)
+ 1002799.3 ESP-ROM:esp32s3-20210327
+ 1002799.6 Build:Mar 27 2021
+ 1002799.6 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+ 1002799.7 pro cpu reset by JTAG
+ 1002799.8 SPIWP:0xee
+ 1002799.8 mode:DIO, clock div:1
+ 1002799.9 load:0x3fce2820,len:0x640
+ 1002799.9 load:0x403c8700,len:0xc84
+ 1002800.0 load:0x403cb700,len:0x2924
+ 1002800.1 entry 0x403c8898
+ 1002950.6 H)��Jj���}хͭ� Calling app_main()
+ 1003001.1 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=184 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+ 1003252.0 TESTAPP sleeping 5 s (loop_left=17)
+ 1008272.4 ESP-ROM:esp32s3-20210327
+ 1008272.6 Build:Mar 27 2021
+ 1008272.6 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+ 1008272.7 pro cpu reset by JTAG
+ 1008272.8 SPIWP:0xee
+ 1008272.8 mode:DIO, clock div:1
+ 1008272.9 load:0x3fce2820,len:0x640
+ 1008273.0 load:0x403c8700,len:0xc84
+ 1008273.0 load:0x403cb700,len:0x2924
+ 1008273.1 entry 0x403c8898
+ 1008423.8 H)��Jj���}хͭ� Calling app_main()
+ 1008474.2 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=185 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+ 1008725.2 TESTAPP sleeping 5 s (loop_left=16)
+ 1013740.0 ESP-ROM:esp32s3-20210327
+ 1013740.1 Build:Mar 27 2021
+ 1013740.1 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+ 1013740.1 pro cpu reset by JTAG
+ 1013740.2 SPIWP:0xee
+ 1013740.2 mode:DIO, clock div:1
+ 1013740.2 load:0x3fce2820,len:0x640
+ 1013740.2 load:0x403c8700,len:0xc84
+ 1013740.2 load:0x403cb700,len:0x2924
+ 1013740.2 entry 0x403c8898
+ 1013890.6 H)��Jj���}хͭ� Calling app_main()
+ 1013940.8 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=186 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+ 1014191.6 TESTAPP sleeping 5 s (loop_left=15)
+ 1019203.3 ESP-ROM:esp32s3-20210327
+ 1019203.4 Build:Mar 27 2021
+ 1019203.5 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+ 1019203.5 pro cpu reset by JTAG
+ 1019203.5 SPIWP:0xee
+ 1019203.5 mode:DIO, clock div:1
+ 1019253.6 load:0x3fce2820,len:0x640
+ 1019253.7 load:0x403c8700,len:0xc84
+ 1019253.7 load:0x403cb700,len:0x2924
+ 1019253.7 entry 0x403c8898
+ 1019404.0 H)��Jj���}хͭ� Calling app_main()
+ 1019404.1 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=187 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+ 1019704.8 TESTAPP sleeping 5 s (loop_left=14)
+ 1024669.7 ESP-ROM:esp32s3-20210327
+ 1024669.9 Build:Mar 27 2021
+ 1024670.0 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+ 1024670.1 pro cpu reset by JTAG
+ 1024670.1 SPIWP:0xee
+ 1024670.2 mode:DIO, clock div:1
+ 1024720.5 load:0x3fce2820,len:0x640
+ 1024720.6 load:0x403c8700,len:0xc84
+ 1024720.6 load:0x403cb700,len:0x2924
+ 1024720.7 entry 0x403c8898
+ 1024871.2 H)��Jj���}хͭ� Calling app_main()
+ 1024871.4 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=188 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+ 1025172.4 TESTAPP sleeping 5 s (loop_left=13)
+ 1030136.4 ESP-ROM:esp32s3-20210327
+ 1030186.8 Build:Mar 27 2021
+ 1030186.9 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+ 1030186.9 pro cpu reset by JTAG
+ 1030187.0 SPIWP:0xee
+ 1030187.0 mode:DIO, clock div:1
+ 1030187.1 load:0x3fce2820,len:0x640
+ 1030187.2 load:0x403c8700,len:0xc84
+ 1030187.2 load:0x403cb700,len:0x2924
+ 1030187.3 entry 0x403c8898
+ 1030337.9 H)��Jj���}хͭ� Calling app_main()
+ 1030338.1 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=189 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+ 1030639.1 TESTAPP sleeping 5 s (loop_left=12)
+ 1035604.3 ESP-ROM:esp32s3-20210327
+ 1035654.8 Build:Mar 27 2021
+ 1035654.9 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+ 1035655.0 pro cpu reset by JTAG
+ 1035655.1 SPIWP:0xee
+ 1035655.1 mode:DIO, clock div:1
+ 1035655.3 load:0x3fce2820,len:0x640
+ 1035655.3 load:0x403c8700,len:0xc84
+ 1035655.4 load:0x403cb700,len:0x2924
+ 1035655.4 entry 0x403c8898
+ 1035805.9 H)��Jj���}хͭ� Calling app_main()
+ 1035806.1 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=190 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+ 1036107.2 TESTAPP sleeping 5 s (loop_left=11)
+ 1041072.9 ESP-ROM:esp32s3-20210327
+ 1041123.3 Build:Mar 27 2021
+ 1041123.4 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+ 1041123.5 pro cpu reset by JTAG
+ 1041123.5 SPIWP:0xee
+ 1041123.6 mode:DIO, clock div:1
+ 1041123.6 load:0x3fce2820,len:0x640
+ 1041123.7 load:0x403c8700,len:0xc84
+ 1041123.8 load:0x403cb700,len:0x2924
+ 1041123.8 entry 0x403c8898
+ 1041274.3 H)��Jj���}хͭ� Calling app_main()
+ 1041274.4 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=191 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+ 1041575.4 TESTAPP sleeping 5 s (loop_left=10)
+ 1046540.7 ESP-ROM:esp32s3-20210327
+ 1046591.0 Build:Mar 27 2021
+ 1046591.2 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+ 1046591.2 pro cpu reset by JTAG
+ 1046591.3 SPIWP:0xee
+ 1046591.3 mode:DIO, clock div:1
+ 1046591.4 load:0x3fce2820,len:0x640
+ 1046591.5 load:0x403c8700,len:0xc84
+ 1046591.5 load:0x403cb700,len:0x2924
+ 1046591.6 entry 0x403c8898
+ 1046742.2 H)��Jj���}хͭ� Calling app_main()
+ 1046742.4 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=192 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+ 1047043.4 TESTAPP sleeping 5 s (loop_left=9)
+ 1052011.8 ESP-ROM:esp32s3-20210327
+ 1052062.2 Build:Mar 27 2021
+ 1052062.4 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+ 1052062.4 pro cpu reset by JTAG
+ 1052062.5 SPIWP:0xee
+ 1052062.5 mode:DIO, clock div:1
+ 1052062.6 load:0x3fce2820,len:0x640
+ 1052062.6 load:0x403c8700,len:0xc84
+ 1052062.7 load:0x403cb700,len:0x2924
+ 1052062.8 entry 0x403c8898
+ 1052213.2 H)��Jj���}хͭ� Calling app_main()
+ 1052213.4 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=193 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+ 1052514.5 TESTAPP sleeping 5 s (loop_left=8)
+ 1057531.5 ESP-ROM:esp32s3-20210327
+ 1057531.7 Build:Mar 27 2021
+ 1057531.7 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+ 1057531.8 pro cpu reset by JTAG
+ 1057531.8 SPIWP:0xee
+ 1057531.9 mode:DIO, clock div:1
+ 1057531.9 load:0x3fce2820,len:0x640
+ 1057533.1 load:0x403c8700,len:0xc84
+ 1057533.2 load:0x403cb700,len:0x2924
+ 1057533.3 entry 0x403c8898
+ 1057683.8 H)��Jj���}хͭ� Calling app_main()
+ 1057684.0 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=194 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+ 1057984.9 TESTAPP sleeping 5 s (loop_left=7)
+ 1063002.5 ESP-ROM:esp32s3-20210327
+ 1063002.7 Build:Mar 27 2021
+ 1063002.8 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+ 1063002.9 pro cpu reset by JTAG
+ 1063002.9 SPIWP:0xee
+ 1063003.0 mode:DIO, clock div:1
+ 1063003.0 load:0x3fce2820,len:0x640
+ 1063003.1 load:0x403c8700,len:0xc84
+ 1063003.1 load:0x403cb700,len:0x2924
+ 1063003.2 entry 0x403c8898
+ 1063153.8 H)��Jj���}хͭ� Calling app_main()
+ 1063154.0 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=195 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+ 1063455.2 TESTAPP sleeping 5 s (loop_left=6)
+ 1068468.5 ESP-ROM:esp32s3-20210327
+ 1068468.6 Build:Mar 27 2021
+ 1068468.7 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+ 1068468.7 pro cpu reset by JTAG
+ 1068468.8 SPIWP:0xee
+ 1068468.8 mode:DIO, clock div:1
+ 1068468.8 load:0x3fce2820,len:0x640
+ 1068468.8 load:0x403c8700,len:0xc84
+ 1068468.9 load:0x403cb700,len:0x2924
+ 1068468.9 entry 0x403c8898
+ 1068619.3 H)��Jj���}хͭ� Calling app_main()
+ 1068619.4 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=196 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+ 1068920.4 TESTAPP sleeping 5 s (loop_left=5)
+ 1073930.7 ESP-ROM:esp32s3-20210327
+ 1073930.8 Build:Mar 27 2021
+ 1073930.8 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+ 1073930.8 pro cpu reset by JTAG
+ 1073930.9 SPIWP:0xee
+ 1073930.9 mode:DIO, clock div:1
+ 1073930.9 load:0x3fce2820,len:0x640
+ 1073930.9 load:0x403c8700,len:0xc84
+ 1073930.9 load:0x403cb700,len:0x2924
+ 1073931.0 entry 0x403c8898
+ 1074131.4 H)��Jj���}хͭ� Calling app_main()
+ 1074131.5 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=197 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+ 1074382.2 TESTAPP sleeping 5 s (loop_left=4)
+ 1079399.2 ESP-ROM:esp32s3-20210327
+ 1079399.5 Build:Mar 27 2021
+ 1079399.5 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+ 1079399.6 pro cpu reset by JTAG
+ 1079399.7 SPIWP:0xee
+ 1079399.7 mode:DIO, clock div:1
+ 1079449.9 load:0x3fce2820,len:0x640
+ 1079450.0 load:0x403c8700,len:0xc84
+ 1079450.1 load:0x403cb700,len:0x2924
+ 1079450.1 entry 0x403c8898
+ 1079600.6 H)��Jj���}хͭ� Calling app_main()
+ 1079600.8 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=198 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+ 1079901.7 TESTAPP sleeping 5 s (loop_left=3)
+ 1084871.3 ESP-ROM:esp32s3-20210327
+ 1084871.4 Build:Mar 27 2021
+ 1084871.5 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+ 1084871.6 pro cpu reset by JTAG
+ 1084871.6 SPIWP:0xee
+ 1084871.7 mode:DIO, clock div:1
+ 1084921.8 load:0x3fce2820,len:0x640
+ 1084921.9 load:0x403c8700,len:0xc84
+ 1084922.0 load:0x403cb700,len:0x2924
+ 1084922.1 entry 0x403c8898
+ 1085072.5 H)��Jj���}хͭ� Calling app_main()
+ 1085072.7 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=199 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+ 1085373.6 TESTAPP sleeping 5 s (loop_left=2)
+ 1090338.4 ESP-ROM:esp32s3-20210327
+ 1090338.6 Build:Mar 27 2021
+ 1090338.6 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+ 1090338.7 pro cpu reset by JTAG
+ 1090338.7 SPIWP:0xee
+ 1090338.8 mode:DIO, clock div:1
+ 1090389.0 load:0x3fce2820,len:0x640
+ 1090389.1 load:0x403c8700,len:0xc84
+ 1090389.2 load:0x403cb700,len:0x2924
+ 1090389.3 entry 0x403c8898
+ 1090539.7 H)��Jj���}хͭ� Calling app_main()
+ 1090539.9 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=200 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+ 1090841.0 TESTAPP sleeping 5 s (loop_left=1)
+ 1095806.2 ESP-ROM:esp32s3-20210327
+ 1095806.4 Build:Mar 27 2021
+ 1095806.5 rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+ 1095806.6 pro cpu reset by JTAG
+ 1095806.6 SPIWP:0xee
+ 1095806.7 mode:DIO, clock div:1
+ 1095856.9 load:0x3fce2820,len:0x640
+ 1095857.0 load:0x403c8700,len:0xc84
+ 1095857.1 load:0x403cb700,len:0x2924
+ 1095857.1 entry 0x403c8898
+ 1096007.6 H)��Jj���}хͭ� Calling app_main()
+ 1096007.8 TESTAPP app=A ver=1 big=0 variant=normal slot=A addr=0x10a510 boot=1 rtc=201 reset=DEEPSLEEP wake=4 state=VALID seq=1 active=A fallback=B tries_used=0/3 sector=0 t_app_main_ms=173
+ 1096308.8 TESTAPP sleep loop done rtc=201
+ 1096309.0 TESTAPP ready (i r s L c v t x u z P)

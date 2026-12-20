@@ -16,10 +16,10 @@ I (44) boot.esp32s3: Boot SPI Speed : 80MHz
 I (48) boot.esp32s3: SPI Mode       : QIO
 I (52) boot.esp32s3: SPI Flash Size : 16MB
 I (56) boot: Enabling RNG early entropy source...
-I (60) pldr: Picco A/B loader stage 2, built Dec 19 2026 05:23:16
+I (60) pldr: Picco A/B loader stage 2, built Dec 20 2026 07:33:17
 I (66) pldr: record seq=1 sector=0 active=B state=TRIAL fallback=A tries=0/3
 W (93) pldr: slot B: image does not verify (SHA-256 mismatch)
-W (94) pldr: falling back to copy A
+W (93) pldr: falling back to copy A
 I (114) pldr: slot A: SHA-256 ok, 254608 bytes
 I (115) pldr: wrote record seq=2 active=A state=VALID to sector 1: ok
 I (116) pldr: booting copy A at 0x100000

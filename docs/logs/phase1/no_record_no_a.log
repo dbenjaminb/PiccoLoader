@@ -16,7 +16,7 @@ I (44) boot.esp32s3: Boot SPI Speed : 80MHz
 I (48) boot.esp32s3: SPI Mode       : QIO
 I (52) boot.esp32s3: SPI Flash Size : 16MB
 I (56) boot: Enabling RNG early entropy source...
-I (60) pldr: Picco A/B loader stage 2, built Dec 19 2026 05:23:16
+I (60) pldr: Picco A/B loader stage 2, built Dec 20 2026 07:33:17
 W (66) pldr: no valid boot-state record
 W (70) pldr: slot A: quick check failed (magic)
 I (74) pldr: booting copy B at 0x820000
