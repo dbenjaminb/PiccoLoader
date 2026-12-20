@@ -207,7 +207,7 @@ the record layout with `static_assert`s, and its host tests check its records ag
 `tools/mkstate.py`'s.
 
 **Status (2026-12-20):** changes 1–9 are done, reviewed and merged into the fork's `develop`
-(PR #4 for 1–5, PR #5 for 6–9); work continues on the branch `picco-ota`. All are host-tested
+(PR #4 for 1–5, PR #5 for 6–9, PR #6 for the 2.1.0-ab.3 version and docs); work continues on `develop`. All are host-tested
 where testable and built for the Picco; GitHub CI builds the Picco on every push. The fork's
 first release, [`2.1.0-ab.1`](https://github.com/dbenjaminb/crosspoint-reader-picco-ota/releases/tag/2.1.0-ab.1)
 (marked experimental), carries the Picco image `crosspoint-2.1.0-ab.1-picco.bin`; the latest,
