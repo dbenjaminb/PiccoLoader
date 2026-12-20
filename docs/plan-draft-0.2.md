@@ -279,9 +279,11 @@ loader and for the boot-state record (`common/boot_state/include/boot_state.h`);
 the record layout with `static_assert`s, and its host tests check its records against
 `tools/mkstate.py`'s.
 
-**Status (2026-12-19):** changes 1 and 2 are committed on the fork's `feat/picco-ab-updates`
-(PR #4) and change 3 is in progress. All are host-tested and built for the Picco; none is tested
-on hardware yet (that is phase 6 on the dev board, then phase 7 on the Picco).
+**Status (2026-12-19):** changes 1–6 are done: 1–5 merged into the fork's `develop` (PR #4),
+6 on its working branch `picco-ota`, where the remaining changes (7–9) are made; change 9 is
+in review. All are host-tested where testable and built for the Picco; GitHub CI builds the
+Picco on every push to `picco-ota`. None is tested on hardware yet (that is phase 6 on the dev
+board, then phase 7 on the Picco).
 
 What the firmware does, in short:
 
@@ -302,11 +304,15 @@ What the firmware does, in short:
    copy, the image's `len` and `sha256`) and restart. otadata is never touched.
 4. **Confirm** once the first screen is shown (not after a crash), and before any deep sleep:
    otherwise each wake uses up a trial try and runs a full SHA-256.
-5. Later changes: show the update actions under the loader; refuse images without an
-   "A/B-capable" marker; Wi-Fi updates download to the SD card and use the SD path, from the
-   fork's own releases (upstream builds have no confirm step, so they would roll back);
-   *About* shows the running copy; the version check orders pre-release suffixes
-   (`2.1.0-ab.1` < `2.1.0-ab.2` < `2.1.0`).
+5. **Show the SD update** in Settings when the loader is present (never without it). Before the
+   long file check it refuses while the running copy is still on trial ("Restart the device,
+   then try again").
+6. **Refuse images without the A/B marker** (`CROSSPOINT-AB-V1:picco;`, carried by every Picco
+   build of the fork): an upstream build has no confirm step and would roll back after three
+   starts, so it is refused before anything is written.
+7. Still to come: Wi-Fi updates download to the SD card and use the SD path, from the fork's
+   own releases; *About* shows the running copy; the version check orders pre-release
+   suffixes (`2.1.0-ab.1` < `2.1.0-ab.2` < `2.1.0`; in review).
 
 CrossPoint's normal USB upload and web installer write at 0xE0000, which replaces the loader
 with a plain install: a safe way back (section 8.3), but it ends A/B updates.
@@ -436,7 +442,7 @@ toggle is needed.
 | Boox bootloader behaviour | Its image checks, watchdog and side effects decide what the loader must handle | **Mostly settled.** IDF 5.5.4; no boot log (logging compiled out); fully verifies the image at 0xE0000 every boot; needs DROM + IROM segments and an app descriptor; releases UART0's pins; switches flash to QIO. Learned by testing on the dev board, which runs this exact bootloader |
 | Bootloader watchdog | If the RTC watchdog is still running, a slow loader could be reset mid-boot | **Settled.** Stage 2's `bootloader_init()` re-arms it; the longest step, the full SHA-256 of a 5.25 MB image, takes about 0.4 s |
 | Protected-write check | The prebuilt core aborts on writes inside the running partition | **Implemented in the fork** (change 2): link-time wrap of `esp_partition_main_flash_region_safe`, allowing only the inactive copy and the boot state under the loader. Not yet tested on hardware |
-| Update source | Upstream builds can't confirm a trial, so they roll back | **Decided:** Picco builds update from the fork's releases and refuse images without an A/B marker (fork changes 6, 7) |
+| Update source | Upstream builds can't confirm a trial, so they roll back | **Decided:** Picco builds update from the fork's releases (fork change 7, to do) and refuse images without the A/B marker (change 6, **implemented**, not yet tested on hardware) |
 | Version scheme | CrossPoint's version check can't order pre-release suffixes (`2.1.0-ab.1` = `2.1.0-ab.2`) | **Decided:** extend the check to order pre-release suffixes (fork change 9) |
 | RAM window | Stage 2 must never overlap CrossPoint's segments | **Settled for v5.5.5.** Linked with IDF's own script; IDF checks overlaps at runtime. Re-check whenever CrossPoint moves to a new ESP-IDF version |
 | Image growth | A copy is limited to 7.125 MiB | `tools/mkflash.sh` fails above 7 MiB; CrossPoint's Picco build should fail there too |
