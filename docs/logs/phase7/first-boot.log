@@ -1,0 +1,56 @@
+[   0.121] --- reset via RTS
+[   0.149] --- opened /dev/ttyACM0 ID_MODEL_ID=1001
+[   0.449] [281] [INF] [INPUT] Picco touch power-on acknowledged
+[   0.450] [298] [INF] [INPUT] Picco touch reports up to 2 contacts
+[   0.450] [300] [INF] [PWR] Charger configured
+[   0.450] [302] [INF] [GYR] SDK IMU initialized
+[   0.450] [302] [INF] [CLK] SDK RTC found[302] [INF] [MAIN] Device: picco
+[   0.650] [534] [SD] SDMMC card mounted
+[   0.750] [622] [INF] [CLK] RTC clock read: 2026-12-20 09:43
+[   0.750] [625] [INF] [LIGHT] Frontlight up: 54% warm=35% off
+[   0.850] [727] [EPD] Picco CMD 0x70 reply 07 01 01
+[   0.850] [727] [EPD] Picco panel SE0400NQW47, ID FF FF FF FF FF FF FF FF FF FF
+[   0.951] [858]   Wait complete:  SSD2677 reset (100 ms)
+[   1.051] [969]   Wait complete:  SSD2677 init (100 ms)
+[   1.251] [1114]   Wait complete:  SSD2677 power on (89 ms)
+[   1.652] [1540]   Wait complete: refresh (425 ms)
+[   1.853] [1690]   Wait complete:  SSD2677 power off (150 ms)
+[   1.953] [1829]   Wait complete:  SSD2677 power on (90 ms)
+[   2.354] [2255]   Wait complete: refresh (426 ms)
+[   2.554] [2405]   Wait complete:  SSD2677 power off (150 ms)
+[   2.554] [2445] [HOME] Failed to open file for reading: /.crosspoint/epub_<id>/thumb_218.bmp
+[   2.855] [2699]   Wait complete:  SSD2677 power on (90 ms)
+[   3.155] [3045]   Wait complete: refresh (345 ms)
+[   3.356] [3195]   Wait complete:  SSD2677 power off (150 ms)
+[  10.175] [10060] [INF] [MEM] Free: 154760 bytes, Total: 256932 bytes, Min Free: 151164 bytes, MaxAlloc: 106484 bytes
+[  10.175] [10061] [INF] [MEM] PSRAM: Free: 7512544 bytes, Total: 8388608 bytes, Min Free: 7512544 bytes, MaxAlloc: 7471092 bytes
+[  20.205] [20105] [INF] [MEM] Free: 154760 bytes, Total: 256932 bytes, Min Free: 151164 bytes, MaxAlloc: 106484 bytes
+[  20.206] [20106] [INF] [MEM] PSRAM: Free: 7512544 bytes, Total: 8388608 bytes, Min Free: 7512544 bytes, MaxAlloc: 7471092 bytes
+[  28.530] [28448]   Wait complete:  SSD2677 power on (90 ms)
+[  28.931] [28794]   Wait complete: refresh (345 ms)
+[  29.032] [28935]   Wait complete:  SSD2677 power off (141 ms)
+[  29.834] [29672]   Wait complete:  SSD2677 power on (90 ms)
+[  29.934] [29830]   Wait complete: refresh (158 ms)
+[  30.235] [30113] [INF] [MEM] Free: 158512 bytes, Total: 256932 bytes, Min Free: 150456 bytes, MaxAlloc: 114676 bytes
+[  30.235] [30114] [INF] [MEM] PSRAM: Free: 7566820 bytes, Total: 8388608 bytes, Min Free: 7512544 bytes, MaxAlloc: 7471092 bytes
+[  31.339] [31266]   Wait complete: refresh (148 ms)
+[  31.840] [31734]   Wait complete: refresh (336 ms)
+[  32.041] [31884]   Wait complete:  SSD2677 power off (150 ms)
+[  34.348] [34214]   Wait complete:  SSD2677 power on (89 ms)
+[  34.649] [34560]   Wait complete: refresh (345 ms)
+[  34.850] [34701]   Wait complete:  SSD2677 power off (141 ms)
+[  35.954] [35823]   Wait complete:  SSD2677 power on (90 ms)
+[  36.255] [36169]   Wait complete: refresh (345 ms)
+[  36.455] [36319]   Wait complete:  SSD2677 power off (149 ms)
+[  38.862] [38716] [INF] [FW] SdFirmwareUpdateActivity build=Dec 20 2026 13:31:31 recovery=0
+[  39.063] [38895]   Wait complete:  SSD2677 power on (90 ms)
+[  39.364] [39241]   Wait complete: refresh (345 ms)
+[  39.464] [39391]   Wait complete:  SSD2677 power off (150 ms)
+[  40.267] [40120] [INF] [MEM] Free: 158512 bytes, Total: 256932 bytes, Min Free: 150456 bytes, MaxAlloc: 114676 bytes
+[  40.267] [40120] [INF] [MEM] PSRAM: Free: 7566820 bytes, Total: 8388608 bytes, Min Free: 7512544 bytes, MaxAlloc: 7471092 bytes
+[  40.367] [40253]   Wait complete:  SSD2677 power on (89 ms)
+[  40.768] [40599]   Wait complete: refresh (345 ms)
+[  40.869] [40749]   Wait complete:  SSD2677 power off (150 ms)
+[  41.170] [41017]   Wait complete:  SSD2677 power on (90 ms)
+[  41.471] [41363]   Wait complete: refresh (345 ms)
+[  41.672] [41513]   Wait complete:  SSD2677 power off (150 ms)

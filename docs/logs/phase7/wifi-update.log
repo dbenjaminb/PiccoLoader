@@ -1,0 +1,142 @@
+[   0.033] --- opened /dev/ttyACM0 ID_MODEL_ID=1001
+[   0.234] [13769]   Wait complete:  SSD2677 power on (90 ms)
+[   0.534] [14115]   Wait complete: refresh (345 ms)
+[   0.735] [14265]   Wait complete:  SSD2677 power off (150 ms)
+[   1.837] [15437]   Wait complete:  SSD2677 power on (91 ms)
+[   2.238] [15783]   Wait complete: refresh (346 ms)
+[   2.338] [15933]   Wait complete:  SSD2677 power off (150 ms)
+[   5.750] [19340] [PHTP] Failed to open file for reading: /<book>.epub.meta.json
+[   5.950] [SecureClient] wolfSSL_connect failed (auto): -313
+[   5.950] [SecureClient] retrying with TLS 1.2-only handshake
+[  10.558] [SecureClient] handshake ok (tls1.2): TLSv1.2 / TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256 in 4635 ms
+[  10.758] [24365]   Wait complete:  SSD2677 power on (90 ms)
+[  10.958] [24523]   Wait complete: refresh (157 ms)
+[  11.259] [SecureClient] handshake ok (auto): TLSv1.3 / TLS_AES_128_GCM_SHA256 in 306 ms
+[  11.759] [25329] [INF] [MEM] Free: 105212 bytes, Total: 256932 bytes, Min Free: 68596 bytes, MaxAlloc: 47092 bytes
+[  11.759] [25329] [INF] [MEM] PSRAM: Free: 7562184 bytes, Total: 8388608 bytes, Min Free: 7512544 bytes, MaxAlloc: 7471092 bytes
+[  11.960] [25546]   Wait complete: refresh (148 ms)
+[  13.262] [26858]   Wait complete: refresh (147 ms)
+[  14.063] [SecureClient] handshake ok (auto): TLSv1.3 / TLS_AES_128_GCM_SHA256 in 314 ms
+[  14.565] [SecureClient] handshake ok (auto): TLSv1.3 / TLS_AES_128_GCM_SHA256 in 154 ms
+[  16.770] [30364]   Wait complete: refresh (148 ms)
+[  18.674] [32278]   Wait complete: refresh (148 ms)
+[  20.578] [34198]   Wait complete: refresh (148 ms)
+[  22.683] [36242]   Wait complete: refresh (148 ms)
+[  24.988] [38589]   Wait complete: refresh (148 ms)
+[  26.892] [40512]   Wait complete: refresh (148 ms)
+[  28.797] [42399]   Wait complete: refresh (148 ms)
+[  30.801] [44419]   Wait complete: refresh (148 ms)
+[  33.107] [46646]   Wait complete: refresh (147 ms)
+[  35.011] [48584]   Wait complete: refresh (148 ms)
+[  37.015] [50600]   Wait complete: refresh (148 ms)
+[  39.020] [52563]   Wait complete: refresh (148 ms)
+[  40.925] [54511]   Wait complete: refresh (148 ms)
+[  42.929] [56469]   Wait complete: refresh (148 ms)
+[  44.733] [58286]   Wait complete: refresh (148 ms)
+[  46.637] [60170]   Wait complete: refresh (148 ms)
+[  48.542] [62073]   Wait complete: refresh (147 ms)
+[  50.446] [64064]   Wait complete: refresh (148 ms)
+[  52.550] [66105]   Wait complete: refresh (148 ms)
+[  54.655] [68198]   Wait complete: refresh (148 ms)
+[  56.459] [70079]   Wait complete: refresh (148 ms)
+[  58.564] [72121]   Wait complete: refresh (148 ms)
+[  60.468] [74021]   Wait complete: refresh (148 ms)
+[  62.574] [76141]   Wait complete: refresh (148 ms)
+[  64.578] [78150]   Wait complete: refresh (148 ms)
+[  66.282] [79824] [INF] [FLASH] src=/.crosspoint/tmp/firmware-update.bin size=5367984 -> copy A @0x100000 (running B)
+[  68.087] [81652]   Wait complete: refresh (291 ms)
+[  69.089] [82653]   Wait complete: refresh (267 ms)
+[  70.091] [83655]   Wait complete: refresh (211 ms)
+[  71.094] [84683]   Wait complete: refresh (189 ms)
+[  72.497] [86056]   Wait complete: refresh (279 ms)
+[  73.499] [87061]   Wait complete: refresh (260 ms)
+[  74.502] [88092]   Wait complete: refresh (223 ms)
+[  75.504] [89113]   Wait complete: refresh (173 ms)
+[  76.907] [90479]   Wait complete: refresh (278 ms)
+[  77.910] [91492]   Wait complete: refresh (233 ms)
+[  79.212] [92837]   Wait complete: refresh (301 ms)
+[  80.315] [93872]   Wait complete: refresh (307 ms)
+[  81.317] [94889]   Wait complete: refresh (272 ms)
+[  82.320] [95924]   Wait complete: refresh (240 ms)
+[  83.522] [97109]   Wait complete: refresh (152 ms)
+[  84.725] [98309]   Wait complete: refresh (262 ms)
+[  85.728] [99341]   Wait complete: refresh (254 ms)
+[  86.830] [100371]   Wait complete: refresh (205 ms)
+[  88.133] [101740]   Wait complete: refresh (317 ms)
+[  89.135] [102759]   Wait complete: refresh (246 ms)
+[  90.137] [103758]   Wait complete: refresh (226 ms)
+[  91.340] [104929]   Wait complete: refresh (149 ms)
+[  92.543] [106115]   Wait complete: refresh (307 ms)
+[  93.545] [107133]   Wait complete: refresh (215 ms)
+[  94.347] [107931]   Wait complete: refresh (148 ms)
+[  94.848] [108433] [INF] [PLDR] wrote seq=4 active=0 state=2 fallback=1 to sector 1
+[  94.849] [108433] [INF] [FLASH] copy A written and verified; it boots on trial after restart
+[  94.849] [108448] [INF] [OTA] Update completed
+[  95.049] [108655]   Wait complete: refresh (147 ms)
+[  98.055] [111661] [INF] [MEM] Free: 105592 bytes, Total: 256932 bytes, Min Free: 68596 bytes, MaxAlloc: 47092 bytes
+[  98.055] [111661] [INF] [MEM] PSRAM: Free: 7562184 bytes, Total: 8388608 bytes, Min Free: 7512544 bytes, MaxAlloc: 7471092 bytes
+[  98.156] ESP-ROM:esp32s3-20210327
+[  98.156] Build:Mar 27 2021
+[  98.156] rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+[  98.156] Saved PC:0x403808c6
+[  98.156] SPIWP:0xee
+[  98.156] mode:DIO, clock div:1
+[  98.156] load:0x3fce2820,len:0x640
+[  98.156] load:0x403c8700,len:0xc84
+[  98.156] load:0x403cb700,len:0x2924
+[  98.156] entry 0x403c8898
+[  98.658] E (43) gpio: gpio_isr_handler_remove(576): GPIO isr service is not installed, call gpio_install_isr_service() first
+[  98.858] [281] [INF] [INPUT] Picco touch power-on acknowledged
+[  98.859] [298] [INF] [INPUT] Picco touch reports up to 2 contacts
+[  98.859] [300] [INF] [PWR] Charger configured
+[  98.859] [302] [INF] [GYR] SDK IMU initialized
+[  98.859] [302] [INF] [CLK] SDK RTC found[302] [INF] [MAIN] Device: picco
+[  98.959] [369] [SD] SDMMC card mounted
+[  99.059] [456] [INF] [CLK] RTC clock read: 2026-12-20 10:44
+[  99.059] [458] [INF] [LIGHT] Frontlight up: 54% warm=35% off
+[  99.159] [561] [EPD] Picco CMD 0x70 reply 07 01 01
+[  99.160] [561] [EPD] Picco panel SE0400NQW47, ID FF FF FF FF FF FF FF FF FF FF
+[  99.260] [692]   Wait complete:  SSD2677 reset (100 ms)
+[  99.360] [803]   Wait complete:  SSD2677 init (100 ms)
+[  99.561] [949]   Wait complete:  SSD2677 power on (90 ms)
+[  99.962] [1375]   Wait complete: refresh (425 ms)
+[ 100.162] [1525]   Wait complete:  SSD2677 power off (150 ms)
+[ 100.263] [1664]   Wait complete:  SSD2677 power on (90 ms)
+[ 100.664] [2090]   Wait complete: refresh (426 ms)
+[ 100.864] [2240]   Wait complete:  SSD2677 power off (150 ms)
+[ 100.864] [2281] [HOME] Failed to open file for reading: /.crosspoint/epub_<id>/thumb_218.bmp
+[ 101.165] [2536]   Wait complete:  SSD2677 power on (90 ms)
+[ 101.466] [2882]   Wait complete: refresh (345 ms)
+[ 101.666] [3032]   Wait complete:  SSD2677 power off (150 ms)
+[ 101.666] [3085] [INF] [PLDR] wrote seq=5 active=0 state=1 fallback=1 to sector 0
+[ 101.666] [3085] [INF] [PLDR] copy A confirmed (seq=5)
+[ 104.673] [6022]   Wait complete:  SSD2677 power on (89 ms)
+[ 104.976] [6368]   Wait complete: refresh (345 ms)
+[ 105.076] [6518]   Wait complete:  SSD2677 power off (150 ms)
+[ 106.981] [8346]   Wait complete:  SSD2677 power on (90 ms)
+[ 107.081] [8504]   Wait complete: refresh (157 ms)
+[ 108.183] [9541]   Wait complete: refresh (148 ms)
+[ 108.584] [10006] [INF] [MEM] Free: 155920 bytes, Total: 256932 bytes, Min Free: 151464 bytes, MaxAlloc: 110580 bytes
+[ 108.585] [10007] [INF] [MEM] PSRAM: Free: 7566820 bytes, Total: 8388608 bytes, Min Free: 7512544 bytes, MaxAlloc: 7471092 bytes
+[ 108.585] [10008]   Wait complete: refresh (336 ms)
+[ 108.785] [10157]   Wait complete:  SSD2677 power off (149 ms)
+[ 118.606] [20011] [INF] [MEM] Free: 155920 bytes, Total: 256932 bytes, Min Free: 151464 bytes, MaxAlloc: 110580 bytes
+[ 118.606] [20012] [INF] [MEM] PSRAM: Free: 7566820 bytes, Total: 8388608 bytes, Min Free: 7512544 bytes, MaxAlloc: 7471092 bytes
+[ 128.629] [30047] [INF] [MEM] Free: 155920 bytes, Total: 256932 bytes, Min Free: 151464 bytes, MaxAlloc: 110580 bytes
+[ 128.629] [30048] [INF] [MEM] PSRAM: Free: 7566820 bytes, Total: 8388608 bytes, Min Free: 7512544 bytes, MaxAlloc: 7471092 bytes
+[ 138.648] [40083] [INF] [MEM] Free: 155920 bytes, Total: 256932 bytes, Min Free: 151464 bytes, MaxAlloc: 110580 bytes
+[ 138.649] [40084] [INF] [MEM] PSRAM: Free: 7566820 bytes, Total: 8388608 bytes, Min Free: 7512544 bytes, MaxAlloc: 7471092 bytes
+[ 148.768] [50119] [INF] [MEM] Free: 155920 bytes, Total: 256932 bytes, Min Free: 151464 bytes, MaxAlloc: 110580 bytes
+[ 148.768] [50120] [INF] [MEM] PSRAM: Free: 7566820 bytes, Total: 8388608 bytes, Min Free: 7512544 bytes, MaxAlloc: 7471092 bytes
+[ 158.790] [60155] [INF] [MEM] Free: 155920 bytes, Total: 256932 bytes, Min Free: 151464 bytes, MaxAlloc: 110580 bytes
+[ 158.791] [60156] [INF] [MEM] PSRAM: Free: 7566820 bytes, Total: 8388608 bytes, Min Free: 7512544 bytes, MaxAlloc: 7471092 bytes
+[ 167.709] [69077] [HOME] Failed to open file for reading: /.crosspoint/epub_<id>/thumb_218.bmp
+[ 167.910] [69274]   Wait complete:  SSD2677 power on (90 ms)
+[ 168.211] [69620]   Wait complete: refresh (345 ms)
+[ 168.412] [69771]   Wait complete:  SSD2677 power off (151 ms)
+[ 168.713] [70158] [INF] [MEM] Free: 154944 bytes, Total: 256932 bytes, Min Free: 150972 bytes, MaxAlloc: 106484 bytes
+[ 168.713] [70159] [INF] [MEM] PSRAM: Free: 7512544 bytes, Total: 8388608 bytes, Min Free: 7512544 bytes, MaxAlloc: 7471092 bytes
+[ 169.014] [70387]   Wait complete:  SSD2677 power on (89 ms)
+[ 169.114] [70545]   Wait complete: refresh (157 ms)
+[ 169.215] [70609] [INF] [SLP] Joining <wifi network>
+[ 169.215] [ 70610][E][STA.cpp:556] disconnect(): STA not started! You must call begin first.

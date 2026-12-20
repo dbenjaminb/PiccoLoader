@@ -1,0 +1,151 @@
+[   0.030] --- opened /dev/ttyACM0 ID_MODEL_ID=1001
+[   1.233] [90408] [INF] [MEM] Free: 155772 bytes, Total: 256932 bytes, Min Free: 150456 bytes, MaxAlloc: 110580 bytes
+[   1.233] [90409] [INF] [MEM] PSRAM: Free: 7566820 bytes, Total: 8388608 bytes, Min Free: 7512544 bytes, MaxAlloc: 7471092 bytes
+[   2.836] [91982] [HOME] Failed to open file for reading: /.crosspoint/epub_<id>/thumb_218.bmp
+[   3.037] [92178]   Wait complete:  SSD2677 power on (89 ms)
+[   3.438] [92524]   Wait complete: refresh (345 ms)
+[   3.539] [92674]   Wait complete:  SSD2677 power off (150 ms)
+[   4.641] [93730] [INF] [MEM] reader enter: free=161928 max_block=110580
+[   4.641] [93754] [INF] [CPRO] open: free=161632 max_block=110580
+[   5.042] [94139] [ERR] [SCT] Deserialization failed: Unknown version 80
+[   5.143] [94306]   Wait complete:  SSD2677 power on (90 ms)
+[   5.343] [94464]   Wait complete: refresh (157 ms)
+[   6.045] [95147] [ERR] [CPRO] Decrypt failed: OEBPS/<book file> (inflate failed), free=126432 max_block=81908
+[   6.045] [95147] [ERR] [EBP] content read failed for OEBPS/<book file>
+[   6.045] [95147] [ERR] [BKF] Failed to read font OEBPS/<book file>
+[   6.045] [95195] [ERR] [CPRO] Decrypt failed: OEBPS/<book file> (inflate failed), free=126428 max_block=81908
+[   6.045] [95195] [ERR] [EBP] content read failed for OEBPS/<book file>
+[   6.045] [95195] [ERR] [BKF] Failed to read font OEBPS/<book file>
+[   6.145] [95262] [ERR] [CPRO] Decrypt failed: OEBPS/<book file> (inflate failed), free=126432 max_block=81908
+[   6.146] [95262] [ERR] [EBP] content read failed for OEBPS/<book file>
+[   6.146] [95262] [ERR] [BKF] Failed to read font OEBPS/<book file>
+[   6.146] [95313] [ERR] [CPRO] Decrypt failed: OEBPS/<book file> (inflate failed), free=126428 max_block=81908
+[   6.146] [95313] [ERR] [EBP] content read failed for OEBPS/<book file>
+[   6.146] [95313] [ERR] [BKF] Failed to read font OEBPS/<book file>
+[   6.246] [95372] [ERR] [CPRO] Decrypt failed: OEBPS/<book file> (inflate failed), free=126160 max_block=81908
+[   6.246] [95372] [ERR] [EBP] content read failed for OEBPS/<book file>
+[   6.246] [95372] [ERR] [BKF] Failed to read font OEBPS/<book file>
+[   6.246] [95419] [ERR] [CPRO] Decrypt failed: OEBPS/<book file> (inflate failed), free=126160 max_block=81908
+[   6.246] [95419] [ERR] [EBP] content read failed for OEBPS/<book file>
+[   6.246] [95419] [ERR] [BKF] Failed to read font OEBPS/<book file>
+[   6.347] [95466] [ERR] [CPRO] Decrypt failed: OEBPS/<book file> (inflate failed), free=126160 max_block=81908
+[   6.347] [95466] [ERR] [EBP] content read failed for OEBPS/<book file>
+[   6.347] [95466] [ERR] [BKF] Failed to read font OEBPS/<book file>
+[   6.347] [95514] [ERR] [CPRO] Decrypt failed: OEBPS/<book file> (inflate failed), free=126160 max_block=81908
+[   6.347] [95514] [ERR] [EBP] content read failed for OEBPS/<book file>
+[   6.347] [95514] [ERR] [BKF] Failed to read font OEBPS/<book file>
+[   6.648] [95760] [ERR] [CPRO] Decrypt failed: OEBPS/<book file> (inflate failed), free=126764 max_block=73716
+[   6.648] [95760] [ERR] [EBP] content read failed for OEBPS/<book file>
+[   8.652] [97796] [ERR] [CPRO] Decrypt failed: OEBPS/<book file> (inflate failed), free=117872 max_block=65524
+[   8.652] [97796] [ERR] [EBP] content read failed for OEBPS/<book file>
+[   9.755] [98870]   Wait complete: refresh (416 ms)
+[   9.855] [99020]   Wait complete:  SSD2677 power off (149 ms)
+[  10.056] [99179]   Wait complete:  SSD2677 power on (91 ms)
+[  10.257] [99352]   Wait complete: refresh (117 ms)
+[  10.357] [99502]   Wait complete:  SSD2677 power off (149 ms)
+[  10.658] [99747]   Wait complete:  SSD2677 power settle (10 ms)
+[  11.059] [100146]   Wait complete: refresh (265 ms)
+[  11.360] [100445] [INF] [MEM] Free: 111728 bytes, Total: 256932 bytes, Min Free: 104044 bytes, MaxAlloc: 61428 bytes
+[  11.360] [100445] [INF] [MEM] PSRAM: Free: 7474392 bytes, Total: 8388608 bytes, Min Free: 7409616 bytes, MaxAlloc: 7340020 bytes
+[  12.161] [101328]   Wait complete: refresh (241 ms)
+[  13.264] [102421]   Wait complete: refresh (242 ms)
+[  13.465] [102563]   Wait complete:  SSD2677 power settle (9 ms)
+[  13.865] [103045]   Wait complete: refresh (234 ms)
+[  14.868] [104012]   Wait complete: refresh (235 ms)
+[  15.068] [104155]   Wait complete:  SSD2677 power settle (21 ms)
+[  15.469] [104639]   Wait complete: refresh (236 ms)
+[  16.271] [105417] [INF] [MEM] reader exit: free=111688 max_block=59380
+[  16.372] [105462] [INF] [SCT] Suspended build: 79 pages persisted
+[  16.372] [105499] [HOME] Failed to open file for reading: /.crosspoint/epub_<id>/thumb_218.bmp
+[  16.572] [105701]   Wait complete:  SSD2677 power on (89 ms)
+[  16.873] [106047]   Wait complete: refresh (345 ms)
+[  17.073] [106198]   Wait complete:  SSD2677 power off (150 ms)
+[  19.778] [108947]   Wait complete:  SSD2677 power on (89 ms)
+[  19.978] [109105]   Wait complete: refresh (157 ms)
+[  20.078] [109161] [INF] [SLP] Joining <wifi network>
+[  20.078] [109162][E][STA.cpp:556] disconnect(): STA not started! You must call begin first.
+[  24.788] [113882] [PHTP] Failed to open file for reading: /<book>.epub.meta.json
+[  24.888] [SecureClient] wolfSSL_connect failed (auto): -313
+[  24.888] [SecureClient] retrying with TLS 1.2-only handshake
+[  29.498] [SecureClient] handshake ok (tls1.2): TLSv1.2 / TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256 in 4639 ms
+[  29.900] [118987]   Wait complete: refresh (147 ms)
+[  29.900] [118992] [INF] [CPRO] open: free=108976 max_block=40948
+[  30.401] [119506]   Wait complete: refresh (416 ms)
+[  30.501] [119656]   Wait complete:  SSD2677 power off (150 ms)
+[  30.702] [119842]   Wait complete:  SSD2677 power on (90 ms)
+[  32.105] [121214]   Wait complete: refresh (1324 ms)
+[  33.508] [122596]   Wait complete: refresh (1314 ms)
+[  33.609] [122746]   Wait complete:  SSD2677 power off (150 ms)
+[  93.408] --- port lost: device reports readiness to read but returned no data (device disconnected or multiple access on port?)
+[ 203.086] --- opened /dev/ttyACM0 ID_MODEL_ID=1001
+[ 203.186] [556] [SD] SDMMC card mounted
+[ 203.286] [641] [INF] [CLK] RTC clock read: 2026-12-20 09:48
+[ 203.286] [644] [INF] [LIGHT] Frontlight up: 54% warm=35% off
+[ 203.386] [746] [EPD] Picco CMD 0x70 reply 07 01 01
+[ 203.386] [746] [EPD] Picco panel SE0400NQW47, ID FF FF FF FF FF FF FF FF FF FF
+[ 203.487] [877]   Wait complete:  SSD2677 reset (100 ms)
+[ 203.687] [988]   Wait complete:  SSD2677 init (100 ms)
+[ 203.687] [1038] [INF] [MEM] reader enter: free=162280 max_block=114676
+[ 203.687] [1042] [INF] [CPRO] open: free=161988 max_block=114676
+[ 204.388] [1779]   Wait complete:  SSD2677 power on (90 ms)
+[ 204.889] [2206]   Wait complete: refresh (426 ms)
+[ 204.989] [2356]   Wait complete:  SSD2677 power off (150 ms)
+[ 205.189] [2536]   Wait complete:  SSD2677 power on (89 ms)
+[ 205.590] [2963]   Wait complete: refresh (426 ms)
+[ 205.790] [3103]   Wait complete:  SSD2677 power off (140 ms)
+[ 205.890] [3260]   Wait complete:  SSD2677 power on (89 ms)
+[ 206.091] [3434]   Wait complete: refresh (117 ms)
+[ 206.191] [3585]   Wait complete:  SSD2677 power off (150 ms)
+[ 212.707] [10045] [INF] [MEM] Free: 147312 bytes, Total: 256932 bytes, Min Free: 137592 bytes, MaxAlloc: 98292 bytes
+[ 212.707] [10046] [INF] [MEM] PSRAM: Free: 7514016 bytes, Total: 8388608 bytes, Min Free: 7465256 bytes, MaxAlloc: 7340020 bytes
+[ 222.735] [20063] [INF] [MEM] Free: 147312 bytes, Total: 256932 bytes, Min Free: 137592 bytes, MaxAlloc: 98292 bytes
+[ 222.735] [20064] [INF] [MEM] PSRAM: Free: 7514016 bytes, Total: 8388608 bytes, Min Free: 7465256 bytes, MaxAlloc: 7340020 bytes
+[ 232.761] [30081] [INF] [MEM] Free: 147312 bytes, Total: 256932 bytes, Min Free: 137592 bytes, MaxAlloc: 98292 bytes
+[ 232.761] [30082] [INF] [MEM] PSRAM: Free: 7514016 bytes, Total: 8388608 bytes, Min Free: 7465256 bytes, MaxAlloc: 7340020 bytes
+[ 242.780] [40099] [INF] [MEM] Free: 147312 bytes, Total: 256932 bytes, Min Free: 137592 bytes, MaxAlloc: 98292 bytes
+[ 242.781] [40100] [INF] [MEM] PSRAM: Free: 7514016 bytes, Total: 8388608 bytes, Min Free: 7465256 bytes, MaxAlloc: 7340020 bytes
+[ 252.802] [50117] [INF] [MEM] Free: 147312 bytes, Total: 256932 bytes, Min Free: 137592 bytes, MaxAlloc: 98292 bytes
+[ 252.802] [50118] [INF] [MEM] PSRAM: Free: 7514016 bytes, Total: 8388608 bytes, Min Free: 7465256 bytes, MaxAlloc: 7340020 bytes
+[ 262.825] [60135] [INF] [MEM] Free: 147312 bytes, Total: 256932 bytes, Min Free: 137592 bytes, MaxAlloc: 98292 bytes
+[ 262.826] [60136] [INF] [MEM] PSRAM: Free: 7514016 bytes, Total: 8388608 bytes, Min Free: 7465256 bytes, MaxAlloc: 7340020 bytes
+[ 272.848] [70153] [INF] [MEM] Free: 147312 bytes, Total: 256932 bytes, Min Free: 137592 bytes, MaxAlloc: 98292 bytes
+[ 272.848] [70154] [INF] [MEM] PSRAM: Free: 7514016 bytes, Total: 8388608 bytes, Min Free: 7465256 bytes, MaxAlloc: 7340020 bytes
+[ 282.871] [80171] [INF] [MEM] Free: 147312 bytes, Total: 256932 bytes, Min Free: 137592 bytes, MaxAlloc: 98292 bytes
+[ 282.871] [80172] [INF] [MEM] PSRAM: Free: 7514016 bytes, Total: 8388608 bytes, Min Free: 7465256 bytes, MaxAlloc: 7340020 bytes
+[ 292.892] [90189] [INF] [MEM] Free: 147312 bytes, Total: 256932 bytes, Min Free: 137592 bytes, MaxAlloc: 98292 bytes
+[ 292.892] [90190] [INF] [MEM] PSRAM: Free: 7514016 bytes, Total: 8388608 bytes, Min Free: 7465256 bytes, MaxAlloc: 7340020 bytes
+[ 301.309] [98608] [INF] [MEM] reader exit: free=147100 max_block=98292
+[ 301.309] [98665] [HOME] Failed to open file for reading: /.crosspoint/epub_<id>/thumb_218.bmp
+[ 301.610] [98922]   Wait complete:  SSD2677 power on (90 ms)
+[ 301.911] [99268]   Wait complete: refresh (345 ms)
+[ 302.112] [99418]   Wait complete:  SSD2677 power off (150 ms)
+[ 302.813] [100193] [INF] [MEM] Free: 152656 bytes, Total: 256932 bytes, Min Free: 137592 bytes, MaxAlloc: 98292 bytes
+[ 302.814] [100194] [INF] [MEM] PSRAM: Free: 7464412 bytes, Total: 8388608 bytes, Min Free: 7464412 bytes, MaxAlloc: 7340020 bytes
+[ 312.933] [110241] [INF] [MEM] Free: 152656 bytes, Total: 256932 bytes, Min Free: 137592 bytes, MaxAlloc: 98292 bytes
+[ 312.933] [110242] [INF] [MEM] PSRAM: Free: 7464412 bytes, Total: 8388608 bytes, Min Free: 7464412 bytes, MaxAlloc: 7340020 bytes
+[ 322.953] [120286] [INF] [MEM] Free: 152656 bytes, Total: 256932 bytes, Min Free: 137592 bytes, MaxAlloc: 98292 bytes
+[ 322.953] [120287] [INF] [MEM] PSRAM: Free: 7464412 bytes, Total: 8388608 bytes, Min Free: 7464412 bytes, MaxAlloc: 7340020 bytes
+[ 326.561] [123860]   Wait complete:  SSD2677 power on (90 ms)
+[ 326.862] [124206]   Wait complete: refresh (345 ms)
+[ 326.962] [124346]   Wait complete:  SSD2677 power off (140 ms)
+[ 327.864] [125188]   Wait complete:  SSD2677 power on (89 ms)
+[ 328.165] [125534]   Wait complete: refresh (345 ms)
+[ 328.365] [125683]   Wait complete:  SSD2677 power off (149 ms)
+[ 328.495] --- port lost: device reports readiness to read but returned no data (device disconnected or multiple access on port?)
+[ 330.955] --- opened /dev/ttyACM0 ID_MODEL_ID=1001
+[ 331.155] [719]   Wait complete:  SSD2677 reset (100 ms)
+[ 331.255] [830]   Wait complete:  SSD2677 init (100 ms)
+[ 331.255] [872] [HOME] Failed to open file for reading: /.crosspoint/epub_<id>/thumb_218.bmp
+[ 331.456] [1092]   Wait complete:  SSD2677 power on (90 ms)
+[ 331.957] [1518]   Wait complete: refresh (425 ms)
+[ 332.057] [1668]   Wait complete:  SSD2677 power off (150 ms)
+[ 332.258] [1807]   Wait complete:  SSD2677 power on (90 ms)
+[ 332.658] [2233]   Wait complete: refresh (426 ms)
+[ 332.759] [2383]   Wait complete:  SSD2677 power off (150 ms)
+[ 333.961] [3558]   Wait complete:  SSD2677 power on (90 ms)
+[ 334.161] [3716]   Wait complete: refresh (157 ms)
+[ 334.662] [4228]   Wait complete: refresh (335 ms)
+[ 334.762] [4378]   Wait complete:  SSD2677 power off (149 ms)
+[ 335.464] [5026]   Wait complete:  SSD2677 power on (90 ms)
+[ 335.764] [5372]   Wait complete: refresh (345 ms)
+[ 335.920] --- port lost: device reports readiness to read but returned no data (device disconnected or multiple access on port?)

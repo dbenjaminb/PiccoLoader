@@ -1,0 +1,280 @@
+[   0.029] --- opened /dev/ttyACM0 ID_MODEL_ID=1001
+[   0.129] [12034]   Wait complete: refresh (336 ms)
+[   0.330] [12184]   Wait complete:  SSD2677 power off (149 ms)
+[   1.332] [13231]   Wait complete:  SSD2677 power on (90 ms)
+[   1.532] [13389]   Wait complete: refresh (158 ms)
+[   2.534] [14436] [INF] [FW] SdFirmwareUpdateActivity build=Dec 20 2026 13:31:31 recovery=0
+[   2.835] [14671]   Wait complete: refresh (148 ms)
+[   3.938] [15798]   Wait complete: refresh (336 ms)
+[   4.039] [15938]   Wait complete:  SSD2677 power off (140 ms)
+[   7.145] [19019]   Wait complete:  SSD2677 power on (90 ms)
+[   7.345] [19177]   Wait complete: refresh (157 ms)
+[   7.746] [19644]   Wait complete: refresh (335 ms)
+[   7.946] [19794]   Wait complete:  SSD2677 power off (149 ms)
+[   8.147] [20064] [INF] [MEM] Free: 155880 bytes, Total: 256932 bytes, Min Free: 151484 bytes, MaxAlloc: 110580 bytes
+[   8.147] [20065] [INF] [MEM] PSRAM: Free: 7566820 bytes, Total: 8388608 bytes, Min Free: 7512544 bytes, MaxAlloc: 7471092 bytes
+[   9.148] [21001]   Wait complete:  SSD2677 power on (90 ms)
+[   9.449] [21347]   Wait complete: refresh (345 ms)
+[   9.649] [21497]   Wait complete:  SSD2677 power off (149 ms)
+[  10.551] [22387] [INF] [FW] SdFirmwareUpdateActivity build=Dec 20 2026 13:31:31 recovery=0
+[  10.651] [22569]   Wait complete:  SSD2677 power on (90 ms)
+[  11.052] [22915]   Wait complete: refresh (345 ms)
+[  11.152] [23065]   Wait complete:  SSD2677 power off (149 ms)
+[  18.268] [30100] [INF] [MEM] Free: 154512 bytes, Total: 256932 bytes, Min Free: 151484 bytes, MaxAlloc: 110580 bytes
+[  18.268] [30101] [INF] [MEM] PSRAM: Free: 7566820 bytes, Total: 8388608 bytes, Min Free: 7512544 bytes, MaxAlloc: 7471092 bytes
+[  21.876] [33785]   Wait complete:  SSD2677 power on (90 ms)
+[  22.076] [33943]   Wait complete: refresh (157 ms)
+[  24.081] [35981]   Wait complete: refresh (148 ms)
+[  25.284] [37200]   Wait complete: refresh (147 ms)
+[  25.684] [37602]   Wait complete: refresh (335 ms)
+[  25.886] [37752]   Wait complete:  SSD2677 power off (150 ms)
+[  25.887] [37754] [INF] [FW] SD update: /crosspoint-2.1.0-ab.2-picco.bin (5368032 bytes)
+[  27.689] [39566] [INF] [FLASH] src=/crosspoint-2.1.0-ab.2-picco.bin size=5368032 -> copy B @0x820000 (running A)
+[  28.591] [40427]   Wait complete:  SSD2677 power on (236 ms)
+[  28.891] [40752]   Wait complete: refresh (325 ms)
+[  29.192] [41103]   Wait complete: refresh (209 ms)
+[  29.592] [41456]   Wait complete: refresh (217 ms)
+[  29.893] [41808]   Wait complete: refresh (201 ms)
+[  30.293] [42163]   Wait complete: refresh (211 ms)
+[  30.694] [42522]   Wait complete: refresh (207 ms)
+[  30.995] [42874]   Wait complete: refresh (208 ms)
+[  31.396] [43230]   Wait complete: refresh (204 ms)
+[  31.696] [43591]   Wait complete: refresh (217 ms)
+[  32.097] [43943]   Wait complete: refresh (208 ms)
+[  32.398] [44296]   Wait complete: refresh (201 ms)
+[  32.799] [44651]   Wait complete: refresh (211 ms)
+[  33.100] [45007]   Wait complete: refresh (212 ms)
+[  33.501] [45358]   Wait complete: refresh (199 ms)
+[  33.802] [45714]   Wait complete: refresh (212 ms)
+[  34.203] [46071]   Wait complete: refresh (205 ms)
+[  34.503] [46422]   Wait complete: refresh (218 ms)
+[  34.904] [46779]   Wait complete: refresh (213 ms)
+[  35.205] [47129]   Wait complete: refresh (209 ms)
+[  35.606] [47486]   Wait complete: refresh (214 ms)
+[  36.007] [47845]   Wait complete: refresh (216 ms)
+[  36.308] [48188]   Wait complete: refresh (199 ms)
+[  36.608] [48533]   Wait complete: refresh (201 ms)
+[  37.009] [48874]   Wait complete: refresh (189 ms)
+[  37.310] [49216]   Wait complete: refresh (198 ms)
+[  37.711] [49557]   Wait complete: refresh (189 ms)
+[  38.012] [49899]   Wait complete: refresh (198 ms)
+[  38.413] [50249]   Wait complete: refresh (198 ms)
+[  38.714] [50597]   Wait complete: refresh (204 ms)
+[  39.315] [51237]   Wait complete: refresh (277 ms)
+[  39.716] [51577]   Wait complete: refresh (188 ms)
+[  40.017] [51928]   Wait complete: refresh (199 ms)
+[  40.418] [52276]   Wait complete: refresh (204 ms)
+[  40.719] [52619]   Wait complete: refresh (199 ms)
+[  41.120] [52958]   Wait complete: refresh (187 ms)
+[  41.420] [53311]   Wait complete: refresh (202 ms)
+[  41.821] [53653]   Wait complete: refresh (190 ms)
+[  42.122] [53998]   Wait complete: refresh (193 ms)
+[  42.423] [54343]   Wait complete: refresh (201 ms)
+[  42.724] [54641]   Wait complete: refresh (154 ms)
+[  43.225] [55092]   Wait complete: refresh (222 ms)
+[  43.526] [55399]   Wait complete: refresh (155 ms)
+[  43.926] [55847]   Wait complete: refresh (212 ms)
+[  44.227] [56150]   Wait complete: refresh (151 ms)
+[  44.628] [56497]   Wait complete: refresh (149 ms)
+[  44.929] [56839]   Wait complete: refresh (150 ms)
+[  45.330] [57248]   Wait complete: refresh (202 ms)
+[  45.631] [57546]   Wait complete: refresh (154 ms)
+[  46.031] [57948]   Wait complete: refresh (197 ms)
+[  46.332] [58249]   Wait complete: refresh (149 ms)
+[  46.733] [58655]   Wait complete: refresh (190 ms)
+[  47.034] [58960]   Wait complete: refresh (153 ms)
+[  47.535] [59376]   Wait complete: refresh (203 ms)
+[  47.836] [59678]   Wait complete: refresh (150 ms)
+[  48.237] [60111]   Wait complete: refresh (218 ms)
+[  48.538] [60415]   Wait complete: refresh (152 ms)
+[  48.939] [60857]   Wait complete: refresh (210 ms)
+[  49.240] [61154]   Wait complete: refresh (153 ms)
+[  49.640] [61528]   Wait complete: refresh (149 ms)
+[  50.042] [61905]   Wait complete: refresh (150 ms)
+[  50.342] [62197]   Wait complete: refresh (148 ms)
+[  50.744] [62614]   Wait complete: refresh (188 ms)
+[  51.044] [62902]   Wait complete: refresh (151 ms)
+[  51.445] [63300]   Wait complete: refresh (198 ms)
+[  51.746] [63603]   Wait complete: refresh (151 ms)
+[  52.047] [63969]   Wait complete: refresh (148 ms)
+[  52.448] [64297]   Wait complete: refresh (148 ms)
+[  52.849] [64750] [INF] [PLDR] wrote seq=2 active=1 state=2 fallback=0 to sector 1
+[  52.849] [64750] [INF] [FLASH] copy B written and verified; it boots on trial after restart
+[  52.849] [64750] [INF] [FW] SD firmware update complete, restarting
+[  53.049] [64962]   Wait complete: refresh (148 ms)
+[  54.552] ESP-ROM:esp32s3-20210327
+[  54.553] Build:Mar 27 2021
+[  54.553] rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+[  54.553] Saved PC:0x403808c6
+[  54.553] SPIWP:0xee
+[  54.553] mode:DIO, clock div:1
+[  54.553] load:0x3fce2820,len:0x640
+[  54.553] load:0x403c8700,len:0xc84
+[  54.553] load:0x403cb700,len:0x2924
+[  54.653] entry 0x403c8898
+[  55.154] E (43) gpio: gpio_isr_handler_remove(576): GPIO isr service is not installed, call gpio_install_isr_service() first
+[  55.355] [281] [INF] [INPUT] Picco touch power-on acknowledged
+[  55.355] [298] [INF] [INPUT] Picco touch reports up to 2 contacts
+[  55.355] [300] [INF] [PWR] Charger configured
+[  55.355] [302] [INF] [GYR] SDK IMU initialized
+[  55.355] [302] [INF] [CLK] SDK RTC found[302] [INF] [MAIN] Device: picco
+[  55.455] [369] [SD] SDMMC card mounted
+[  55.556] [454] [INF] [CLK] RTC clock read: 2026-12-20 10:19
+[  55.556] [457] [INF] [LIGHT] Frontlight up: 54% warm=35% off
+[  55.656] [559] [EPD] Picco CMD 0x70 reply 07 01 01
+[  55.656] [559] [EPD] Picco panel SE0400NQW47, ID FF FF FF FF FF FF FF FF FF FF
+[  55.756] [690]   Wait complete:  SSD2677 reset (100 ms)
+[  55.857] [801]   Wait complete:  SSD2677 init (100 ms)
+[  56.058] [946]   Wait complete:  SSD2677 power on (89 ms)
+[  56.459] [1373]   Wait complete: refresh (426 ms)
+[  56.559] [1522]   Wait complete:  SSD2677 power off (149 ms)
+[  56.759] [1661]   Wait complete:  SSD2677 power on (90 ms)
+[  57.160] [2087]   Wait complete: refresh (426 ms)
+[  57.261] [2237]   Wait complete:  SSD2677 power off (150 ms)
+[  57.361] [2262] [INF] [MEM] reader enter: free=162216 max_block=114676
+[  57.361] [2266] [INF] [CPRO] open: free=161920 max_block=114676
+[  57.962] [2874]   Wait complete:  SSD2677 power on (89 ms)
+[  58.363] [3301]   Wait complete: refresh (426 ms)
+[  58.464] [3450]   Wait complete:  SSD2677 power off (149 ms)
+[  58.664] [3606]   Wait complete:  SSD2677 power on (89 ms)
+[  58.865] [3780]   Wait complete: refresh (117 ms)
+[  58.965] [3930]   Wait complete:  SSD2677 power off (149 ms)
+[  59.166] [4056] [INF] [PLDR] wrote seq=3 active=1 state=1 fallback=0 to sector 0
+[  59.166] [4056] [INF] [PLDR] copy B confirmed (seq=3)
+[  59.366] [4291] [INF] [MEM] reader exit: free=146980 max_block=98292
+[  59.366] [4349] [HOME] Failed to open file for reading: /.crosspoint/epub_<id>/thumb_218.bmp
+[  59.667] [4607]   Wait complete:  SSD2677 power on (91 ms)
+[  59.968] [4952]   Wait complete: refresh (345 ms)
+[  60.168] [5102]   Wait complete:  SSD2677 power off (149 ms)
+[  60.369] [5299]   Wait complete:  SSD2677 power on (90 ms)
+[  60.669] [5645]   Wait complete: refresh (345 ms)
+[  60.870] [5786]   Wait complete:  SSD2677 power off (141 ms)
+[  62.473] [7450]   Wait complete:  SSD2677 power on (90 ms)
+[  62.874] [7796]   Wait complete: refresh (345 ms)
+[  62.974] [7946]   Wait complete:  SSD2677 power off (150 ms)
+[  64.477] [9383]   Wait complete:  SSD2677 power on (90 ms)
+[  64.778] [9729]   Wait complete: refresh (345 ms)
+[  64.979] [9879]   Wait complete:  SSD2677 power off (150 ms)
+[  65.079] [10008] [INF] [MEM] Free: 160192 bytes, Total: 256932 bytes, Min Free: 138248 bytes, MaxAlloc: 98292 bytes
+[  65.079] [10009] [INF] [MEM] PSRAM: Free: 7518688 bytes, Total: 8388608 bytes, Min Free: 7464412 bytes, MaxAlloc: 7340020 bytes
+[  65.280] [10234]   Wait complete:  SSD2677 power on (90 ms)
+[  65.681] [10580]   Wait complete: refresh (345 ms)
+[  65.781] [10730]   Wait complete:  SSD2677 power off (150 ms)
+[  65.982] [10923]   Wait complete:  SSD2677 power on (90 ms)
+[  66.182] [11081]   Wait complete: refresh (157 ms)
+[  66.683] [11625]   Wait complete: refresh (148 ms)
+[  67.385] [12342]   Wait complete: refresh (148 ms)
+[  67.886] [12809]   Wait complete: refresh (336 ms)
+[  67.986] [12950]   Wait complete:  SSD2677 power off (141 ms)
+[  75.102] [20023] [INF] [MEM] Free: 150344 bytes, Total: 256932 bytes, Min Free: 138248 bytes, MaxAlloc: 98292 bytes
+[  75.102] [20024] [INF] [MEM] PSRAM: Free: 7518688 bytes, Total: 8388608 bytes, Min Free: 7464412 bytes, MaxAlloc: 7340020 bytes
+[  83.121] [28019] [HOME] Failed to open file for reading: /.crosspoint/epub_<id>/thumb_218.bmp
+[  83.321] [28216]   Wait complete:  SSD2677 power on (90 ms)
+[  83.622] [28562]   Wait complete: refresh (345 ms)
+[  83.822] [28712]   Wait complete:  SSD2677 power off (150 ms)
+[  84.324] [29295] [INF] [MEM] reader enter: free=156500 max_block=98292
+[  84.424] [29320] [INF] [CPRO] open: free=156204 max_block=98292
+[  85.026] [29928]   Wait complete:  SSD2677 power on (90 ms)
+[  85.126] [30031] [INF] [MEM] Free: 135232 bytes, Total: 256932 bytes, Min Free: 134972 bytes, MaxAlloc: 90100 bytes
+[  85.127] [30032] [INF] [MEM] PSRAM: Free: 7513664 bytes, Total: 8388608 bytes, Min Free: 7464412 bytes, MaxAlloc: 7340020 bytes
+[  85.427] [30355]   Wait complete: refresh (426 ms)
+[  85.528] [30506]   Wait complete:  SSD2677 power off (151 ms)
+[  85.728] [30661]   Wait complete:  SSD2677 power on (90 ms)
+[  85.929] [30836]   Wait complete: refresh (118 ms)
+[  86.029] [30986]   Wait complete:  SSD2677 power off (150 ms)
+[  86.129] [31066] [INF] [MEM] reader exit: free=143772 max_block=90100
+[  86.230] [31124] [HOME] Failed to open file for reading: /.crosspoint/epub_<id>/thumb_218.bmp
+[  86.430] [31326]   Wait complete:  SSD2677 power on (90 ms)
+[  86.731] [31672]   Wait complete: refresh (345 ms)
+[  86.931] [31823]   Wait complete:  SSD2677 power off (151 ms)
+[  88.934] [33909]   Wait complete:  SSD2677 power on (90 ms)
+[  89.134] [34067]   Wait complete: refresh (157 ms)
+[  89.234] [34122] [INF] [SLP] Joining <wifi network>
+[  89.234] [ 34124][E][STA.cpp:556] disconnect(): STA not started! You must call begin first.
+[  93.443] [38379] [PHTP] Failed to open file for reading: /<book>.epub.meta.json
+[  93.543] [SecureClient] wolfSSL_connect failed (auto): -313
+[  93.543] [SecureClient] retrying with TLS 1.2-only handshake
+[  98.257] [SecureClient] handshake ok (tls1.2): TLSv1.2 / TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256 in 4674 ms
+[  98.558] [43521]   Wait complete: refresh (148 ms)
+[  98.558] [43526] [INF] [CPRO] open: free=106360 max_block=38900
+[  99.060] [44040]   Wait complete: refresh (416 ms)
+[  99.260] [44180]   Wait complete:  SSD2677 power off (140 ms)
+[  99.461] [44366]   Wait complete:  SSD2677 power on (90 ms)
+[ 100.764] [45739]   Wait complete: refresh (1325 ms)
+[ 102.167] [47123]   Wait complete: refresh (1315 ms)
+[ 102.306] --- port lost: device reports readiness to read but returned no data (device disconnected or multiple access on port?)
+[ 171.975] --- opened /dev/ttyACM0 ID_MODEL_ID=1001
+[ 172.076] [402] [INF] [GYR] SDK IMU initialized
+[ 172.076] [402] [INF] [CLK] SDK RTC found[402] [INF] [MAIN] Device: picco
+[ 172.276] [579] [SD] SDMMC card mounted
+[ 172.376] [666] [INF] [CLK] RTC clock read: 2026-12-20 10:21
+[ 172.377] [669] [INF] [LIGHT] Frontlight up: 54% warm=35% off
+[ 172.477] [771] [EPD] Picco CMD 0x70 reply 07 01 01
+[ 172.477] [771] [EPD] Picco panel SE0400NQW47, ID FF FF FF FF FF FF FF FF FF FF
+[ 172.577] [902]   Wait complete:  SSD2677 reset (100 ms)
+[ 172.677] [1013]   Wait complete:  SSD2677 init (100 ms)
+[ 173.779] [2082] [HOME] Failed to open file for reading: /.crosspoint/epub_<id>/thumb_218.bmp
+[ 173.980] [2322]   Wait complete:  SSD2677 power on (90 ms)
+[ 174.481] [2749]   Wait complete: refresh (426 ms)
+[ 174.581] [2890]   Wait complete:  SSD2677 power off (141 ms)
+[ 174.681] [3035]   Wait complete:  SSD2677 power on (90 ms)
+[ 175.182] [3462]   Wait complete: refresh (426 ms)
+[ 175.283] [3612]   Wait complete:  SSD2677 power off (150 ms)
+[ 181.697] [10053] [INF] [MEM] Free: 154884 bytes, Total: 256932 bytes, Min Free: 152044 bytes, MaxAlloc: 106484 bytes
+[ 181.697] [10054] [INF] [MEM] PSRAM: Free: 7512544 bytes, Total: 8388608 bytes, Min Free: 7512544 bytes, MaxAlloc: 7471092 bytes
+[ 191.818] [20098] [INF] [MEM] Free: 154884 bytes, Total: 256932 bytes, Min Free: 152044 bytes, MaxAlloc: 106484 bytes
+[ 191.818] [20099] [INF] [MEM] PSRAM: Free: 7512544 bytes, Total: 8388608 bytes, Min Free: 7512544 bytes, MaxAlloc: 7471092 bytes
+[ 201.846] [30143] [INF] [MEM] Free: 154884 bytes, Total: 256932 bytes, Min Free: 152044 bytes, MaxAlloc: 106484 bytes
+[ 201.846] [30144] [INF] [MEM] PSRAM: Free: 7512544 bytes, Total: 8388608 bytes, Min Free: 7512544 bytes, MaxAlloc: 7471092 bytes
+[ 211.870] [40188] [INF] [MEM] Free: 154884 bytes, Total: 256932 bytes, Min Free: 152044 bytes, MaxAlloc: 106484 bytes
+[ 211.870] [40189] [INF] [MEM] PSRAM: Free: 7512544 bytes, Total: 8388608 bytes, Min Free: 7512544 bytes, MaxAlloc: 7471092 bytes
+[ 221.898] [50233] [INF] [MEM] Free: 154884 bytes, Total: 256932 bytes, Min Free: 152044 bytes, MaxAlloc: 106484 bytes
+[ 221.898] [50234] [INF] [MEM] PSRAM: Free: 7512544 bytes, Total: 8388608 bytes, Min Free: 7512544 bytes, MaxAlloc: 7471092 bytes
+[ 231.925] [60278] [INF] [MEM] Free: 154884 bytes, Total: 256932 bytes, Min Free: 152044 bytes, MaxAlloc: 106484 bytes
+[ 231.925] [60279] [INF] [MEM] PSRAM: Free: 7512544 bytes, Total: 8388608 bytes, Min Free: 7512544 bytes, MaxAlloc: 7471092 bytes
+[ 242.047] [70323] [INF] [MEM] Free: 154884 bytes, Total: 256932 bytes, Min Free: 152044 bytes, MaxAlloc: 106484 bytes
+[ 242.047] [70324] [INF] [MEM] PSRAM: Free: 7512544 bytes, Total: 8388608 bytes, Min Free: 7512544 bytes, MaxAlloc: 7471092 bytes
+[ 252.076] [80368] [INF] [MEM] Free: 154884 bytes, Total: 256932 bytes, Min Free: 152044 bytes, MaxAlloc: 106484 bytes
+[ 252.076] [80369] [INF] [MEM] PSRAM: Free: 7512544 bytes, Total: 8388608 bytes, Min Free: 7512544 bytes, MaxAlloc: 7471092 bytes
+[ 262.100] [90413] [INF] [MEM] Free: 154884 bytes, Total: 256932 bytes, Min Free: 152044 bytes, MaxAlloc: 106484 bytes
+[ 262.100] [90414] [INF] [MEM] PSRAM: Free: 7512544 bytes, Total: 8388608 bytes, Min Free: 7512544 bytes, MaxAlloc: 7471092 bytes
+[ 272.126] [100458] [INF] [MEM] Free: 154884 bytes, Total: 256932 bytes, Min Free: 152044 bytes, MaxAlloc: 106484 bytes
+[ 272.126] [100459] [INF] [MEM] PSRAM: Free: 7512544 bytes, Total: 8388608 bytes, Min Free: 7512544 bytes, MaxAlloc: 7471092 bytes
+[ 282.153] [110503] [INF] [MEM] Free: 154884 bytes, Total: 256932 bytes, Min Free: 152044 bytes, MaxAlloc: 106484 bytes
+[ 282.154] [110504] [INF] [MEM] PSRAM: Free: 7512544 bytes, Total: 8388608 bytes, Min Free: 7512544 bytes, MaxAlloc: 7471092 bytes
+[ 292.280] [120548] [INF] [MEM] Free: 154884 bytes, Total: 256932 bytes, Min Free: 152044 bytes, MaxAlloc: 106484 bytes
+[ 292.280] [120549] [INF] [MEM] PSRAM: Free: 7512544 bytes, Total: 8388608 bytes, Min Free: 7512544 bytes, MaxAlloc: 7471092 bytes
+[ 302.303] [130593] [INF] [MEM] Free: 154884 bytes, Total: 256932 bytes, Min Free: 152044 bytes, MaxAlloc: 106484 bytes
+[ 302.303] [130594] [INF] [MEM] PSRAM: Free: 7512544 bytes, Total: 8388608 bytes, Min Free: 7512544 bytes, MaxAlloc: 7471092 bytes
+[ 312.328] [140638] [INF] [MEM] Free: 154884 bytes, Total: 256932 bytes, Min Free: 152044 bytes, MaxAlloc: 106484 bytes
+[ 312.328] [140639] [INF] [MEM] PSRAM: Free: 7512544 bytes, Total: 8388608 bytes, Min Free: 7512544 bytes, MaxAlloc: 7471092 bytes
+[ 322.354] [150683] [INF] [MEM] Free: 154884 bytes, Total: 256932 bytes, Min Free: 152044 bytes, MaxAlloc: 106484 bytes
+[ 322.354] [150684] [INF] [MEM] PSRAM: Free: 7512544 bytes, Total: 8388608 bytes, Min Free: 7512544 bytes, MaxAlloc: 7471092 bytes
+[ 332.381] [160728] [INF] [MEM] Free: 154884 bytes, Total: 256932 bytes, Min Free: 152044 bytes, MaxAlloc: 106484 bytes
+[ 332.381] [160729] [INF] [MEM] PSRAM: Free: 7512544 bytes, Total: 8388608 bytes, Min Free: 7512544 bytes, MaxAlloc: 7471092 bytes
+[ 342.501] [170773] [INF] [MEM] Free: 154884 bytes, Total: 256932 bytes, Min Free: 152044 bytes, MaxAlloc: 106484 bytes
+[ 342.501] [170774] [INF] [MEM] PSRAM: Free: 7512544 bytes, Total: 8388608 bytes, Min Free: 7512544 bytes, MaxAlloc: 7471092 bytes
+[ 352.528] [180818] [INF] [MEM] Free: 154884 bytes, Total: 256932 bytes, Min Free: 152044 bytes, MaxAlloc: 106484 bytes
+[ 352.528] [180819] [INF] [MEM] PSRAM: Free: 7512544 bytes, Total: 8388608 bytes, Min Free: 7512544 bytes, MaxAlloc: 7471092 bytes
+[ 362.552] [190863] [INF] [MEM] Free: 154884 bytes, Total: 256932 bytes, Min Free: 152044 bytes, MaxAlloc: 106484 bytes
+[ 362.552] [190864] [INF] [MEM] PSRAM: Free: 7512544 bytes, Total: 8388608 bytes, Min Free: 7512544 bytes, MaxAlloc: 7471092 bytes
+[ 372.573] [200908] [INF] [MEM] Free: 154884 bytes, Total: 256932 bytes, Min Free: 152044 bytes, MaxAlloc: 106484 bytes
+[ 372.573] [200909] [INF] [MEM] PSRAM: Free: 7512544 bytes, Total: 8388608 bytes, Min Free: 7512544 bytes, MaxAlloc: 7471092 bytes
+[ 382.594] [210953] [INF] [MEM] Free: 154884 bytes, Total: 256932 bytes, Min Free: 152044 bytes, MaxAlloc: 106484 bytes
+[ 382.594] [210954] [INF] [MEM] PSRAM: Free: 7512544 bytes, Total: 8388608 bytes, Min Free: 7512544 bytes, MaxAlloc: 7471092 bytes
+[ 392.721] [220998] [INF] [MEM] Free: 154884 bytes, Total: 256932 bytes, Min Free: 152044 bytes, MaxAlloc: 106484 bytes
+[ 392.721] [220999] [INF] [MEM] PSRAM: Free: 7512544 bytes, Total: 8388608 bytes, Min Free: 7512544 bytes, MaxAlloc: 7471092 bytes
+[ 402.744] [231043] [INF] [MEM] Free: 154884 bytes, Total: 256932 bytes, Min Free: 152044 bytes, MaxAlloc: 106484 bytes
+[ 402.744] [231044] [INF] [MEM] PSRAM: Free: 7512544 bytes, Total: 8388608 bytes, Min Free: 7512544 bytes, MaxAlloc: 7471092 bytes
+[ 412.769] [241088] [INF] [MEM] Free: 154884 bytes, Total: 256932 bytes, Min Free: 152044 bytes, MaxAlloc: 106484 bytes
+[ 412.769] [241089] [INF] [MEM] PSRAM: Free: 7512544 bytes, Total: 8388608 bytes, Min Free: 7512544 bytes, MaxAlloc: 7471092 bytes
+[ 422.791] [251133] [INF] [MEM] Free: 154884 bytes, Total: 256932 bytes, Min Free: 152044 bytes, MaxAlloc: 106484 bytes
+[ 422.791] [251134] [INF] [MEM] PSRAM: Free: 7512544 bytes, Total: 8388608 bytes, Min Free: 7512544 bytes, MaxAlloc: 7471092 bytes
+[ 432.914] [261178] [INF] [MEM] Free: 154884 bytes, Total: 256932 bytes, Min Free: 152044 bytes, MaxAlloc: 106484 bytes
+[ 432.914] [261179] [INF] [MEM] PSRAM: Free: 7512544 bytes, Total: 8388608 bytes, Min Free: 7512544 bytes, MaxAlloc: 7471092 bytes
+[ 442.942] [271223] [INF] [MEM] Free: 154884 bytes, Total: 256932 bytes, Min Free: 152044 bytes, MaxAlloc: 106484 bytes
+[ 442.943] [271224] [INF] [MEM] PSRAM: Free: 7512544 bytes, Total: 8388608 bytes, Min Free: 7512544 bytes, MaxAlloc: 7471092 bytes
+[ 452.967] [281268] [INF] [MEM] Free: 154884 bytes, Total: 256932 bytes, Min Free: 152044 bytes, MaxAlloc: 106484 bytes
+[ 452.968] [281269] [INF] [MEM] PSRAM: Free: 7512544 bytes, Total: 8388608 bytes, Min Free: 7512544 bytes, MaxAlloc: 7471092 bytes
+[ 462.989] [291313] [INF] [MEM] Free: 154884 bytes, Total: 256932 bytes, Min Free: 152044 bytes, MaxAlloc: 106484 bytes
+[ 462.989] [291314] [INF] [MEM] PSRAM: Free: 7512544 bytes, Total: 8388608 bytes, Min Free: 7512544 bytes, MaxAlloc: 7471092 bytes
