@@ -10,9 +10,10 @@ and rolls back on its own if it never confirms.
 
 > **Status: experimental.** The loader is written and passes phases 0–5: in QEMU, and on an
 > ESP32-S3 N16R8 dev board that runs Boox's real bootloader (hand-over, 200 deep-sleep wakes,
-> rollback, updates written by the running copy, and 190 power cuts during updates). It has **not** been installed on a Picco yet
-> (phase 7). CrossPoint support is written in the fork and released as `2.1.0-ab.1`; it has run on the dev
-> board behind the loader (phase 6a), but its A/B updates are untested on hardware (section 5). Don't install it on a device you can't recover over USB.
+> rollback, updates written by the running copy, and 190 power cuts during updates). It is installed on one Picco
+> (phase 7, in progress). CrossPoint support is written in the fork and released (latest `2.1.0-ab.3`). On one Picco
+> so far: install, reading, sleep and wake, and an SD card update from copy A to B work; Wi-Fi updates and the
+> rollback of a broken build are not tested yet (section 9). Install steps: section 8.2. Don't install it on a device you can't recover over USB.
 
 The design comes from *Picco A/B Loader: design, build, install and test plan* (draft 0.1,
 [`Picco AB Loader Plan.pdf`](Picco%20AB%20Loader%20Plan.pdf)). This README summarizes that plan and
@@ -209,9 +210,12 @@ the record layout with `static_assert`s, and its host tests check its records ag
 (PR #4 for 1–5, PR #5 for 6–9); work continues on the branch `picco-ota`. All are host-tested
 where testable and built for the Picco; GitHub CI builds the Picco on every push. The fork's
 first release, [`2.1.0-ab.1`](https://github.com/dbenjaminb/crosspoint-reader-picco-ota/releases/tag/2.1.0-ab.1)
-(marked experimental), carries the Picco image `crosspoint-2.1.0-ab.1-picco.bin`. Phase 6a (2026-12-20) ran it
-on the dev board behind the loader: it starts and runs, and goes into deep sleep. The A/B update paths and waking
-from CrossPoint's sleep are untested on hardware until phase 7 on the Picco.
+(marked experimental), carries the Picco image `crosspoint-2.1.0-ab.1-picco.bin`; the latest,
+[`2.1.0-ab.3`](https://github.com/dbenjaminb/crosspoint-reader-picco-ota/releases/tag/2.1.0-ab.3), is the same code
+with a new version number, for the Wi-Fi update test (`2.1.0-ab.2` was a local test build, never published). Phase 6a (2026-12-20) ran it
+on the dev board behind the loader: it starts and runs, and goes into deep sleep. On the Picco (phase 7, 2026-12-20) it
+installed behind the loader and passed reading, sleep and wake, and an SD update (A to B, trial, confirm);
+the Wi-Fi update and the rollback of a broken build are still to test.
 
 What the firmware does, in short:
 
@@ -349,15 +353,42 @@ Or let the scenario runner do the last part: `TARGET=board tools/phase0.py`.
    **Keep the backups private:** NVS can contain saved Wi-Fi details. `summary` only reads eFuses.
    Never run any `espefuse burn-*` command.
 3. Record the Boox bootloader's details (`esptool image-info` on 0x0–0x8000 of the backup).
-4. Install the loader, a boot state pointing at A, and the fork's latest Picco release as copy A
-   (`crosspoint-2.1.0-ab.1-picco.bin` from the fork's releases page; an upstream build has no
-   confirm step and no A/B marker):
+4. Get the latest Picco release of the fork, currently
+   [`2.1.0-ab.3`](https://github.com/dbenjaminb/crosspoint-reader-picco-ota/releases/tag/2.1.0-ab.3)
+   (asset `crosspoint-2.1.0-ab.3-picco.bin`). Use this fork's build: an upstream CrossPoint build
+   has no confirm step and no A/B marker, so the loader would keep rolling it back.
    ```sh
-   loader/build.sh picco
-   python3 tools/mkstate.py --active A --img-a crosspoint-2.1.0-ab.1-picco.bin -o out/state.bin
-   esptool write-flash 0xE0000 out/loader-picco.bin 0xF0000 out/state.bin 0x100000 crosspoint-2.1.0-ab.1-picco.bin
-   esptool verify-flash 0xE0000 out/loader-picco.bin 0xF0000 out/state.bin 0x100000 crosspoint-2.1.0-ab.1-picco.bin
+   V=2.1.0-ab.3
+   gh release download $V -R dbenjaminb/crosspoint-reader-picco-ota -p "crosspoint-$V-picco.bin"
+   # or download it from the release page in a browser
+   strings crosspoint-$V-picco.bin | grep -c 'CROSSPOINT-AB-V1:picco;'   # must print 1
+   esptool --chip esp32s3 image-info crosspoint-$V-picco.bin             # checksum and hash: valid
    ```
+5. Build the Picco loader and a boot state that names this image as copy A, then write all three
+   and read them back. Nothing below 0xE0000 (Boox's bootloader, partition table, NVS, the
+   `safeboot` recovery app) is touched.
+   ```sh
+   . ~/esp/esp-idf-v5.5.5/export.sh && loader/build.sh picco     # out/loader-picco.bin (silent build)
+   python3 tools/mkstate.py --active A --img-a crosspoint-$V-picco.bin -o out/state.bin
+   PORT=/dev/ttyACM0     # the Picco's USB (303a:1001); macOS: /dev/cu.usbmodem*
+   esptool --chip esp32s3 -p $PORT --after no-reset write-flash --flash-mode keep --flash-freq keep \
+       --flash-size keep 0xE0000 out/loader-picco.bin 0xF0000 out/state.bin 0x100000 crosspoint-$V-picco.bin
+   esptool --chip esp32s3 -p $PORT verify-flash \
+       0xE0000 out/loader-picco.bin 0xF0000 out/state.bin 0x100000 crosspoint-$V-picco.bin
+   ```
+   The write takes about 30 s. `verify-flash` resets the Picco when it is done.
+6. Check it: CrossPoint starts as before (books, settings and Wi-Fi on the SD card and in NVS are
+   kept), and **Settings → About** shows *Firmware Copy* A. The Picco loader prints nothing; its
+   only visible sign is that About shows a copy.
+
+**Updating after that** needs no computer:
+- **SD card:** copy a newer `crosspoint-…-picco.bin` from the fork's releases to the card (CrossPoint's
+  USB file transfer works), then *Settings → SD Card Firmware Update* and pick it. It goes into the other copy,
+  restarts on trial and confirms itself at the first screen; About then shows the other copy.
+- **Wi-Fi:** *Settings → Check for Updates* offers the fork's latest release when it is newer than the running
+  version, downloads it to the SD card (about 6 MB free needed) and installs it the same way.
+- If a new copy doesn't reach the Home screen or a book within three starts, the loader returns to the
+  previous copy by itself.
 
 ### 8.3 Removing it
 
@@ -380,7 +411,7 @@ Each phase must pass before the next one starts. Serial logs of every run go in 
 | 4. Updates | N16R8 | `tools/phase4.py`: app_a receives B over serial, verifies, starts a trial; B confirms | B becomes VALID; a second update returns to A | **Pass** (9/9, incl. a 5.25 MB image and 20 updates in a row) |
 | 5. Power cuts | N16R8 | `tools/phase5.py`: the Pi cuts the board's USB power (`tools/usbpower.py`) during erase, write, verify, record write and trial boot; ≥ 20 cuts per point | Always boots a working copy; never needs USB recovery | **Pass** 190/190 (`tools/phase5.py`): 20 cuts each during erase, write, verify, the TRIAL record write, the trial boot and the confirm; 10 late in the write; 5 each with a record left erased or half written; 40 more aimed inside the 17 ms record writes. Every cut: board came back by itself on the old copy or the confirmed new one, and the next update worked |
 | 6. Real image | N16R8 | `crosspoint-2.1.0-ab.1-picco.bin` in copy A | CrossPoint's start-up log appears | Phase 6a **Pass** (2026-12-20, no SD): hand-over, start-up, 10-min auto-sleep. Wake from CrossPoint's sleep not seen on the dev board (BOOT = GPIO0 did not wake it): checked in phase 7. Full phase 6 (SD) skipped |
-| 7. Picco | Picco | Install as in 8.2; read, sleep and wake 50 times; SD update, Wi-Fi update, then a deliberately broken build | Everything works as before; the broken build rolls back on its own | To do |
+| 7. Picco | Picco | Install as in 8.2; read, sleep and wake 50 times; SD update, Wi-Fi update, then a deliberately broken build | Everything works as before; the broken build rolls back on its own | **In progress** (2026-12-20): installed with 2.1.0-ab.1 in copy A; reading, sleep/wake on battery, SD update to copy B (written and verified in 25 s, trial, confirmed at 4 s) pass. To do: Wi-Fi update (2.1.0-ab.3), 50 sleep/wake cycles, broken build, wake time |
 
 Phase 4 scenarios: `guard` (every write outside the other slot is refused), `round_trip` (A→B→A with
 new versions), `bad_sha`, `bad_image`, `truncated` and `oversize` (refused, nothing changes),
