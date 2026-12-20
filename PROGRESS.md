@@ -79,7 +79,7 @@ Status 2026-12-20 11:20. Phase 7 on the Picco in progress; stopped for the day.
 - **Fork:** `develop` is the only branch (local checkout too), at fa52aa52 (PR #7 merged). PRs: #4 (1-5), #5 (6-9), #6 (version 2.1.0-ab.3 + docs, 379a29cf), #7 (phase 7 docs). `platformio.ini` version `2.1.0-ab.3`. CI builds the Picco + host tests + clang-format + cppcheck on every push/PR; release workflow builds all 10 boards (~26 min).
 - **Releases:** `2.1.0-ab.1` and `2.1.0-ab.3` (latest; same code, version only). Both Picco assets checked (marker, version, checksum/hash). `2.1.0-ab.2` was a local test build, never published.
 - **This repo:** all committed and pushed. README §8.2 = full install guide for the latest release; §9 has "Phase 7 on the Picco". Phases 0-5 and 6a pass.
-- **Rule slip 2026-12-20:** three fork commits got a `Co-Authored-By` trailer against the "no co-author line in fork commits" rule (1c1a6a41 version bump = the 2.1.0-ab.3 tag, 8629c578, efa3ba84). Already merged and tagged; left as is unless the user wants history rewritten. Don't add the trailer to fork commits.
+- **Rule slip 2026-12-20:** three fork commits got a `Co-Authored-By` trailer against the "no co-author line in fork commits" rule (1c1a6a41 version bump = the 2.1.0-ab.3 tag, 8629c578, efa3ba84). User decided 2026-12-20: leave them as they are; they will deal with it if merging into upstream CrossPoint. Don't add the trailer to fork commits.
 
 ### To do, in order
 
