@@ -283,9 +283,12 @@ the record layout with `static_assert`s, and its host tests check its records ag
 (PR #4 for 1–5, PR #5 for 6–9, PR #6 for the 2.1.0-ab.3 version and docs); work continues on `develop`. All are host-tested
 where testable and built for the Picco; GitHub CI builds the Picco on every push. The fork's
 first release, [`2.1.0-ab.1`](https://github.com/dbenjaminb/crosspoint-reader-picco-ota/releases/tag/2.1.0-ab.1)
-(marked experimental), carries the Picco image `crosspoint-2.1.0-ab.1-picco.bin`. Phase 6a (2026-12-20) ran it
-on the dev board behind the loader: it starts and runs, and goes into deep sleep. The A/B update paths and waking
-from CrossPoint's sleep are untested on hardware until phase 7 on the Picco.
+(marked experimental), carries the Picco image `crosspoint-2.1.0-ab.1-picco.bin`; the latest,
+[`2.1.0-ab.3`](https://github.com/dbenjaminb/crosspoint-reader-picco-ota/releases/tag/2.1.0-ab.3), is the same code
+with a new version number (`2.1.0-ab.2` was a local test build, never published). Phase 6a (2026-12-20) ran it
+on the dev board behind the loader: it starts and runs, and goes into deep sleep. On the Picco (phase 7, 2026-12-20) it
+installed behind the loader and passed reading, sleep and wake, an SD update (A to B) and a Wi-Fi update to
+`2.1.0-ab.3` (B to A), each with trial and confirm; the rollback of a broken build is still to test.
 
 What the firmware does, in short:
 
