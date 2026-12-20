@@ -1,0 +1,56 @@
+[   0.001] --- opened /dev/ttyACM0
+[   0.502] ESP-ROM:esp32s3-20210327
+[   0.502] Build:Mar 27 2021
+[   0.502] rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+[   0.502] SPIWP:0xee
+[   0.502] mode:DIO, clock div:1
+[   0.502] load:0x3fce2820,len:0x640
+[   0.502] load:0x403c8700,len:0xc84
+[   0.502] load:0x403cb700,len:0x2924
+[   0.502] entry 0x403c8898
+[   0.502] I (37) boot: ESP-IDF v5.5.5 2nd stage bootloader
+[   0.502] I (38) boot: compile time Dec 19 2026 05:23:14
+[   0.502] I (38) boot: Multicore bootloader
+[   0.502] I (38) boot: chip revision: v0.2
+[   0.502] I (41) boot: efuse block revision: v1.4
+[   0.502] I (44) boot.esp32s3: Boot SPI Speed : 80MHz
+[   0.502] I (48) boot.esp32s3: SPI Mode       : QIO
+[   0.502] I (52) boot.esp32s3: SPI Flash Size : 16MB
+[   0.502] I (56) boot: Enabling RNG early entropy source...
+[   0.502] I (60) pldr: Picco A/B loader stage 2, built Dec 20 2026 07:33:17
+[   0.502] I (66) pldr: record seq=1 sector=0 active=A state=VALID fallback=B tries=0/3
+[   0.502] I (73) pldr: booting copy A at 0x100000
+[   0.602] I (76) esp_image: segment 0: paddr=00100020 vaddr=3c2c0020 size=23ffe0h (2359264) map
+[   0.603] I (84) esp_image: segment 1: paddr=00340008 vaddr=3fc9e200 size=07d34h ( 32052) load
+[   0.603] I (93) esp_image: segment 2: paddr=00347d44 vaddr=40374000 size=082d4h ( 33492) load
+[   0.603] I (101) esp_image: segment 3: paddr=00350020 vaddr=42000020 size=2bc930h (2869552) map
+[   0.603] I (106) esp_image: segment 4: paddr=0060c958 vaddr=4037c2d4 size=11ea4h ( 73380) load
+[   0.603] I (119) esp_image: segment 5: paddr=0061e804 vaddr=5000179c size=00020h (    32) load
+[   0.603] I (122) esp_image: segment 6: paddr=0061e82c vaddr=600fe000 size=00060h (    96) load
+[   0.603] I (129) boot: Loaded app from partition at offset 0x100000
+[   0.603] I (134) boot: Disabling RNG early entropy source...
+[   0.603] E (11) gpio: gpio_isr_handler_remove(576): GPIO isr service is not installed, call gpio_install_isr_service() first
+[   0.703] [    76][E][esp32-hal-i2c-ng.c:275] i2cWrite(): i2c_master_transmit failed: [259] ESP_ERR_INVALID_STATE
+[   0.803] [   205][E][esp32-hal-i2c-ng.c:275] i2cWrite(): i2c_master_transmit failed: [259] ESP_ERR_INVALID_STATE
+[   1.004] [   334][E][esp32-hal-i2c-ng.c:275] i2cWrite(): i2c_master_transmit failed: [259] ESP_ERR_INVALID_STATE
+[   1.104] [   464][E][esp32-hal-i2c-ng.c:372] i2cWriteReadNonStop(): i2c_master_transmit_receive failed: [259] ESP_ERR_INVALID_STATE
+[   1.104] [   475][E][Wire.cpp:532] requestFrom(): i2cWriteReadNonStop returned Error 259
+[   1.104] [   482][E][esp32-hal-i2c-ng.c:372] i2cWriteReadNonStop(): i2c_master_transmit_receive failed: [259] ESP_ERR_INVALID_STATE
+[   1.104] [   493][E][Wire.cpp:532] requestFrom(): i2cWriteReadNonStop returned Error 259
+[   1.104] [   500][E][esp32-hal-i2c-ng.c:372] i2cWriteReadNonStop(): i2c_master_transmit_receive failed: [259] ESP_ERR_INVALID_STATE
+[   1.104] [   511][E][Wire.cpp:532] requestFrom(): i2cWriteReadNonStop returned Error 259
+[   1.104] [   518][E][esp32-hal-i2c-ng.c:372] i2cWriteReadNonStop(): i2c_master_transmit_receive failed: [259] ESP_ERR_INVALID_STATE
+[   1.104] [   529][E][Wire.cpp:532] requestFrom(): i2cWriteReadNonStop returned Error 259
+[   1.204] [   536][E][esp32-hal-i2c-ng.c:372] i2cWriteReadNonStop(): i2c_master_transmit_receive failed: [259] ESP_ERR_INVALID_STATE
+[   1.205] [   547][E][Wire.cpp:532] requestFrom(): i2cWriteReadNonStop returned Error 259
+[   1.205] [   554][E][esp32-hal-i2c-ng.c:372] i2cWriteReadNonStop(): i2c_master_transmit_receive failed: [259] ESP_ERR_INVALID_STATE
+[   1.205] [   565][E][Wire.cpp:532] requestFrom(): i2cWriteReadNonStop returned Error 259
+[   1.205] [   572][E][esp32-hal-i2c-ng.c:372] i2cWriteReadNonStop(): i2c_master_transmit_receive failed: [259] ESP_ERR_INVALID_STATE
+[   1.205] [   583][E][Wire.cpp:532] requestFrom(): i2cWriteReadNonStop returned Error 259
+[   1.205] [   591][E][esp32-hal-i2c-ng.c:372] i2cWriteReadNonStop(): i2c_master_transmit_receive failed: [259] ESP_ERR_INVALID_STATE
+[   1.205] [   602][E][Wire.cpp:532] requestFrom(): i2cWriteReadNonStop returned Error 259
+[   1.205] [   619][E][esp32-hal-i2c-ng.c:372] i2cWriteReadNonStop(): i2c_master_transmit_receive failed: [259] ESP_ERR_INVALID_STATE
+[   1.205] [   629][E][Wire.cpp:532] requestFrom(): i2cWriteReadNonStop returned Error 259
+[   1.305] [   646][E][esp32-hal-i2c-ng.c:372] i2cWriteReadNonStop(): i2c_master_transmit_receive failed: [259] ESP_ERR_INVALID_STATE
+[   1.305] [   657][E][Wire.cpp:532] requestFrom(): i2cWriteReadNonStop returned Error 259
+[  60.419] �

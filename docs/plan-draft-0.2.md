@@ -4,7 +4,7 @@
 without changing its bootloader, partition table or safeboot**
 
 Draft 0.2 · 19 December 2026 · Prepared for Benjamin ·
-**Status: phases 0–4 pass on an ESP32-S3 N16R8 dev board running Boox's own bootloader; not yet
+**Status: phases 0–5 and 6a pass on an ESP32-S3 N16R8 dev board running Boox's own bootloader; not yet
 installed on a Picco**
 
 Draft 0.1 is [`Picco AB Loader Plan.pdf`](../Picco%20AB%20Loader%20Plan.pdf). This draft folds in
@@ -246,7 +246,7 @@ GPIO with its output disabled, and U0RXD is disconnected. An app that uses UART0
 silent and deaf, which looks like a hang. The test apps (and the dev build of the loader, which logs
 on UART0) re-attach GPIO43/44 first thing. This happens with or without the loader, so it changes
 nothing for CrossPoint. CrossPoint's console shows up as native USB on the Picco (303a:4001), so it
-is probably unaffected; check in phase 6.
+is probably unaffected; phase 6a confirmed its log arrives on native USB (303a:1001 on the dev board).
 
 Also found: Boox's bootloader switches the flash to QIO at runtime, though its image header says DIO.
 Stage 2 leaves the flash mode alone.
@@ -283,8 +283,9 @@ the record layout with `static_assert`s, and its host tests check its records ag
 (PR #4 for 1–5, PR #5 for 6–9); work continues on the branch `picco-ota`. All are host-tested
 where testable and built for the Picco; GitHub CI builds the Picco on every push. The fork's
 first release, [`2.1.0-ab.1`](https://github.com/dbenjaminb/crosspoint-reader-picco-ota/releases/tag/2.1.0-ab.1)
-(marked experimental), carries the Picco image `crosspoint-2.1.0-ab.1-picco.bin`. None of it is tested on
-hardware yet (that is phase 6 on the dev board, then phase 7 on the Picco).
+(marked experimental), carries the Picco image `crosspoint-2.1.0-ab.1-picco.bin`. Phase 6a (2026-12-20) ran it
+on the dev board behind the loader: it starts and runs, and goes into deep sleep. The A/B update paths and waking
+from CrossPoint's sleep are untested on hardware until phase 7 on the Picco.
 
 What the firmware does, in short:
 
@@ -436,7 +437,7 @@ Each phase must pass before the next starts. Serial logs of every run are in `do
 | 3. Rollback | N16R8 | Trial of a B that crashes before confirming | After 3 tries the loader writes a VALID record for A and boots it | **Pass** (`trial_b_crash_rollback`) |
 | 4. Updates | N16R8 | `tools/phase4.py`: the running app receives the other copy over serial, verifies it, starts a trial; the new copy confirms. Also refused uploads, the write guard, a 5.25 MB image, 20 updates in a row | B becomes VALID; a second update returns to A; bad uploads change nothing | **Pass** 9/9 |
 | 5. Power cuts | N16R8 | Cut power at chosen points during erase, write, verify, record write and the trial boot; at least 20 cuts per point. Power switched by the host: the Pi 4's own USB port power (`tools/usbpower.py`) | Always boots a working copy; never needs USB recovery | **Pass** 190/190 (`tools/phase5.py`): 20 cuts each during erase, write, verify, the TRIAL record write, the trial boot and the confirm; 10 late in the write; 5 each with a record left erased or half written; 40 more aimed inside the 17 ms record writes. Every cut: board came back by itself on the old copy or the confirmed new one, and the next update worked |
-| 6. Real image | N16R8 | `crosspoint-2.1.0-ab.1-picco.bin` in copy A | CrossPoint's start-up log appears. Missing-hardware errors after that are expected | On hold |
+| 6. Real image | N16R8 | `crosspoint-2.1.0-ab.1-picco.bin` in copy A | CrossPoint's start-up log appears. Missing-hardware errors after that are expected | Phase 6a **Pass** (2026-12-20, no SD): hand-over, start-up, 10-min auto-sleep. Wake from CrossPoint's sleep not seen on the dev board (BOOT = GPIO0 did not wake it): checked in phase 7. Full phase 6 (SD) skipped |
 | 7. Picco | Picco | Install as in 8.2. Read, sleep and wake 50 times, SD update, Wi-Fi update, then a deliberately broken build. Measure wake time with and without the loader | Everything works as before; the broken build rolls back on its own; wakes are not slower | Not started |
 
 *Changed:* timings come from the app's own timestamp (time since reset at `app_main`), so no GPIO
