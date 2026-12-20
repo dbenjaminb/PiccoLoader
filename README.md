@@ -11,8 +11,8 @@ and rolls back on its own if it never confirms.
 > **Status: experimental.** The loader is written and passes phases 0–5: in QEMU, and on an
 > ESP32-S3 N16R8 dev board that runs Boox's real bootloader (hand-over, 200 deep-sleep wakes,
 > rollback, updates written by the running copy, and 190 power cuts during updates). It has **not** been installed on a Picco yet
-> (phase 7), and CrossPoint support is still being built in the fork (section 5). Don't install it on a device you
-> can't recover over USB.
+> (phase 7). CrossPoint support is written in the fork and released as `2.1.0-ab.1`, but not
+> yet run on any hardware (section 5). Don't install it on a device you can't recover over USB.
 
 The design comes from *Picco A/B Loader: design, build, install and test plan* (draft 0.1,
 [`Picco AB Loader Plan.pdf`](Picco%20AB%20Loader%20Plan.pdf)). This README summarizes that plan and
@@ -205,11 +205,12 @@ loader and for the boot-state record (`common/boot_state/include/boot_state.h`);
 the record layout with `static_assert`s, and its host tests check its records against
 `tools/mkstate.py`'s.
 
-**Status (2026-12-19):** changes 1–6 are done: 1–5 merged into the fork's `develop` (PR #4),
-6 on its working branch `picco-ota`, where the remaining changes (7–9) are made; change 9 is
-in review. All are host-tested where testable and built for the Picco; GitHub CI builds the
-Picco on every push to `picco-ota`. None is tested on hardware yet (that is phase 6 on the dev
-board, then phase 7 on the Picco).
+**Status (2026-12-20):** changes 1–9 are done, reviewed and merged into the fork's `develop`
+(PR #4 for 1–5, PR #5 for 6–9); work continues on the branch `picco-ota`. All are host-tested
+where testable and built for the Picco; GitHub CI builds the Picco on every push. The fork's
+first release, [`2.1.0-ab.1`](https://github.com/dbenjaminb/crosspoint-reader-picco-ota/releases/tag/2.1.0-ab.1)
+(marked experimental), carries the Picco image `crosspoint-2.1.0-ab.1-picco.bin`. None of it is tested on
+hardware yet (that is phase 6 on the dev board, then phase 7 on the Picco).
 
 What the firmware does, in short:
 
@@ -236,9 +237,13 @@ What the firmware does, in short:
 6. **Refuse images without the A/B marker** (`CROSSPOINT-AB-V1:picco;`, carried by every Picco
    build of the fork): an upstream build has no confirm step and would roll back after three
    starts, so it is refused before anything is written.
-7. Still to come: Wi-Fi updates download to the SD card and use the SD path, from the fork's
-   own releases; *About* shows the running copy; the version check orders pre-release
-   suffixes (`2.1.0-ab.1` < `2.1.0-ab.2` < `2.1.0`; in review).
+7. **Wi-Fi updates** (*Check for updates*, shown wherever the SD update is) fetch the fork's
+   own latest release, download the Picco image to the SD card (about 6 MB free needed) and
+   install it through the SD path, so the same checks apply; the file is deleted afterwards.
+8. **About** shows the running copy (`A`, `B`, `(on trial)`, or `Single (no A/B loader)`).
+9. **Version check** orders pre-releases within one series (`2.1.0-ab.1` < `2.1.0-ab.2` <
+   `2.1.0`). Release rules: tag exactly `2.1.0-ab.N` (no `v`), a normal GitHub release, no
+   release-candidate builds.
 
 CrossPoint's normal USB upload and web installer write at 0xE0000, which replaces the loader
 with a plain install: a safe way back (section 8.3), but it ends A/B updates.
@@ -343,12 +348,14 @@ Or let the scenario runner do the last part: `TARGET=board tools/phase0.py`.
    **Keep the backups private:** NVS can contain saved Wi-Fi details. `summary` only reads eFuses.
    Never run any `espefuse burn-*` command.
 3. Record the Boox bootloader's details (`esptool image-info` on 0x0–0x8000 of the backup).
-4. Install the loader, a boot state pointing at A, and the current CrossPoint release as copy A:
+4. Install the loader, a boot state pointing at A, and the fork's latest Picco release as copy A
+   (`crosspoint-2.1.0-ab.1-picco.bin` from the fork's releases page; an upstream build has no
+   confirm step and no A/B marker):
    ```sh
    loader/build.sh picco
-   python3 tools/mkstate.py --active A --img-a crosspoint-2.1.0-picco.bin -o out/state.bin
-   esptool write-flash 0xE0000 out/loader-picco.bin 0xF0000 out/state.bin 0x100000 crosspoint-2.1.0-picco.bin
-   esptool verify-flash 0xE0000 out/loader-picco.bin 0xF0000 out/state.bin 0x100000 crosspoint-2.1.0-picco.bin
+   python3 tools/mkstate.py --active A --img-a crosspoint-2.1.0-ab.1-picco.bin -o out/state.bin
+   esptool write-flash 0xE0000 out/loader-picco.bin 0xF0000 out/state.bin 0x100000 crosspoint-2.1.0-ab.1-picco.bin
+   esptool verify-flash 0xE0000 out/loader-picco.bin 0xF0000 out/state.bin 0x100000 crosspoint-2.1.0-ab.1-picco.bin
    ```
 
 ### 8.3 Removing it
@@ -371,7 +378,7 @@ Each phase must pass before the next one starts. Serial logs of every run go in 
 | 3. Rollback | N16R8 | Trial of a B that crashes before confirming | After 3 tries the loader writes a VALID record for A and boots it | **Pass** (`trial_b_crash_rollback`) |
 | 4. Updates | N16R8 | `tools/phase4.py`: app_a receives B over serial, verifies, starts a trial; B confirms | B becomes VALID; a second update returns to A | **Pass** (9/9, incl. a 5.25 MB image and 20 updates in a row) |
 | 5. Power cuts | N16R8 | `tools/phase5.py`: the Pi cuts the board's USB power (`tools/usbpower.py`) during erase, write, verify, record write and trial boot; ≥ 20 cuts per point | Always boots a working copy; never needs USB recovery | **Pass** 190/190 (`tools/phase5.py`): 20 cuts each during erase, write, verify, the TRIAL record write, the trial boot and the confirm; 10 late in the write; 5 each with a record left erased or half written; 40 more aimed inside the 17 ms record writes. Every cut: board came back by itself on the old copy or the confirmed new one, and the next update worked |
-| 6. Real image | N16R8 | `crosspoint-2.1.0-picco.bin` in copy A | CrossPoint's start-up log appears | To do |
+| 6. Real image | N16R8 | `crosspoint-2.1.0-ab.1-picco.bin` in copy A | CrossPoint's start-up log appears | To do |
 | 7. Picco | Picco | Install as in 8.2; read, sleep and wake 50 times; SD update, Wi-Fi update, then a deliberately broken build | Everything works as before; the broken build rolls back on its own | To do |
 
 Phase 4 scenarios: `guard` (every write outside the other slot is refused), `round_trip` (A→B→A with
@@ -444,8 +451,8 @@ These came up while building and testing, and will go into draft 0.2:
 | Boox bootloader behaviour | Image checks, rollback setting and watchdog | Version known (5.5.4); no boot log exists, so test behaviour on the dev board |
 | Bootloader watchdog | The RTC watchdog keeps running into the app | Stage 2 re-arms it in `bootloader_init()`; full checks must stay well under its timeout |
 | Protected-write check | The prebuilt core aborts on writes inside the running partition | **Implemented in the fork** (change 2): link-time wrap of `esp_partition_main_flash_region_safe`, allowing only the inactive copy and the boot state under the loader. Not yet tested on hardware |
-| Update source | Upstream builds can't confirm a trial, so they roll back | **Decided:** Picco builds update from the fork's releases (fork change 7, to do) and refuse images without the A/B marker (change 6, **implemented**, not yet tested on hardware) |
-| Version scheme | CrossPoint's version check can't order pre-release suffixes (`2.1.0-ab.1` = `2.1.0-ab.2`) | **Decided:** extend the check to order pre-release suffixes (fork change 9) |
+| Update source | Upstream builds can't confirm a trial, so they roll back | **Decided:** Picco builds update from the fork's releases (fork change 7, **implemented**, not yet tested on hardware) and refuse images without the A/B marker (change 6, **implemented**, not yet tested on hardware) |
+| Version scheme | CrossPoint's version check can't order pre-release suffixes (`2.1.0-ab.1` = `2.1.0-ab.2`) | **Decided:** extend the check to order pre-release suffixes (fork change 9, **implemented**) |
 | RAM window | Stage 2 must never overlap CrossPoint's segments | Linked from IDF 5.5.5's bootloader script; IDF checks overlaps at runtime |
 | Image growth | A copy is limited to 7.125 MiB | `mkflash.sh` fails above 7 MiB; CrossPoint's build should too |
 | Assumptions in CrossPoint | Code may expect its image at partition offset 0 | **Audited** in the fork's reference page ("Code this touches"): `runningPartitionChipId()` reads the loader's header (same chip id, fine); no `getSketchSize()` / `getSketchMD5()` |
