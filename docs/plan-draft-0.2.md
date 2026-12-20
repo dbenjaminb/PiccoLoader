@@ -5,7 +5,7 @@ without changing its bootloader, partition table or safeboot**
 
 Draft 0.2 · 19 December 2026 · Prepared for Benjamin ·
 **Status: phases 0–5 and 6a pass on an ESP32-S3 N16R8 dev board running Boox's own bootloader; phase 7
-on the Picco in progress (installed; SD update passes)**
+on the Picco in progress (installed; SD and Wi-Fi updates pass)**
 
 Draft 0.1 is [`Picco AB Loader Plan.pdf`](../Picco%20AB%20Loader%20Plan.pdf). This draft folds in
 the review notes and everything that building and testing the loader found. The code is in this
@@ -432,7 +432,7 @@ Each phase must pass before the next starts. Serial logs of every run are in `do
 | 4. Updates | N16R8 | `tools/phase4.py`: the running app receives the other copy over serial, verifies it, starts a trial; the new copy confirms. Also refused uploads, the write guard, a 5.25 MB image, 20 updates in a row | B becomes VALID; a second update returns to A; bad uploads change nothing | **Pass** 9/9 |
 | 5. Power cuts | N16R8 | Cut power at chosen points during erase, write, verify, record write and the trial boot; at least 20 cuts per point. Power switched by the host: the Pi 4's own USB port power (`tools/usbpower.py`) | Always boots a working copy; never needs USB recovery | **Pass** 190/190 (`tools/phase5.py`): 20 cuts each during erase, write, verify, the TRIAL record write, the trial boot and the confirm; 10 late in the write; 5 each with a record left erased or half written; 40 more aimed inside the 17 ms record writes. Every cut: board came back by itself on the old copy or the confirmed new one, and the next update worked |
 | 6. Real image | N16R8 | `crosspoint-2.1.0-ab.1-picco.bin` in copy A | CrossPoint's start-up log appears. Missing-hardware errors after that are expected | Phase 6a **Pass** (2026-12-20, no SD): hand-over, start-up, 10-min auto-sleep. Wake from CrossPoint's sleep not seen on the dev board (BOOT = GPIO0 did not wake it): checked in phase 7. Full phase 6 (SD) skipped |
-| 7. Picco | Picco | Install as in 8.2. Read, sleep and wake 50 times, SD update, Wi-Fi update, then a deliberately broken build. Measure wake time with and without the loader | Everything works as before; the broken build rolls back on its own; wakes are not slower | **In progress** (2026-12-20): install, reading, sleep/wake on battery, SD update A to B pass; Wi-Fi update, 50 cycles, broken build, wake time to do |
+| 7. Picco | Picco | Install as in 8.2. Read, sleep and wake 50 times, SD update, Wi-Fi update, then a deliberately broken build. Measure wake time with and without the loader | Everything works as before; the broken build rolls back on its own; wakes are not slower | **In progress** (2026-12-20): install, reading, sleep/wake on battery, SD update A to B and Wi-Fi update B to A (2.1.0-ab.3) pass; 50 cycles, broken build, wake time to do. Details: README section 9, "Phase 7 on the Picco" |
 
 *Changed:* timings come from the app's own timestamp (time since reset at `app_main`), so no GPIO
 toggle is needed.
