@@ -28,7 +28,12 @@ mkdir -p "$ROOT/out" "$B"
 STAGE2="$B/bootloader/bootloader.bin"
 
 S1="$ROOT/loader/stage1"; O="$B/stage1"; mkdir -p "$O"
-VERSION="$(date -u +%Y%m%d)-$VARIANT"
+# The release tag (v0.1.0-alpha) when built from one, else tag-commits-hash or a
+# bare hash; LOADER_VERSION overrides. The app descriptor field holds 31 chars.
+VERSION="${LOADER_VERSION:-$(git -C "$ROOT" describe --tags --always --dirty 2>/dev/null || date -u +%Y%m%d)}-$VARIANT"
+if [ "${#VERSION}" -gt 31 ]; then
+  echo "version '$VERSION' is over 31 characters" >&2; exit 1
+fi
 xtensa-esp32s3-elf-gcc -Os -mlongcalls -ffreestanding -fno-builtin -nostdlib -Wall -Wextra -Werror \
   -DSTAGE2_BIN="\"$STAGE2\"" -DLOADER_VERSION="\"$VERSION\"" \
   -T "$S1/stage1.ld" -Wl,--gc-sections -Wl,-Map="$O/stage1.map" \
