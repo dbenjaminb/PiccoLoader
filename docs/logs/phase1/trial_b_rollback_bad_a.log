@@ -1,6 +1,6 @@
 ESP-ROM:esp32s3-20210327
 Build:Mar 27 2021
-rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+rst:0x1 (POWERON),boot:0x9 (SPI_FAST_FLASH_BOOT)
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce2820,len:0x640
@@ -8,7 +8,7 @@ load:0x403c8700,len:0xc84
 load:0x403cb700,len:0x2924
 entry 0x403c8898
 I (37) boot: ESP-IDF v5.5.5 2nd stage bootloader
-I (38) boot: compile time Dec 19 2026 05:23:14
+I (38) boot: compile time Dec 21 2026 06:08:21
 I (38) boot: Multicore bootloader
 I (38) boot: chip revision: v0.2
 I (41) boot: efuse block revision: v1.4
@@ -16,17 +16,17 @@ I (44) boot.esp32s3: Boot SPI Speed : 80MHz
 I (48) boot.esp32s3: SPI Mode       : QIO
 I (52) boot.esp32s3: SPI Flash Size : 16MB
 I (56) boot: Enabling RNG early entropy source...
-I (60) pldr: Picco A/B loader stage 2, built Dec 20 2026 07:33:17
+I (60) pldr: Picco A/B loader stage 2, built Dec 21 2026 06:08:24
 I (66) pldr: record seq=1 sector=0 active=B state=TRIAL fallback=A tries=0/3
-I (93) pldr: slot B: SHA-256 ok, 254512 bytes
+I (93) pldr: slot B: SHA-256 ok, 254528 bytes
 I (93) pldr: booting copy B at 0x820000
 I (94) esp_image: segment 0: paddr=00820020 vaddr=3c020020 size=0c734h ( 50996) map
 I (97) esp_image: segment 1: paddr=0082c75c vaddr=3fc94600 size=03028h ( 12328) load
 I (105) esp_image: segment 2: paddr=0082f78c vaddr=40374000 size=0088ch (  2188) load
-I (112) esp_image: segment 3: paddr=00830020 vaddr=42000020 size=1e3f4h (123892) map
-I (120) esp_image: segment 4: paddr=0084e41c vaddr=4037488c size=0fd44h ( 64836) load
-I (131) esp_image: segment 5: paddr=0085e168 vaddr=50000000 size=0002ch (    44) load
-I (135) esp_image: segment 6: paddr=0085e19c vaddr=600fe000 size=0006ch (   108) load
+I (112) esp_image: segment 3: paddr=00830020 vaddr=42000020 size=1e408h (123912) map
+I (120) esp_image: segment 4: paddr=0084e430 vaddr=4037488c size=0fd44h ( 64836) load
+I (132) esp_image: segment 5: paddr=0085e17c vaddr=50000000 size=0002ch (    44) load
+I (135) esp_image: segment 6: paddr=0085e1b0 vaddr=600fe000 size=0006ch (   108) load
 I (142) boot: Loaded app from partition at offset 0x820000
 I (147) boot: Disabling RNG early entropy source...
 I (164) cpu_start: Multicore app
@@ -35,9 +35,9 @@ I (173) cpu_start: Pro cpu start user code
 I (173) cpu_start: cpu freq: 160000000 Hz
 I (174) app_init: Application information:
 I (178) app_init: Project name:     testapp
-I (182) app_init: App version:      f6135ca-dirty
-I (186) app_init: Compile time:     Dec 19 2026 08:24:46
-I (192) app_init: ELF file SHA256:  965e0ec1a...
+I (182) app_init: App version:      f0b52a2-dirty
+I (187) app_init: Compile time:     Dec 21 2026 06:11:27
+I (192) app_init: ELF file SHA256:  819578f72...
 I (196) app_init: ESP-IDF:          v5.5.5
 I (200) efuse_init: Min chip rev:     v0.0
 I (204) efuse_init: Max chip rev:     v0.99 
@@ -56,20 +56,20 @@ I (288) main_task: Calling app_main()
 TESTAPP app=B ver=1 big=0 variant=crash slot=B addr=0x82a510 boot=1 rtc=1 reset=POWERON wake=0 state=TRIAL seq=1 active=B fallback=A tries_used=1/3 sector=0 t_app_main_ms=292
 TESTAPP crashing before confirm (tries_used=1)
 
-abort() was called at PC 0x4200c98f on core 0
+abort() was called at PC 0x4200c9a3 on core 0
 
 
-Backtrace: 0x4037ac41:0x3fc9c830 0x4037ac09:0x3fc9c850 0x40381945:0x3fc9c870 0x4200c98f:0x3fc9c8e0 0x4200d3f8:0x3fc9ca20 0x4201d5fb:0x3fc9ca40 0x4037b821:0x3fc9ca70
+Backtrace: 0x4037ac41:0x3fc9c830 0x4037ac09:0x3fc9c850 0x40381945:0x3fc9c870 0x4200c9a3:0x3fc9c8e0 0x4200d40c:0x3fc9ca20 0x4201d60f:0x3fc9ca40 0x4037b821:0x3fc9ca70
 
 
 
 
-ELF file SHA256: 965e0ec1a
+ELF file SHA256: 819578f72
 
 Rebooting...
 ���ESP-ROM:esp32s3-20210327
 Build:Mar 27 2021
-rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+rst:0xc (RTC_SW_CPU_RST),boot:0x9 (SPI_FAST_FLASH_BOOT)
 Saved PC:0x4037adc0
 SPIWP:0xee
 mode:DIO, clock div:1
@@ -78,7 +78,7 @@ load:0x403c8700,len:0xc84
 load:0x403cb700,len:0x2924
 entry 0x403c8898
 I (42) boot: ESP-IDF v5.5.5 2nd stage bootloader
-I (42) boot: compile time Dec 19 2026 05:23:14
+I (42) boot: compile time Dec 21 2026 06:08:21
 I (42) boot: Multicore bootloader
 I (42) boot: chip revision: v0.2
 I (45) boot: efuse block revision: v1.4
@@ -86,17 +86,17 @@ I (49) boot.esp32s3: Boot SPI Speed : 80MHz
 I (53) boot.esp32s3: SPI Mode       : QIO
 I (56) boot.esp32s3: SPI Flash Size : 16MB
 I (60) boot: Enabling RNG early entropy source...
-I (65) pldr: Picco A/B loader stage 2, built Dec 20 2026 07:33:17
+I (65) pldr: Picco A/B loader stage 2, built Dec 21 2026 06:08:24
 I (71) pldr: record seq=1 sector=0 active=B state=TRIAL fallback=A tries=1/3
-I (98) pldr: slot B: SHA-256 ok, 254512 bytes
+I (98) pldr: slot B: SHA-256 ok, 254528 bytes
 I (98) pldr: booting copy B at 0x820000
 I (98) esp_image: segment 0: paddr=00820020 vaddr=3c020020 size=0c734h ( 50996) map
-I (101) esp_image: segment 1: paddr=0082c75c vaddr=3fc94600 size=03028h ( 12328) load
+I (102) esp_image: segment 1: paddr=0082c75c vaddr=3fc94600 size=03028h ( 12328) load
 I (110) esp_image: segment 2: paddr=0082f78c vaddr=40374000 size=0088ch (  2188) load
-I (117) esp_image: segment 3: paddr=00830020 vaddr=42000020 size=1e3f4h (123892) map
-I (124) esp_image: segment 4: paddr=0084e41c vaddr=4037488c size=0fd44h ( 64836) load
-I (136) esp_image: segment 5: paddr=0085e168 vaddr=50000000 size=0002ch (    44) load
-I (139) esp_image: segment 6: paddr=0085e19c vaddr=600fe000 size=0006ch (   108) load
+I (117) esp_image: segment 3: paddr=00830020 vaddr=42000020 size=1e408h (123912) map
+I (124) esp_image: segment 4: paddr=0084e430 vaddr=4037488c size=0fd44h ( 64836) load
+I (136) esp_image: segment 5: paddr=0085e17c vaddr=50000000 size=0002ch (    44) load
+I (139) esp_image: segment 6: paddr=0085e1b0 vaddr=600fe000 size=0006ch (   108) load
 I (147) boot: Loaded app from partition at offset 0x820000
 I (152) boot: Disabling RNG early entropy source...
 I (168) cpu_start: Multicore app
@@ -105,9 +105,9 @@ I (177) cpu_start: Pro cpu start user code
 I (177) cpu_start: cpu freq: 160000000 Hz
 I (179) app_init: Application information:
 I (183) app_init: Project name:     testapp
-I (186) app_init: App version:      f6135ca-dirty
-I (191) app_init: Compile time:     Dec 19 2026 08:24:46
-I (196) app_init: ELF file SHA256:  965e0ec1a...
+I (186) app_init: App version:      f0b52a2-dirty
+I (191) app_init: Compile time:     Dec 21 2026 06:11:27
+I (196) app_init: ELF file SHA256:  819578f72...
 I (200) app_init: ESP-IDF:          v5.5.5
 I (204) efuse_init: Min chip rev:     v0.0
 I (208) efuse_init: Max chip rev:     v0.99 
@@ -126,20 +126,20 @@ I (293) main_task: Calling app_main()
 TESTAPP app=B ver=1 big=0 variant=crash slot=B addr=0x82a510 boot=1 rtc=1 reset=PANIC wake=0 state=TRIAL seq=1 active=B fallback=A tries_used=2/3 sector=0 t_app_main_ms=297
 TESTAPP crashing before confirm (tries_used=2)
 
-abort() was called at PC 0x4200c98f on core 0
+abort() was called at PC 0x4200c9a3 on core 0
 
 
-Backtrace: 0x4037ac41:0x3fc9c830 0x4037ac09:0x3fc9c850 0x40381945:0x3fc9c870 0x4200c98f:0x3fc9c8e0 0x4200d3f8:0x3fc9ca20 0x4201d5fb:0x3fc9ca40 0x4037b821:0x3fc9ca70
+Backtrace: 0x4037ac41:0x3fc9c830 0x4037ac09:0x3fc9c850 0x40381945:0x3fc9c870 0x4200c9a3:0x3fc9c8e0 0x4200d40c:0x3fc9ca20 0x4201d60f:0x3fc9ca40 0x4037b821:0x3fc9ca70
 
 
 
 
-ELF file SHA256: 965e0ec1a
+ELF file SHA256: 819578f72
 
 Rebooting...
 ESP-ROM:esp32s3-20210327
 Build:Mar 27 2021
-rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+rst:0xc (RTC_SW_CPU_RST),boot:0x9 (SPI_FAST_FLASH_BOOT)
 Saved PC:0x4037adc0
 SPIWP:0xee
 mode:DIO, clock div:1
@@ -148,7 +148,7 @@ load:0x403c8700,len:0xc84
 load:0x403cb700,len:0x2924
 entry 0x403c8898
 I (42) boot: ESP-IDF v5.5.5 2nd stage bootloader
-I (42) boot: compile time Dec 19 2026 05:23:14
+I (42) boot: compile time Dec 21 2026 06:08:21
 I (42) boot: Multicore bootloader
 I (42) boot: chip revision: v0.2
 I (45) boot: efuse block revision: v1.4
@@ -156,17 +156,17 @@ I (49) boot.esp32s3: Boot SPI Speed : 80MHz
 I (53) boot.esp32s3: SPI Mode       : QIO
 I (56) boot.esp32s3: SPI Flash Size : 16MB
 I (60) boot: Enabling RNG early entropy source...
-I (65) pldr: Picco A/B loader stage 2, built Dec 20 2026 07:33:17
+I (65) pldr: Picco A/B loader stage 2, built Dec 21 2026 06:08:24
 I (71) pldr: record seq=1 sector=0 active=B state=TRIAL fallback=A tries=2/3
-I (98) pldr: slot B: SHA-256 ok, 254512 bytes
+I (98) pldr: slot B: SHA-256 ok, 254528 bytes
 I (98) pldr: booting copy B at 0x820000
 I (98) esp_image: segment 0: paddr=00820020 vaddr=3c020020 size=0c734h ( 50996) map
-I (101) esp_image: segment 1: paddr=0082c75c vaddr=3fc94600 size=03028h ( 12328) load
+I (102) esp_image: segment 1: paddr=0082c75c vaddr=3fc94600 size=03028h ( 12328) load
 I (110) esp_image: segment 2: paddr=0082f78c vaddr=40374000 size=0088ch (  2188) load
-I (117) esp_image: segment 3: paddr=00830020 vaddr=42000020 size=1e3f4h (123892) map
-I (124) esp_image: segment 4: paddr=0084e41c vaddr=4037488c size=0fd44h ( 64836) load
-I (136) esp_image: segment 5: paddr=0085e168 vaddr=50000000 size=0002ch (    44) load
-I (139) esp_image: segment 6: paddr=0085e19c vaddr=600fe000 size=0006ch (   108) load
+I (117) esp_image: segment 3: paddr=00830020 vaddr=42000020 size=1e408h (123912) map
+I (124) esp_image: segment 4: paddr=0084e430 vaddr=4037488c size=0fd44h ( 64836) load
+I (136) esp_image: segment 5: paddr=0085e17c vaddr=50000000 size=0002ch (    44) load
+I (139) esp_image: segment 6: paddr=0085e1b0 vaddr=600fe000 size=0006ch (   108) load
 I (147) boot: Loaded app from partition at offset 0x820000
 I (152) boot: Disabling RNG early entropy source...
 I (168) cpu_start: Multicore app
@@ -175,9 +175,9 @@ I (177) cpu_start: Pro cpu start user code
 I (177) cpu_start: cpu freq: 160000000 Hz
 I (179) app_init: Application information:
 I (183) app_init: Project name:     testapp
-I (186) app_init: App version:      f6135ca-dirty
-I (191) app_init: Compile time:     Dec 19 2026 08:24:46
-I (196) app_init: ELF file SHA256:  965e0ec1a...
+I (186) app_init: App version:      f0b52a2-dirty
+I (191) app_init: Compile time:     Dec 21 2026 06:11:27
+I (196) app_init: ELF file SHA256:  819578f72...
 I (200) app_init: ESP-IDF:          v5.5.5
 I (204) efuse_init: Min chip rev:     v0.0
 I (208) efuse_init: Max chip rev:     v0.99 
@@ -196,20 +196,20 @@ I (293) main_task: Calling app_main()
 TESTAPP app=B ver=1 big=0 variant=crash slot=B addr=0x82a510 boot=1 rtc=1 reset=PANIC wake=0 state=TRIAL seq=1 active=B fallback=A tries_used=3/3 sector=0 t_app_main_ms=297
 TESTAPP crashing before confirm (tries_used=3)
 
-abort() was called at PC 0x4200c98f on core 0
+abort() was called at PC 0x4200c9a3 on core 0
 
 
-Backtrace: 0x4037ac41:0x3fc9c830 0x4037ac09:0x3fc9c850 0x40381945:0x3fc9c870 0x4200c98f:0x3fc9c8e0 0x4200d3f8:0x3fc9ca20 0x4201d5fb:0x3fc9ca40 0x4037b821:0x3fc9ca70
+Backtrace: 0x4037ac41:0x3fc9c830 0x4037ac09:0x3fc9c850 0x40381945:0x3fc9c870 0x4200c9a3:0x3fc9c8e0 0x4200d40c:0x3fc9ca20 0x4201d60f:0x3fc9ca40 0x4037b821:0x3fc9ca70
 
 
 
 
-ELF file SHA256: 965e0ec1a
+ELF file SHA256: 819578f72
 
 Rebooting...
 ESP-ROM:esp32s3-20210327
 Build:Mar 27 2021
-rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+rst:0xc (RTC_SW_CPU_RST),boot:0x9 (SPI_FAST_FLASH_BOOT)
 Saved PC:0x4037adc0
 SPIWP:0xee
 mode:DIO, clock div:1
@@ -218,7 +218,7 @@ load:0x403c8700,len:0xc84
 load:0x403cb700,len:0x2924
 entry 0x403c8898
 I (42) boot: ESP-IDF v5.5.5 2nd stage bootloader
-I (42) boot: compile time Dec 19 2026 05:23:14
+I (42) boot: compile time Dec 21 2026 06:08:21
 I (42) boot: Multicore bootloader
 I (42) boot: chip revision: v0.2
 I (45) boot: efuse block revision: v1.4
@@ -226,7 +226,7 @@ I (49) boot.esp32s3: Boot SPI Speed : 80MHz
 I (53) boot.esp32s3: SPI Mode       : QIO
 I (56) boot.esp32s3: SPI Flash Size : 16MB
 I (60) boot: Enabling RNG early entropy source...
-I (65) pldr: Picco A/B loader stage 2, built Dec 20 2026 07:33:17
+I (65) pldr: Picco A/B loader stage 2, built Dec 21 2026 06:08:24
 I (71) pldr: record seq=1 sector=0 active=B state=TRIAL fallback=A tries=3/3
 W (77) pldr: trial of B used all 3 tries, rolling back to A
 W (82) pldr: falling back to copy A

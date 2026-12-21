@@ -8,7 +8,7 @@ load:0x403c8700,len:0xc84
 load:0x403cb700,len:0x2924
 entry 0x403c8898
 I (37) boot: ESP-IDF v5.5.5 2nd stage bootloader
-I (38) boot: compile time Dec 19 2026 05:23:14
+I (38) boot: compile time Dec 21 2026 06:08:21
 I (38) boot: Multicore bootloader
 I (38) boot: chip revision: v0.2
 I (41) boot: efuse block revision: v1.4
@@ -16,17 +16,17 @@ I (44) boot.esp32s3: Boot SPI Speed : 80MHz
 I (48) boot.esp32s3: SPI Mode       : QIO
 I (52) boot.esp32s3: SPI Flash Size : 16MB
 I (56) boot: Enabling RNG early entropy source...
-I (60) pldr: Picco A/B loader stage 2, built Dec 20 2026 07:33:17
+I (60) pldr: Picco A/B loader stage 2, built Dec 21 2026 06:08:24
 W (66) pldr: no valid boot-state record
 W (70) pldr: slot A: quick check failed (magic)
 I (74) pldr: booting copy B at 0x820000
 I (78) esp_image: segment 0: paddr=00820020 vaddr=3c020020 size=0c734h ( 50996) map
 I (85) esp_image: segment 1: paddr=0082c75c vaddr=3fc94600 size=03028h ( 12328) load
 I (93) esp_image: segment 2: paddr=0082f78c vaddr=40374000 size=0088ch (  2188) load
-I (100) esp_image: segment 3: paddr=00830020 vaddr=42000020 size=1e454h (123988) map
-I (107) esp_image: segment 4: paddr=0084e47c vaddr=4037488c size=0fd44h ( 64836) load
-I (119) esp_image: segment 5: paddr=0085e1c8 vaddr=50000000 size=0002ch (    44) load
-I (122) esp_image: segment 6: paddr=0085e1fc vaddr=600fe000 size=0006ch (   108) load
+I (100) esp_image: segment 3: paddr=00830020 vaddr=42000020 size=1e464h (124004) map
+I (107) esp_image: segment 4: paddr=0084e48c vaddr=4037488c size=0fd44h ( 64836) load
+I (119) esp_image: segment 5: paddr=0085e1d8 vaddr=50000000 size=0002ch (    44) load
+I (122) esp_image: segment 6: paddr=0085e20c vaddr=600fe000 size=0006ch (   108) load
 I (130) boot: Loaded app from partition at offset 0x820000
 I (135) boot: Disabling RNG early entropy source...
 I (151) cpu_start: Multicore app
@@ -35,9 +35,9 @@ I (160) cpu_start: Pro cpu start user code
 I (160) cpu_start: cpu freq: 160000000 Hz
 I (162) app_init: Application information:
 I (166) app_init: Project name:     testapp
-I (170) app_init: App version:      f6135ca-dirty
-I (174) app_init: Compile time:     Dec 19 2026 08:23:58
-I (179) app_init: ELF file SHA256:  71f1d2ced...
+I (170) app_init: App version:      f0b52a2-dirty
+I (174) app_init: Compile time:     Dec 21 2026 06:10:06
+I (179) app_init: ELF file SHA256:  c6a939945...
 I (183) app_init: ESP-IDF:          v5.5.5
 I (187) efuse_init: Min chip rev:     v0.0
 I (191) efuse_init: Max chip rev:     v0.99 

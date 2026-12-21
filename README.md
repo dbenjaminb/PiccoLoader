@@ -409,7 +409,7 @@ Each phase must pass before the next one starts. Serial logs of every run go in 
 | Phase | Where | What to do | Passes when | Status |
 |-------|-------|-----------|-------------|--------|
 | 0. Emulator | QEMU | `tools/phase0.py` | A boots; switching the record boots B; a corrupted B falls back to A; trials, rollback and no-record cases behave | **Pass** (12/12) |
-| 1. Handoff | N16R8 | `TARGET=board tools/phase0.py` | Same on real hardware behind Boox's bootloader; 50 reboots in a row | **Pass** (12/12) |
+| 1. Handoff | N16R8 | `TARGET=board tools/phase0.py` | Same on real hardware behind Boox's bootloader; 50 reboots in a row | **Pass** (14/14) |
 | 2. Deep sleep | N16R8 | `tools/phase2.py`: app_a sleeps 5 s on a timer, 200 cycles; measure loader time | No failed wakes; RTC data survives; loader adds well under 100 ms on quick-check boots | **Pass** (200/200, `app_main` at 172 ms every wake; faster than without the loader, see below) |
 | 3. Rollback | N16R8 | Trial of a B that crashes before confirming | After 3 tries the loader writes a VALID record for A and boots it | **Pass** (`trial_b_crash_rollback`) |
 | 4. Updates | N16R8 | `tools/phase4.py`: app_a receives B over serial, verifies, starts a trial; B confirms | B becomes VALID; a second update returns to A | **Pass** (9/9, incl. a 5.25 MB image and 20 updates in a row) |

@@ -430,7 +430,7 @@ Each phase must pass before the next starts. Serial logs of every run are in `do
 | Phase | Where | What to do | Passes when | Status (19 Dec 2026) |
 |-------|-------|-----------|-------------|--------|
 | 0. Emulator | QEMU | `tools/phase0.py`: builds 16 MB images with Boox's boot area and runs them | App A prints; switching the record makes B print; a corrupted B falls back to A; trial, rollback and no-record cases behave | **Pass** 12/12 |
-| 1. Handoff | N16R8 | `TARGET=board tools/phase0.py`, behind Boox's bootloader | Same as phase 0 on real hardware; 50 reboots in a row | **Pass** 12/12 |
+| 1. Handoff | N16R8 | `TARGET=board tools/phase0.py`, behind Boox's bootloader | Same as phase 0 on real hardware; 50 reboots in a row | **Pass** 14/14 |
 | 2. Deep sleep | N16R8 | `tools/phase2.py`: app_a sleeps 5 s on a timer, 200 cycles, Picco build of the loader; compare with the same app without the loader | No failed wakes; RTC data survives; loader adds well under 100 ms on quick-check boots | **Pass** 200/200. The loader *saves* time: 173 vs 202 ms (254 KB app), 173 vs 975 ms (5.25 MB) |
 | 3. Rollback | N16R8 | Trial of a B that crashes before confirming | After 3 tries the loader writes a VALID record for A and boots it | **Pass** (`trial_b_crash_rollback`) |
 | 4. Updates | N16R8 | `tools/phase4.py`: the running app receives the other copy over serial, verifies it, starts a trial; the new copy confirms. Also refused uploads, the write guard, a 5.25 MB image, 20 updates in a row | B becomes VALID; a second update returns to A; bad uploads change nothing | **Pass** 9/9 |
