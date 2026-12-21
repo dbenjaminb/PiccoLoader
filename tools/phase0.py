@@ -7,7 +7,8 @@ regexes in order. Logs go to docs/logs/phase0/<name>.log.
 
 usage: tools/phase0.py [scenario ...]        (default: all)
        BL=idf tools/phase0.py ...            (stock IDF bootloader instead of Boox's)
-       TARGET=board tools/phase0.py ...      (dev board on /dev/ttyACM0: flashes only
+       TARGET=board tools/phase0.py ...      (dev board's CH343, found by USB id or given
+                                              as PORT=...; Linux or macOS. Flashes only
                                               loader, state, A and B; the board must
                                               already have Boox's boot area. Run with
                                               the IDF python, which has pyserial.)
@@ -25,8 +26,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "out")
 TARGET = os.environ.get("TARGET", "qemu")
 LOGS = os.path.join(ROOT, "docs", "logs", "phase0" if TARGET == "qemu" else "phase1")
-PORT = os.environ.get("PORT", "/dev/ttyACM0")
-ESPTOOL = os.path.expanduser("~/.venvs/esptool/bin/esptool")
+PORT = os.environ.get("PORT")                # default: the one CH343 that is plugged in
+CH343 = (0x1A86, 0x55D3)                     # the dev board's USB-UART; the Picco is 303a:1001
+ESPTOOL = os.environ.get("ESPTOOL", os.path.expanduser("~/.venvs/esptool/bin/esptool"))
+if not os.path.exists(ESPTOOL):
+    ESPTOOL = "esptool"                      # esptool v5 on PATH (e.g. on macOS)
 BOARD_ONLY = {"deep_sleep", "reboots_50"}   # QEMU: no deep-sleep wake; 50 reboots too slow
 IDF = os.environ.get("IDF_PATH", os.path.expanduser("~/esp/esp-idf-v5.5.5"))
 
@@ -110,6 +114,17 @@ SCENARIOS = {
         ("expect", r"slot B: image is not the one the record names"),
         ("expect", r"TESTAPP app=A .*active=A"),
     ]),
+    # max_tries outside 1..32 (CRC still good): the record is rejected, as if there were none.
+    "max_tries_0": (f"--active B --state trial --max-tries 0 {A} {B}", "", [
+        ("expect", r"no valid boot-state record"),
+        ("expect", r"booting copy A"),
+        ("expect", r"TESTAPP app=A .*state=none"),
+    ]),
+    "max_tries_40": (f"--active B --state trial --max-tries 40 {A} {B}", "", [
+        ("expect", r"no valid boot-state record"),
+        ("expect", r"booting copy A"),
+        ("expect", r"TESTAPP app=A .*state=none"),
+    ]),
     "no_record": ("--empty", "", [
         ("expect", r"no valid boot-state record"),
         ("expect", r"booting copy A"),
@@ -132,23 +147,38 @@ SCENARIOS = {
 }
 
 
+def board_port():
+    """The dev board's port: PORT if it is the CH343, else the only CH343 plugged in.
+    Checked by USB vendor/product id through pyserial (udev on Linux, IOKit on macOS),
+    so the Picco (303a:1001), which can get the same name, is never flashed."""
+    from serial.tools import list_ports
+    ch343 = [p for p in list_ports.comports() if (p.vid, p.pid) == CH343]
+    if PORT:
+        want = os.path.realpath(PORT)
+        for p in ch343:
+            # macOS lists /dev/cu.*; accept the matching /dev/tty.* name too.
+            if want in (os.path.realpath(p.device), os.path.realpath(p.device.replace("/dev/cu.", "/dev/tty.", 1))):
+                return PORT
+        sys.exit(f"{PORT} is not the dev board's CH343 (1a86:55d3); refusing to flash")
+    if len(ch343) != 1:
+        sys.exit(f"found {len(ch343)} CH343 ports ({', '.join(p.device for p in ch343) or 'none'}); set PORT=...")
+    return ch343[0].device
+
+
 class Board:
     """Dev board over the CH343 USB-UART: flash parts, reset, read/write serial."""
 
     def __init__(self, flash_args):
         import serial
-        props = subprocess.run(["udevadm", "info", "-q", "property", "-n", PORT],
-                               capture_output=True, text=True).stdout
-        if "ID_VENDOR_ID=1a86" not in props:
-            sys.exit(f"{PORT} is not the dev board's CH343 (1a86); refusing to flash")
+        port = board_port()
         parts = {"a": "out/app_a.bin", "b": "out/app_b.bin"}
         args = flash_args.split()
         for i in range(0, len(args), 2):
             parts[args[i].lstrip("-")] = args[i + 1]
-        sh(f"{ESPTOOL} -p {PORT} -b 921600 --after no-reset write-flash --flash-mode keep "
+        sh(f"{ESPTOOL} -p {port} -b 921600 --after no-reset write-flash --flash-mode keep "
            f"--flash-freq keep --flash-size keep 0xE0000 out/loader.bin 0xF0000 out/state.bin "
            f"0x100000 {parts['a']} 0x820000 {parts['b']}")
-        self.s = serial.Serial(PORT, 115200, timeout=0.1)
+        self.s = serial.Serial(port, 115200, timeout=0.1)
         self.s.dtr = False; self.s.rts = True; time.sleep(0.1); self.s.rts = False
 
     def read(self):

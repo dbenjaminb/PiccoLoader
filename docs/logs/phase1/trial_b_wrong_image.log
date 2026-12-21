@@ -1,6 +1,6 @@
 ESP-ROM:esp32s3-20210327
 Build:Mar 27 2021
-rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+rst:0x1 (POWERON),boot:0x9 (SPI_FAST_FLASH_BOOT)
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce2820,len:0x640
@@ -8,7 +8,7 @@ load:0x403c8700,len:0xc84
 load:0x403cb700,len:0x2924
 entry 0x403c8898
 I (37) boot: ESP-IDF v5.5.5 2nd stage bootloader
-I (38) boot: compile time Dec 19 2026 05:23:14
+I (38) boot: compile time Dec 21 2026 06:08:21
 I (38) boot: Multicore bootloader
 I (38) boot: chip revision: v0.2
 I (41) boot: efuse block revision: v1.4
@@ -16,20 +16,20 @@ I (44) boot.esp32s3: Boot SPI Speed : 80MHz
 I (48) boot.esp32s3: SPI Mode       : QIO
 I (52) boot.esp32s3: SPI Flash Size : 16MB
 I (56) boot: Enabling RNG early entropy source...
-I (60) pldr: Picco A/B loader stage 2, built Dec 20 2026 07:33:17
+I (60) pldr: Picco A/B loader stage 2, built Dec 21 2026 06:08:24
 I (66) pldr: record seq=1 sector=0 active=B state=TRIAL fallback=A tries=0/3
-W (93) pldr: slot B: image is not the one the record names (len 254608 vs 254512)
+W (93) pldr: slot B: image is not the one the record names (len 254624 vs 254528)
 W (94) pldr: falling back to copy A
-I (114) pldr: slot A: SHA-256 ok, 254608 bytes
+I (114) pldr: slot A: SHA-256 ok, 254624 bytes
 I (116) pldr: wrote record seq=2 active=A state=VALID to sector 1: ok
 I (116) pldr: booting copy A at 0x100000
 I (117) esp_image: segment 0: paddr=00100020 vaddr=3c020020 size=0c734h ( 50996) map
 I (124) esp_image: segment 1: paddr=0010c75c vaddr=3fc94600 size=03028h ( 12328) load
 I (133) esp_image: segment 2: paddr=0010f78c vaddr=40374000 size=0088ch (  2188) load
-I (140) esp_image: segment 3: paddr=00110020 vaddr=42000020 size=1e454h (123988) map
-I (147) esp_image: segment 4: paddr=0012e47c vaddr=4037488c size=0fd44h ( 64836) load
-I (159) esp_image: segment 5: paddr=0013e1c8 vaddr=50000000 size=0002ch (    44) load
-I (162) esp_image: segment 6: paddr=0013e1fc vaddr=600fe000 size=0006ch (   108) load
+I (140) esp_image: segment 3: paddr=00110020 vaddr=42000020 size=1e464h (124004) map
+I (147) esp_image: segment 4: paddr=0012e48c vaddr=4037488c size=0fd44h ( 64836) load
+I (159) esp_image: segment 5: paddr=0013e1d8 vaddr=50000000 size=0002ch (    44) load
+I (162) esp_image: segment 6: paddr=0013e20c vaddr=600fe000 size=0006ch (   108) load
 I (170) boot: Loaded app from partition at offset 0x100000
 I (175) boot: Disabling RNG early entropy source...
 I (191) cpu_start: Multicore app
@@ -38,9 +38,9 @@ I (200) cpu_start: Pro cpu start user code
 I (200) cpu_start: cpu freq: 160000000 Hz
 I (202) app_init: Application information:
 I (205) app_init: Project name:     testapp
-I (209) app_init: App version:      f6135ca-dirty
-I (214) app_init: Compile time:     Dec 19 2026 08:23:10
-I (219) app_init: ELF file SHA256:  92d39874c...
+I (209) app_init: App version:      f0b52a2-dirty
+I (214) app_init: Compile time:     Dec 21 2026 06:08:47
+I (219) app_init: ELF file SHA256:  a394b4522...
 I (223) app_init: ESP-IDF:          v5.5.5
 I (227) efuse_init: Min chip rev:     v0.0
 I (231) efuse_init: Max chip rev:     v0.99 

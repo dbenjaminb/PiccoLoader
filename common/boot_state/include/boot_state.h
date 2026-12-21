@@ -20,6 +20,7 @@
 
 #define BS_MAGIC        0x52444C50u     /* "PLDR" little-endian */
 #define BS_FORMAT       1u
+#define BS_MAX_TRIES    32u             /* tries has 32 bits: one cleared per trial boot */
 
 #define BS_SECTOR_0     0xF0000u
 #define BS_SECTOR_1     0xF1000u
@@ -41,7 +42,7 @@ typedef struct {
     uint8_t  active;         /* slot to boot */
     uint8_t  state;          /* STATE_VALID or STATE_TRIAL */
     uint8_t  fallback;       /* slot to return to if a trial fails */
-    uint8_t  max_tries;      /* e.g. 3 */
+    uint8_t  max_tries;      /* 1..BS_MAX_TRIES, e.g. 3 */
     uint32_t len[2];         /* image length in each slot */
     uint8_t  sha256[2][32];  /* esptool's appended image hash, per slot */
     uint32_t crc32;          /* over every field above */
@@ -77,6 +78,7 @@ static inline bool bs_valid(const boot_state_t *r)
     return r->magic == BS_MAGIC && r->format == BS_FORMAT &&
            r->active <= SLOT_B && r->fallback <= SLOT_B &&
            (r->state == STATE_VALID || r->state == STATE_TRIAL) &&
+           r->max_tries >= 1 && r->max_tries <= BS_MAX_TRIES &&
            r->crc32 == bs_crc(r);
 }
 

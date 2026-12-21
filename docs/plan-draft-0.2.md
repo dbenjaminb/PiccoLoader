@@ -136,7 +136,7 @@ typedef struct {
     uint8_t  active;         /* slot to boot */
     uint8_t  state;          /* VALID or TRIAL */
     uint8_t  fallback;       /* slot to return to if a trial fails */
-    uint8_t  max_tries;      /* e.g. 3 */
+    uint8_t  max_tries;      /* 1..32, e.g. 3 */
     uint32_t len[2];         /* image length in each slot */
     uint8_t  sha256[2][32];  /* esptool's appended image hash, per slot */
     uint32_t crc32;          /* over every field above */
@@ -160,7 +160,7 @@ drifting apart (review note 5).
 ### 4.2 Choosing what to boot
 
 ```
-rec = newest record with good magic + crc32 (check both sectors)
+rec = newest record with good magic + crc32 and max_tries in 1..32 (check both sectors)
 if no record: boot A if A passes the quick check, else B, else halt
 
 if rec.state == TRIAL:
@@ -169,7 +169,7 @@ if rec.state == TRIAL:
         write new record: active = rec.fallback, state = VALID, seq + 1
         boot rec.fallback
     else:
-        clear one more bit in rec.tries
+        clear one more bit in rec.tries; if that write fails, fall back (below)
         full check of rec.active: SHA-256 of the whole image against the image's appended hash
             AND against rec.len / rec.sha256 for that slot (it must be the image the updater meant)
         if it passes: boot rec.active
@@ -210,8 +210,9 @@ whole image at 0xE0000 on every boot. So the loader makes every boot and wake **
 
 *Changed:* draft 0.1 proposed porting parts of `bootloader_utility.c`. That isn't needed. Stage 2 is
 built as an ESP-IDF bootloader, so it calls IDF's own code: `bootloader_utility_load_boot_image()`
-with a `bootloader_state_t` whose two OTA entries are copy A and copy B, the chosen copy first.
-That code:
+with a `bootloader_state_t` whose only OTA entry is the chosen copy. (With the other copy as a
+second entry, IDF would start it unchecked if the chosen one failed to load; with one entry a failed
+load resets instead.) That code:
 
 - walks the image header and copies IRAM, DRAM and RTC segments to their load addresses, skipping
   RTC segments when waking from deep sleep, so CrossPoint's RTC data survives (phase 2: 200 of 200
@@ -428,8 +429,8 @@ Each phase must pass before the next starts. Serial logs of every run are in `do
 
 | Phase | Where | What to do | Passes when | Status (19 Dec 2026) |
 |-------|-------|-----------|-------------|--------|
-| 0. Emulator | QEMU | `tools/phase0.py`: builds 16 MB images with Boox's boot area and runs them | App A prints; switching the record makes B print; a corrupted B falls back to A; trial, rollback and no-record cases behave | **Pass** 10/10 |
-| 1. Handoff | N16R8 | `TARGET=board tools/phase0.py`, behind Boox's bootloader | Same as phase 0 on real hardware; 50 reboots in a row | **Pass** 12/12 |
+| 0. Emulator | QEMU | `tools/phase0.py`: builds 16 MB images with Boox's boot area and runs them | App A prints; switching the record makes B print; a corrupted B falls back to A; trial, rollback and no-record cases behave | **Pass** 12/12 |
+| 1. Handoff | N16R8 | `TARGET=board tools/phase0.py`, behind Boox's bootloader | Same as phase 0 on real hardware; 50 reboots in a row | **Pass** 14/14 |
 | 2. Deep sleep | N16R8 | `tools/phase2.py`: app_a sleeps 5 s on a timer, 200 cycles, Picco build of the loader; compare with the same app without the loader | No failed wakes; RTC data survives; loader adds well under 100 ms on quick-check boots | **Pass** 200/200. The loader *saves* time: 173 vs 202 ms (254 KB app), 173 vs 975 ms (5.25 MB) |
 | 3. Rollback | N16R8 | Trial of a B that crashes before confirming | After 3 tries the loader writes a VALID record for A and boots it | **Pass** (`trial_b_crash_rollback`) |
 | 4. Updates | N16R8 | `tools/phase4.py`: the running app receives the other copy over serial, verifies it, starts a trial; the new copy confirms. Also refused uploads, the write guard, a 5.25 MB image, 20 updates in a row | B becomes VALID; a second update returns to A; bad uploads change nothing | **Pass** 9/9 |

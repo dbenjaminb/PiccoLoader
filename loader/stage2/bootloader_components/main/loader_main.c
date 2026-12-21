@@ -221,13 +221,15 @@ static void __attribute__((noreturn)) halt(const char *why)
 
 static void __attribute__((noreturn)) boot(int slot)
 {
-    /* ota[0] is the chosen copy. If IDF's loader rejects it (e.g. a segment that
-     * overlaps stage 2), it falls through to ota[1], the other copy, and resets
-     * if neither loads. */
+    /* Only the chosen copy. With a second entry IDF's loader would fall through
+     * to it if this one fails to load, and that load does no checks at all (no
+     * header, no hash: see __wrap_bootloader_load_image), so the other copy
+     * could start unchecked. With one entry a failed load resets instead: a
+     * trial then uses up its tries and ends in fall_back(), which fully checks
+     * the fallback; a VALID copy with a one-off read error gets another go. */
     bootloader_state_t bs = { 0 };
-    bs.app_count = 2;
+    bs.app_count = 1;
     bs.ota[0] = slot_pos(slot);
-    bs.ota[1] = slot_pos(1 - slot);
     ESP_LOGI(TAG, "booting copy %s at 0x%x", slot_name(slot), (unsigned)bs.ota[0].offset);
     bootloader_utility_load_boot_image(&bs, 0);
 }
@@ -285,8 +287,14 @@ void __attribute__((noreturn)) call_start_cpu0(void)
                      slot_name(rec.active), rec.max_tries, slot_name(rec.fallback));
             fall_back(idx, &rec, rec.fallback);
         }
-        /* Count this try before anything can crash. */
-        use_one_try(idx, rec.tries);
+        /* Count this try before anything can crash. If it can't be counted,
+         * treat the tries as used up: otherwise a copy that crashes before
+         * confirming would be retried for ever and never roll back. */
+        if (!use_one_try(idx, rec.tries)) {
+            ESP_LOGW(TAG, "trial of %s not counted, rolling back to %s",
+                     slot_name(rec.active), slot_name(rec.fallback));
+            fall_back(idx, &rec, rec.fallback);
+        }
         if (full_check(rec.active, &rec)) {
             boot(rec.active);
         }
