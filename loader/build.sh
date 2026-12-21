@@ -29,8 +29,9 @@ STAGE2="$B/bootloader/bootloader.bin"
 
 S1="$ROOT/loader/stage1"; O="$B/stage1"; mkdir -p "$O"
 # The release tag (v0.1.0-alpha) when built from one, else tag-commits-hash or a
-# bare hash; LOADER_VERSION overrides. The app descriptor field holds 31 chars.
-VERSION="${LOADER_VERSION:-$(git -C "$ROOT" describe --tags --always --dirty 2>/dev/null || date -u +%Y%m%d)}-$VARIANT"
+# bare hash; LOADER_VERSION overrides. safe.directory: CI builds as root in Docker.
+# The app descriptor field holds 31 chars.
+VERSION="${LOADER_VERSION:-$(git -c safe.directory="$ROOT" -C "$ROOT" describe --tags --always --dirty 2>/dev/null || date -u +%Y%m%d)}-$VARIANT"
 if [ "${#VERSION}" -gt 31 ]; then
   echo "version '$VERSION' is over 31 characters" >&2; exit 1
 fi
