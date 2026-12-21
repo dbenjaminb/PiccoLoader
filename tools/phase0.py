@@ -110,6 +110,17 @@ SCENARIOS = {
         ("expect", r"slot B: image is not the one the record names"),
         ("expect", r"TESTAPP app=A .*active=A"),
     ]),
+    # max_tries outside 1..32 (CRC still good): the record is rejected, as if there were none.
+    "max_tries_0": (f"--active B --state trial --max-tries 0 {A} {B}", "", [
+        ("expect", r"no valid boot-state record"),
+        ("expect", r"booting copy A"),
+        ("expect", r"TESTAPP app=A .*state=none"),
+    ]),
+    "max_tries_40": (f"--active B --state trial --max-tries 40 {A} {B}", "", [
+        ("expect", r"no valid boot-state record"),
+        ("expect", r"booting copy A"),
+        ("expect", r"TESTAPP app=A .*state=none"),
+    ]),
     "no_record": ("--empty", "", [
         ("expect", r"no valid boot-state record"),
         ("expect", r"booting copy A"),

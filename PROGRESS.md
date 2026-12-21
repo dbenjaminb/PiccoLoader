@@ -1,6 +1,6 @@
 # Picco A/B Loader — progress
 
-Last updated: 2026-12-20
+Last updated: 2026-12-21
 
 Plan: `Picco AB Loader Plan.pdf` (draft 0.1); the current plan is `docs/plan-draft-0.2.md`, which keeps 0.1's section numbers. Section numbers below (§) refer to either.
 
@@ -59,7 +59,7 @@ The board tools refuse to flash unless `/dev/ttyACM0` is the dev board's CH343 (
 | tools: mkstate.py, mkflash.sh, qemu-run.sh, serlog.py, build-testapps.sh, phase0.py, phase2.py, phase4.py, phase5.py, usbpower.py, setup-usb-power.sh | Done |
 | Sanity: Boox bootloader starts app_a at 0xE0000 (no loader) | **Pass** on dev board and in QEMU; deep-sleep wake + RTC data OK on dev board |
 | loader/ (stage 1 + 2) | **Done**: `loader/build.sh dev` or `picco` → `out/loader.bin` / `out/loader-picco.bin` (61,504 bytes) |
-| §9 phase 0 (QEMU) | **Pass**: 10/10 scenarios (`tools/phase0.py`) |
+| §9 phase 0 (QEMU) | **Pass**: 12/12 scenarios (`tools/phase0.py`), re-run 2026-12-21 after the issue #1 fixes; phase 1 not yet re-run with them |
 | §9 phase 1 (dev board) | **Pass**: 12/12 scenarios incl. 50 reboots and one deep-sleep wake (`TARGET=board tools/phase0.py`) |
 | §9 phase 2 (deep sleep) | **Pass**: 200/200 wakes with loader-picco, RTC counter 2..201, no other resets, app_main at 172 ms every wake. Baseline: the loader makes wakes *faster* (173 vs 202 ms for 254 KB; 173 vs 975 ms for 5.25 MB) |
 | §9 phase 3 (rollback) | **Pass**: covered by phase 0/1 `trial_b_crash_rollback` (3 tries, then VALID record for A) |
@@ -444,3 +444,4 @@ Matches the plan's assumptions.
 - 2026-12-20 10:58: Documented phase 7 in the loader repo (user asked): README section 9 'Phase 7 on the Picco' (pre-install check, install, results table, things learned), tools table (phase6a.py, picco-log.py, picco-sd.sh), docs/logs row, banner/status/phase 7 row now include the Wi-Fi pass; plan 0.2 banner + phase 7 row. Fork docs still say Wi-Fi untested.
 - 2026-12-20 11:05: Fork docs for phase 7 so far (user asked): branch docs/picco-phase7-status from develop, commit 'docs: Picco phase 7 results so far (SD and Wi-Fi updates pass)' (README banner + status table; picco-ab-updates.md status + results table under hardware checks, link to the loader README's phase 7 section). PR #7 to develop opened.
 - 2026-12-20 11:15: PR #7 checks all passed; merged (user-approved) with a merge commit fa52aa52; branch deleted on GitHub and locally. Fork: develop is the only branch; local checkout on develop at fa52aa52.
+- 2026-12-21: Issue #1 (external review of stage 2 at f11c451): all three points confirmed and fixed on branch stage2-review-fixes. (1) boot() set app_count = 2, so if the chosen copy failed to load, IDF loaded the other copy with no checks (NO_VALIDATE: no header, no hash): now app_count = 1, a failed load resets; a trial then uses up its tries and ends in fall_back()'s full check. Trade-off: a VALID copy that always fails to load now resets in a loop instead of starting the other copy (recovery over USB). (2) use_one_try()'s result was ignored: a failed count now falls back. (3) max_tries outside 1..32 (tries has 32 bits): bs_valid() rejects the record (BS_MAX_TRIES). New phase 0 scenarios max_tries_0, max_tries_40 (fail on the old loader: 0 rolled back at once, 40 booted B on trial). Phase 0 (BL=idf, QEMU) 12/12 PASS, built in a cloud workspace with IDF v5.5.5 (stand-in boot area from partitions_picco.csv). Not tested: points 1 and 2 directly (needs a copy that fails to load / a failing flash write). Still to do: phase 1 on the dev board, then a Picco loader build.
