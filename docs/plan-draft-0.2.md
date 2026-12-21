@@ -7,7 +7,7 @@ Draft 0.2 · 19 December 2026 · Prepared for Benjamin ·
 **Status: phases 0–5 and 6a pass on an ESP32-S3 N16R8 dev board running Boox's own bootloader; phase 7
 on the Picco in progress (installed; SD and Wi-Fi updates pass)**
 
-Draft 0.1 is [`Picco AB Loader Plan.pdf`](../Picco%20AB%20Loader%20Plan.pdf). This draft folds in
+Draft 0.1 is [`Picco AB Loader Plan.pdf`](Picco%20AB%20Loader%20Plan.pdf). This draft folds in
 the review notes and everything that building and testing the loader found. The code is in this
 repository; test logs are in [`docs/logs/`](logs).
 

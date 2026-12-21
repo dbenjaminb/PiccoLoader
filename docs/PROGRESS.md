@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-21
 
-Plan: `Picco AB Loader Plan.pdf` (draft 0.1); the current plan is `docs/plan-draft-0.2.md`, which keeps 0.1's section numbers. Section numbers below (§) refer to either.
+Plan: `docs/Picco AB Loader Plan.pdf` (draft 0.1); the current plan is `docs/plan-draft-0.2.md`, which keeps 0.1's section numbers. Section numbers below (§) refer to either.
 
 ## Picking this up
 
@@ -444,4 +444,5 @@ Matches the plan's assumptions.
 - 2026-12-20 10:58: Documented phase 7 in the loader repo (user asked): README section 9 'Phase 7 on the Picco' (pre-install check, install, results table, things learned), tools table (phase6a.py, picco-log.py, picco-sd.sh), docs/logs row, banner/status/phase 7 row now include the Wi-Fi pass; plan 0.2 banner + phase 7 row. Fork docs still say Wi-Fi untested.
 - 2026-12-20 11:05: Fork docs for phase 7 so far (user asked): branch docs/picco-phase7-status from develop, commit 'docs: Picco phase 7 results so far (SD and Wi-Fi updates pass)' (README banner + status table; picco-ab-updates.md status + results table under hardware checks, link to the loader README's phase 7 section). PR #7 to develop opened.
 - 2026-12-20 11:15: PR #7 checks all passed; merged (user-approved) with a merge commit fa52aa52; branch deleted on GitHub and locally. Fork: develop is the only branch; local checkout on develop at fa52aa52.
+- 2026-12-20: Repo tidy (user-asked): this file and the 0.1 plan PDF moved to docs/; phase 6a native logs native-090632.log and native-090850.log (4.1 MB of raw native-USB output) removed, native-090246.log and the three uart-*.log kept. Links in README and plan 0.2 updated.
 - 2026-12-21: Issue #1 (external review of stage 2 at f11c451): all three points confirmed and fixed on branch stage2-review-fixes. (1) boot() set app_count = 2, so if the chosen copy failed to load, IDF loaded the other copy with no checks (NO_VALIDATE: no header, no hash): now app_count = 1, a failed load resets; a trial then uses up its tries and ends in fall_back()'s full check. Trade-off: a VALID copy that always fails to load now resets in a loop instead of starting the other copy (recovery over USB). (2) use_one_try()'s result was ignored: a failed count now falls back. (3) max_tries outside 1..32 (tries has 32 bits): bs_valid() rejects the record (BS_MAX_TRIES). New phase 0 scenarios max_tries_0, max_tries_40 (fail on the old loader: 0 rolled back at once, 40 booted B on trial). Phase 0 (BL=idf, QEMU) 12/12 PASS, built in a cloud workspace with IDF v5.5.5 (stand-in boot area from partitions_picco.csv). Not tested: points 1 and 2 directly (needs a copy that fails to load / a failing flash write). Still to do: phase 1 on the dev board, then a Picco loader build.
