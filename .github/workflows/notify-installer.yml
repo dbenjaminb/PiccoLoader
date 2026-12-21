@@ -1,0 +1,45 @@
+# Rebuilds the web installer (dbenjaminb/PiccoInstaller) when the loader it ships changes.
+#
+# The installer builds the latest PiccoLoader release, or main while there is no release. So:
+#   - publishing a release always triggers a rebuild;
+#   - a push to main triggers one only while there is no release yet.
+#
+# Needs the secret PICCOINSTALLER_TOKEN: a fine-grained token with access to
+# dbenjaminb/PiccoInstaller only, permission "Actions: Read and write".
+name: Notify installer
+
+on:
+  release:
+    types: [published]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger the installer build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISPATCH_TOKEN: ${{ secrets.PICCOINSTALLER_TOKEN }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = "push" ] && gh api "repos/$GITHUB_REPOSITORY/releases/latest" >/dev/null 2>&1; then
+            echo "A release exists, so the installer ships the release, not main. Nothing to do."
+            exit 0
+          fi
+          if [ -z "$DISPATCH_TOKEN" ]; then
+            echo "::error::Add the PICCOINSTALLER_TOKEN secret (see the comment at the top of this workflow)."
+            exit 1
+          fi
+          curl -fsS -X POST \
+            -H "Authorization: Bearer $DISPATCH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/dbenjaminb/PiccoInstaller/actions/workflows/deploy.yml/dispatches \
+            -d '{"ref":"main"}'
+          echo "Installer build started: https://github.com/dbenjaminb/PiccoInstaller/actions"
