@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-20
 
-Plan: `Picco AB Loader Plan.pdf` (draft 0.1); the current plan is `docs/plan-draft-0.2.md`, which keeps 0.1's section numbers. Section numbers below (§) refer to either.
+Plan: `docs/Picco AB Loader Plan.pdf` (draft 0.1); the current plan is `docs/plan-draft-0.2.md`, which keeps 0.1's section numbers. Section numbers below (§) refer to either.
 
 ## Picking this up
 
@@ -444,3 +444,4 @@ Matches the plan's assumptions.
 - 2026-12-20 10:58: Documented phase 7 in the loader repo (user asked): README section 9 'Phase 7 on the Picco' (pre-install check, install, results table, things learned), tools table (phase6a.py, picco-log.py, picco-sd.sh), docs/logs row, banner/status/phase 7 row now include the Wi-Fi pass; plan 0.2 banner + phase 7 row. Fork docs still say Wi-Fi untested.
 - 2026-12-20 11:05: Fork docs for phase 7 so far (user asked): branch docs/picco-phase7-status from develop, commit 'docs: Picco phase 7 results so far (SD and Wi-Fi updates pass)' (README banner + status table; picco-ab-updates.md status + results table under hardware checks, link to the loader README's phase 7 section). PR #7 to develop opened.
 - 2026-12-20 11:15: PR #7 checks all passed; merged (user-approved) with a merge commit fa52aa52; branch deleted on GitHub and locally. Fork: develop is the only branch; local checkout on develop at fa52aa52.
+- 2026-12-20: Repo tidy (user-asked): this file and the 0.1 plan PDF moved to docs/; phase 6a native logs native-090632.log and native-090850.log (4.1 MB of raw native-USB output) removed, native-090246.log and the three uart-*.log kept. Links in README and plan 0.2 updated.

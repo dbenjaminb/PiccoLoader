@@ -16,9 +16,9 @@ and rolls back on its own if it never confirms.
 > rollback of a broken build is not tested yet (section 9). Install steps: section 8.2. Don't install it on a device you can't recover over USB.
 
 The design comes from *Picco A/B Loader: design, build, install and test plan* (draft 0.1,
-[`Picco AB Loader Plan.pdf`](Picco%20AB%20Loader%20Plan.pdf)). This README summarizes that plan and
+[`Picco AB Loader Plan.pdf`](docs/Picco%20AB%20Loader%20Plan.pdf)). This README summarizes that plan and
 lists where the implementation departs from it. [`docs/plan-draft-0.2.md`](docs/plan-draft-0.2.md) is
-the updated plan, with those findings and the test results folded in. [`PROGRESS.md`](PROGRESS.md) is the working log:
+the updated plan, with those findings and the test results folded in. [`docs/PROGRESS.md`](docs/PROGRESS.md) is the working log:
 device facts, findings, test results and next steps.
 
 ---
@@ -268,8 +268,8 @@ to the old copy. (Phase 5: 190 cuts, all pass.)
 | [`tools/`](tools) | Build, image, QEMU and test tooling (below) |
 | [`docs/logs/`](docs/logs) | Serial logs of the test runs (phase0 = QEMU; phase1, phase2, phase4, phase5, phase6a = dev board; phase7 = Picco) |
 | [`boox/`](boox) | Where to put Boox's bootloader, partition table and otadata cut from your own backup (binaries not included) |
-| [`PROGRESS.md`](PROGRESS.md) | Working log: device facts, findings, status, next steps |
-| `Picco AB Loader Plan.pdf` | The original design plan (draft 0.1) |
+| [`docs/PROGRESS.md`](docs/PROGRESS.md) | Working log: device facts, findings, status, next steps |
+| [`docs/Picco AB Loader Plan.pdf`](docs/Picco%20AB%20Loader%20Plan.pdf) | The original design plan (draft 0.1) |
 
 ### Tools
 
